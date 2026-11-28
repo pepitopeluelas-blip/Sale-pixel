@@ -14,5 +14,5 @@ return [
     // Correo donde quieres recibir aviso de cada prospecto nuevo
     'notify_email' => 'contacto@safepixels.com.mx',
     // Remitente: debe ser un correo creado en Hostinger con tu dominio
-    'from_email'   => 'no-reply@safepixels.com.mx',
+    'from_email'   => 'contacto@safepixels.com.mx',
 ];
