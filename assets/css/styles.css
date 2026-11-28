@@ -72,11 +72,9 @@ p { margin: 0 0 1em; color: var(--muted); }
 .nav.scrolled { background: rgba(7, 7, 7, .75); backdrop-filter: blur(14px); padding-block: .7rem; border-bottom: 1px solid var(--border); }
 .brand { display: flex; align-items: center; gap: .55rem; font: 700 1.35rem var(--font-head); }
 .brand > span:last-child { color: var(--cyan); }
-.brand-mark { display: grid; grid-template-columns: repeat(2, 9px); gap: 3px; }
-.brand-mark i { width: 9px; height: 9px; border-radius: 2px; background: var(--cyan); animation: blink 2.4s infinite; }
-.brand-mark i:nth-child(2) { background: var(--violet); animation-delay: .3s; }
-.brand-mark i:nth-child(3) { background: #5c5c5c; animation-delay: .6s; }
-.brand-mark i:nth-child(4) { background: #fff; animation-delay: .9s; }
+/* Logotipo oficial (ojo con globo rojo) */
+.brand-mark { display: inline-block; width: 46px; height: 36px; background: url(../img/logo-safepixel.png) center/contain no-repeat; }
+.brand-mark i { display: none; }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 .nav-links { display: flex; align-items: center; gap: 1.8rem; font-weight: 500; }
