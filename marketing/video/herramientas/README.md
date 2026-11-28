@@ -10,3 +10,8 @@
 Para encontrar dónde cortar la voz: `ffmpeg -i voz.mp3 -af silencedetect=noise=-38dB:d=0.25 -f null -`
 
 Voz de ElevenLabs: **Arturo** (`svrHd8NySjbCTALnWLoS`), modelo `eleven_v4`.
+
+## Logotipo
+Usa siempre el logotipo oficial (ojo con globo rojo):
+- `marketing/video/logo-safepixel.png`: fondo transparente, para fondos oscuros. En `lanzamientos/base.css` y `navegacion/base.css` ya sale con `<span class="logo">` (tamaño con `--q`).
+- `marketing/video/logo-safepixel-insignia.png`: círculo negro con el logo, para fondos claros (como la tarjeta final de los videos diarios).

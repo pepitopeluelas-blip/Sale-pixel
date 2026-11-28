@@ -11,9 +11,9 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-seri
 .pop{opacity:0;animation:pop .7s cubic-bezier(.3,1.6,.5,1) calc(var(--s) + .15s + var(--i,0)*.2s) both}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 .gs{font-family:"Space Grotesk",sans-serif;letter-spacing:-.04em;line-height:1}
-.logo{display:inline-grid;grid-template-columns:repeat(2,var(--q,60px));gap:calc(var(--q,60px)*.18)}
-.logo i{width:var(--q,60px);height:var(--q,60px);border-radius:calc(var(--q,60px)*.22);background:#fff}
-.logo i:nth-child(2){background:#8c8c8c}.logo i:nth-child(3){background:#5c5c5c}.logo i:nth-child(4){background:#d4d4d4}
+/* Logotipo oficial de Safe Pixel (ojo con globo). --q controla el tamaño. */
+.logo{display:inline-block;width:calc(var(--q,60px)*3);height:calc(var(--q,60px)*2.35);background:url(../logo-safepixel.png) center/contain no-repeat}
+.logo i{display:none}
 .cta{display:flex;flex-direction:column;align-items:center;gap:26px}
 .wa{display:inline-flex;align-items:center;gap:18px;padding:30px 54px;border-radius:80px;font:700 52px Inter}
 .wa svg{width:60px;height:60px}
