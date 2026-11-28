@@ -1,0 +1,8 @@
+# Videos de navegación y explicación
+
+| Video | Qué muestra | Duración |
+|---|---|---|
+| `compushop.mp4` | Recorrido en celular por la página real de Multiservicios Compushop (captura de compushopmultiservicios.com), con voz de Arturo y música. | 29 s |
+| `bot-whatsapp.mp4` | Cómo funciona un chatbot de WhatsApp: conversación de ejemplo con un negocio ficticio (pedido automático y paso a una persona), precio desde $2,499. | 29 s |
+
+Voces en `audio/`. Se graban con `../herramientas/render.js` (29 s) y se mezclan con `musica.py`, `colocar_voz.py` (voz colocada en 0.4 s) y `mezclar.sh`.

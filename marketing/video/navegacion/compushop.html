@@ -1,0 +1,56 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Navegación Compushop</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Recorrido por la página real de Multiservicios Compushop en un celular, sincronizado con la voz. 29 s */
+.stage{background:radial-gradient(ellipse at 50% 30%,#2a2a2a 0%,#0b0b0b 65%);color:#fff}
+.brand{position:absolute;top:80px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:20px;font:700 34px "Space Grotesk";letter-spacing:.12em;opacity:.85}
+.brand .logo{--q:20px}
+.caps{position:absolute;top:150px;left:0;right:0;height:290px}
+.cap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 92px "Space Grotesk";letter-spacing:-.04em;line-height:1.02;opacity:0;
+  animation:cap var(--d) linear var(--s) both}
+.cap b{color:#9a9a9a;font-weight:700;display:block}
+@keyframes cap{0%{opacity:0;transform:translateY(40px);filter:blur(8px)}10%{opacity:1;transform:none;filter:none}88%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-30px);filter:blur(6px)}}
+.phone{position:absolute;left:150px;top:470px;width:780px;height:1350px;border-radius:96px;background:#151515;padding:30px;
+  box-shadow:0 0 0 3px #3a3a3a,0 80px 160px -40px #000,0 0 120px -20px #ffffff22;
+  animation:phoneIn 1.1s cubic-bezier(.16,.84,.24,1) 0s both, phoneOut .8s cubic-bezier(.6,0,.4,1) 23.3s forwards}
+@keyframes phoneIn{from{opacity:0;transform:translateY(300px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes phoneOut{to{opacity:0;transform:translateY(200px) scale(.85)}}
+.screen{position:relative;width:720px;height:1290px;border-radius:70px;overflow:hidden;background:#000}
+.screen img{position:absolute;top:66px;left:0;width:720px;will-change:transform}
+.notch{position:absolute;top:16px;left:50%;width:170px;height:42px;margin-left:-85px;background:#1c1c1c!important;border-radius:30px;background:#000;z-index:3}
+.tap{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:#ffffff55;border:5px solid #fff;box-shadow:0 0 0 12px #00000022;opacity:0;z-index:4;
+  animation:tap 1.2s ease-out var(--s) both}
+@keyframes tap{0%{opacity:0;transform:scale(1.6)}25%{opacity:1;transform:scale(.8)}40%{transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
+.scene.last h2{font:700 104px "Space Grotesk";letter-spacing:-.04em;line-height:1}
+.scene.last p.sub{font:500 46px Inter;opacity:.75;margin-top:30px}
+.wa{background:#fff;color:#0b0b0b}.wa svg{fill:#0b0b0b}
+</style></head><body><div class="stage">
+<div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>SAFE PIXEL</div>
+<div class="caps">
+  <div class="cap" style="--s:.3s;--d:3.8s">Así quedó<br><b>Compushop</b></div>
+  <div class="cap" style="--s:4.1s;--d:3.2s">Se ve perfecto<br>en el celular</div>
+  <div class="cap" style="--s:7.3s;--d:2.9s">Diagnóstico gratis<br><b>en un toque</b></div>
+  <div class="cap" style="--s:10.2s;--d:5.4s">Sus servicios,<br><b>bien claros</b></div>
+  <div class="cap" style="--s:15.6s;--d:3.2s">Quiénes son:<br><b>misión y visión</b></div>
+  <div class="cap" style="--s:18.8s;--d:4.7s">Contacto directo<br><b>y WhatsApp</b></div>
+</div>
+<div class="phone"><div class="screen"><div class="notch"></div>
+  <img id="pg" src="compushop-movil.jpg" alt="">
+  <span class="tap" style="--s:8.1s;left:271px;top:884px"></span>
+  <span class="tap" style="--s:21.2s;left:242px;top:799px"></span>
+</div></div>
+<section class="scene last" style="--s:23.8s;--d:5.2s">
+  <div class="logo pop" style="--s:23.8s;--q:70px"><i></i><i></i><i></i><i></i></div>
+  <h2 class="in" style="--s:23.8s;--i:1;margin-top:70px">¿Quieres una página así?</h2>
+  <p class="sub in" style="--s:23.8s;--i:2">Cotiza gratis con Safe Pixel</p>
+  <div class="cta in" style="--s:23.8s;--i:3;margin-top:70px"><span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg> 55 6780 7245</span></div>
+  <p class="foot">safepixels.com.mx</p>
+</section>
+</div><script>
+// Recorrido: [segundo, posición en px CSS de la página real]; escala de la captura: 720/390
+const K = 720 / 390, T = 29;
+const pasos = [[0,0],[9.9,0],[11.0,1180],[11.9,1180],[12.5,1520],[13.1,1520],[13.7,2035],[14.3,2035],[14.9,2550],[15.6,2550],[16.5,3430],[17.3,3430],[17.9,3840],[18.8,3840],[19.8,4290],[22.0,4290],[22.9,4960],[29,4960]];
+document.getElementById('pg').animate(pasos.map(([t, y]) => ({ offset: t / T, transform: `translateY(${-y * K}px)`, easing: 'cubic-bezier(.65,0,.35,1)' })), { duration: T * 1000, fill: 'both' });
+window.seek = t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; });
+</script></body></html>
