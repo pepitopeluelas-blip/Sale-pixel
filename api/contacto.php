@@ -80,7 +80,8 @@ if (!empty($config['notify_email'])) {
     $cuerpo = "Nombre: $nombre\nWhatsApp: $telefono\nCorreo: $email\nServicio: $servicio\n\nMensaje:\n$mensaje\n";
     $headers = "From: Safe Pixel <{$config['from_email']}>\r\nContent-Type: text/plain; charset=UTF-8";
     if ($email !== '') $headers .= "\r\nReply-To: $email";
-    @mail($config['notify_email'], $asunto, $cuerpo, $headers);
+    // -f alinea el remitente técnico con contacto@ para que el aviso no caiga en Spam
+    @mail($config['notify_email'], $asunto, $cuerpo, $headers, '-f' . $config['from_email']);
 }
 
 responder(200, ['ok' => true]);
