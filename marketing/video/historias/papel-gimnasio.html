@@ -1,0 +1,160 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Papel recortado: el gimnasio de Marcos</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@700&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Estilo papel recortado con movimiento tipo stop-motion (12 cuadros por segundo). 28 s */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:#f4ead8}
+svg.defs{position:absolute;width:0;height:0}
+.paper{filter:url(#rugoso) drop-shadow(8px 10px 0 #0000002a)}
+.tex::after{content:"";position:absolute;inset:0;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none}
+.abs{position:absolute}
+.brand{position:absolute;top:60px;left:40px;display:flex;align-items:center;gap:14px;padding:12px 26px 12px 16px;border-radius:50px;background:#2b2b2b;color:#fff;font:700 30px "Space Grotesk";letter-spacing:.08em;z-index:20}
+.brand i{width:58px;height:46px;background:url(../logo-safepixel.png) center/contain no-repeat}
+.tag{position:absolute;top:76px;right:40px;padding:12px 20px;border-radius:30px;background:#fff;color:#333;font:700 22px Inter;letter-spacing:.12em;z-index:20}
+/* paisaje */
+.sky{position:absolute;inset:0;background:#bfe3ef}
+.sun{left:760px;top:240px;width:190px;height:190px;border-radius:50%;background:#ffcf4a}
+.hill{border-radius:50% 50% 0 0}
+.bld{background:#e9d7b9;border-radius:10px 10px 0 0}
+.win{position:absolute;width:44px;height:56px;background:#9fc9d8;border-radius:6px}
+.ground{left:0;right:0;top:1300px;bottom:0;background:#c9b48f}
+/* gimnasio */
+.gym{left:250px;top:720px;width:580px;height:590px;background:#e85d4a;border-radius:18px 18px 0 0}
+.gym .sign{position:absolute;left:-30px;right:-30px;top:-120px;height:140px;background:#2b2b2b;border-radius:16px;display:grid;place-items:center;font:700 82px Fredoka;color:#ffd21f;letter-spacing:.02em}
+.gym .door{position:absolute;left:200px;bottom:0;width:180px;height:300px;background:#7a2e24;border-radius:90px 90px 0 0}
+.gym .wd{position:absolute;top:70px;width:150px;height:150px;background:#ffe2b8;border-radius:12px}
+/* Marcos */
+.marcos{left:80px;top:930px;width:240px;height:420px}
+.marcos .hd{position:absolute;left:60px;top:0;width:130px;height:130px;border-radius:50%;background:#c98b62}
+.marcos .hd::before{content:"";position:absolute;left:10px;top:-8px;width:110px;height:55px;border-radius:60px 60px 10px 10px;background:#2b1b12}
+.marcos .ey{position:absolute;top:55px;width:16px;height:22px;border-radius:50%;background:#1d1d1d}
+.marcos .mo{position:absolute;left:44px;top:88px;width:44px;height:20px;border:7px solid #1d1d1d;border-top:0;border-radius:0 0 30px 30px}
+.marcos.sad .mo{transform:rotate(180deg);top:96px}
+.marcos .bd{position:absolute;left:40px;top:130px;width:170px;height:200px;border-radius:40px 40px 20px 20px;background:#2f80ed}
+.marcos .bd::after{content:"M";position:absolute;inset:0;display:grid;place-items:center;font:700 80px Fredoka;color:#fff}
+.marcos .lg{position:absolute;top:320px;width:44px;height:100px;background:#2b2b2b;border-radius:10px}
+.marcos .ar{position:absolute;top:150px;width:40px;height:150px;background:#c98b62;border-radius:20px;transform-origin:20px 10px}
+.dumb{position:absolute;width:150px;height:28px;background:#555;border-radius:10px}
+.dumb::before,.dumb::after{content:"";position:absolute;top:-26px;width:34px;height:80px;background:#2b2b2b;border-radius:8px}
+.dumb::before{left:-10px}.dumb::after{right:-10px}
+/* volantes */
+.fly{width:150px;height:200px;background:#fff8e1;border-radius:6px;display:grid;place-items:center;font:700 34px Fredoka;color:#e85d4a;text-align:center;line-height:1}
+/* celular grande */
+.phone{left:140px;top:420px;width:800px;height:1180px;background:#2b2b2b;border-radius:80px;padding:30px}
+.phone .sc{position:relative;width:100%;height:100%;border-radius:56px;background:#fffdf7;overflow:hidden}
+.srch{position:absolute;left:40px;right:40px;top:50px;height:110px;border-radius:60px;background:#fff;border:5px solid #2b2b2b;font:700 46px Fredoka;color:#2b2b2b;display:flex;align-items:center;padding:0 40px}
+.res{position:absolute;left:40px;right:40px;height:150px;border-radius:28px;background:#fff;border:5px solid #2b2b2b;padding:20px 30px}
+.res b{display:block;font:700 46px Fredoka;color:#2b2b2b}.res span{font:600 32px Inter;color:#666}
+.res.me{background:#2f80ed;border-color:#2b2b2b}.res.me b,.res.me span{color:#fff}
+.map{position:absolute;left:40px;right:40px;top:600px;height:420px;border-radius:30px;background:#cfe8c9;border:5px solid #2b2b2b;overflow:hidden}
+.road{position:absolute;background:#fff;}
+.pin{position:absolute;width:110px;height:110px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e85d4a;border:6px solid #2b2b2b}
+.pin::after{content:"";position:absolute;left:28px;top:28px;width:42px;height:42px;border-radius:50%;background:#fff}
+/* personas */
+.per{width:120px;height:260px}
+.per .h{position:absolute;left:25px;top:0;width:70px;height:70px;border-radius:50%}
+.per .b{position:absolute;left:10px;top:70px;width:100px;height:130px;border-radius:30px 30px 14px 14px}
+.per .l{position:absolute;top:195px;width:28px;height:65px;background:#2b2b2b;border-radius:8px}
+.bub{padding:26px 34px;border-radius:40px;background:#25d366;color:#fff;font:700 50px Fredoka;border:6px solid #2b2b2b}
+/* subtítulos tipo tira de papel */
+#kara{position:absolute;left:30px;right:30px;top:1610px;text-align:center;z-index:15}
+#kara span{display:inline-block;margin:8px 8px;padding:10px 22px;background:#fff;color:#2b2b2b;font:700 76px Fredoka;border-radius:12px;box-shadow:6px 8px 0 #0003;transform:rotate(var(--r))}
+#kara span.on{background:#ffd21f}
+.cta{left:90px;right:90px;top:520px;padding:70px 40px;border-radius:40px;background:#fff;border:8px solid #2b2b2b;text-align:center;display:flex;flex-direction:column;align-items:center;gap:30px}
+.cta .lo{width:220px;height:172px;background:url(../logo-safepixel.png) center/contain no-repeat;background-color:#111;border-radius:30px;padding:20px;background-origin:content-box}
+.cta h2{font:700 70px/1.05 Fredoka;color:#2b2b2b}.cta h2 b{display:block;font-size:150px;color:#e85d4a}
+.wa{display:inline-flex;align-items:center;gap:16px;padding:24px 46px;border-radius:70px;background:#25d366;color:#fff;font:700 50px Inter;border:6px solid #2b2b2b}
+.wa svg{width:54px;height:54px;fill:#fff}
+</style></head><body>
+<svg class="defs"><filter id="rugoso"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>
+<div class="stage" id="st">
+  <div class="sky"></div>
+  <div class="abs paper sun" id="sun"></div>
+  <div class="abs paper hill" style="left:-200px;top:980px;width:900px;height:500px;background:#8cc084"></div>
+  <div class="abs paper hill" style="left:450px;top:1040px;width:900px;height:450px;background:#79b072"></div>
+  <div class="abs paper bld tex" style="left:-20px;top:760px;width:220px;height:560px"><i class="win" style="left:30px;top:40px"></i><i class="win" style="left:120px;top:40px"></i><i class="win" style="left:30px;top:150px"></i></div>
+  <div class="abs paper bld tex" style="left:860px;top:700px;width:240px;height:620px;background:#dcc7a5"><i class="win" style="left:40px;top:50px"></i><i class="win" style="left:140px;top:50px"></i><i class="win" style="left:40px;top:170px"></i></div>
+  <div class="abs paper ground tex"></div>
+  <div class="abs paper gym tex" id="gym"><div class="sign">GYM MARCOS</div><i class="wd" style="left:30px"></i><i class="wd" style="right:30px"></i><i class="door"></i></div>
+  <div class="abs paper marcos" id="marcos"><i class="lg" style="left:70px"></i><i class="lg" style="left:135px"></i><i class="ar" id="arL" style="left:15px"></i><i class="ar" id="arR" style="left:195px"></i><i class="bd"></i><i class="hd"><i class="ey" style="left:36px"></i><i class="ey" style="left:80px"></i><i class="mo"></i></i></div>
+  <div class="abs paper dumb" id="dumb" style="left:170px;top:1290px"></div>
+  <div id="flyers"></div>
+  <div class="abs paper bub" id="pocos" style="left:420px;top:520px;background:#fff;color:#2b2b2b">Hoy: 2 clientes 😕</div>
+  <div class="abs paper phone" id="phone"><div class="sc">
+    <div class="srch" id="srch"></div>
+    <div class="res me" id="r1" style="top:200px"><b>Gym Marcos · Coacalco</b><span>Abierto · Horarios · Precios</span></div>
+    <div class="res" id="r2" style="top:370px"><b>Gimnasio del centro</b><span>Tultitlán</span></div>
+    <div class="map" id="map"><i class="road" style="left:0;right:0;top:180px;height:40px"></i><i class="road" style="left:300px;top:0;bottom:0;width:40px"></i><i class="pin" id="pin" style="left:330px;top:90px"></i></div>
+  </div></div>
+  <div id="people"></div>
+  <div class="abs paper bub" id="insc" style="left:480px;top:540px">¡Me inscribo! 💪</div>
+  <div class="abs paper bub" id="insc2" style="left:120px;top:690px;background:#fff;color:#2b2b2b">¡Bienvenido! Te esperamos 🙌</div>
+  <div class="abs paper cta" id="cta"><div class="lo"></div><h2>Tu página web desde<b>$1,999</b></h2>
+    <span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>55 6780 7245</span></div>
+  <div class="brand"><i></i>SAFE PIXEL</div><div class="tag">HISTORIA DE EJEMPLO</div>
+  <div id="kara"></div>
+</div>
+<script>
+const SC = [0, 2.5, 7.2, 11.5, 16.7, 18.5];
+const FR = [[.4, 2.2, 'Marcos abrió un gimnasio en Coacalco.'], [2.56, 4.76, 'Repartió volantes, pegó carteles…'], [5.24, 6.79, 'y llegaron muy pocos.'],
+  [7.32, 10.96, 'Porque hoy, la gente busca "gimnasio cerca de mí" en su celular.'], [11.58, 14.75, 'Con su página web y su ficha en Google Maps, ahora lo encuentran,'],
+  [15.1, 16.44, 'ven sus horarios y precios…'], [16.78, 17.92, 'y se inscriben por WhatsApp.'], [18.54, 20.14, 'Tu negocio también puede aparecer.'],
+  [20.71, 23.36, 'Página web desde $1,999|30 pesos.'], [23.74, 25.6, 'Cotiza gratis con Safe Pixel.']];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, d = .5) => clamp((t - a) / d);
+const back = x => { x = clamp(x); const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const $ = id => document.getElementById(id);
+// subtítulos
+const CH = [];
+FR.forEach(([a, b, s]) => { const w = s.split(' ').map(x => { const [t, p] = x.split('|'); return { t, p: p ? +p : t.length + 2 }; }); const tot = w.reduce((k, x) => k + x.p, 0); let c = a;
+  w.forEach(x => { x.a = c; c += (b - a) * x.p / tot; x.b = c; }); for (let i = 0; i < w.length; i += 3) { const g = w.slice(i, i + 3); if (g.length === 1 && i) { CH[CH.length - 1].w.push(g[0]); CH[CH.length - 1].b = g[0].b; continue; } CH.push({ a: g[0].a, b: g[g.length - 1].b, w: g }); } });
+let last = -1;
+function karaoke(t) { const k = $('kara'); const i = CH.findIndex((c, j) => t >= c.a - .05 && t < (CH[j + 1] ? Math.min(CH[j + 1].a - .05, c.b + .5) : c.b + .6));
+  if (i !== last) { k.innerHTML = i < 0 ? '' : CH[i].w.map((x, n) => `<span style="--r:${(n % 2 ? 1 : -1) * (1 + n)}deg">${x.t}</span>`).join(''); last = i; }
+  if (i >= 0) [...k.children].forEach((s, n) => s.classList.toggle('on', t >= CH[i].w[n].a && t < CH[i].w[n].b + .05)); }
+// volantes y personas
+const FL = [];
+for (let i = 0; i < 6; i++) { const d = document.createElement('div'); d.className = 'abs paper fly tex'; d.innerHTML = 'GYM<br>MARCOS<br>💪'; $('flyers').appendChild(d); FL.push(d); }
+const PC = [['#f2994a', '#6b4226'], ['#9b51e0', '#2b1b12'], ['#27ae60', '#c98b62']]; const PP = [];
+PC.forEach(([b, h]) => { const d = document.createElement('div'); d.className = 'abs paper per'; d.innerHTML = `<i class="l" style="left:30px"></i><i class="l" style="left:62px"></i><i class="b" style="background:${b}"></i><i class="h" style="background:${h}"></i>`; $('people').appendChild(d); PP.push(d); });
+const vis = (el, k, x, y, rot = 0, s = 1) => { el.style.opacity = k > .01 ? 1 : 0; el.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg) scale(${Math.max(.001, k * s)})`; };
+
+window.seek = tr => {
+  karaoke(tr);
+  const t = Math.floor(tr * 12) / 12; // stop-motion
+  const j = n => Math.sin(Math.floor(tr * 12) * 12.9898 + n) * 1.2; // temblor de papel
+  // escena del barrio visible hasta que entra el celular
+  const phoneIn = ease(prog(t, SC[2] + .2, .6)) * (1 - ease(prog(t, SC[4] - .1, .5)));
+  $('sun').style.transform = `rotate(${t * 20}deg)`;
+  // Marcos
+  const sad = t > SC[1] + 2.4 && t < SC[3];
+  $('marcos').className = 'abs paper marcos' + (sad ? ' sad' : '');
+  $('marcos').style.transform = `translate(${Math.sin(t * 3) * 4}px,${Math.abs(Math.sin(t * 4)) * -8}px) rotate(${j(1)}deg)`;
+  const lift = t < SC[1] ? Math.abs(Math.sin(t * 3)) : 0;
+  $('arL').style.transform = `rotate(${t < SC[1] ? 160 - lift * 40 : (t < SC[2] ? 120 + Math.sin(t * 6) * 30 : 10)}deg)`;
+  $('arR').style.transform = `rotate(${t < SC[1] ? -160 + lift * 40 : (t > SC[4] ? -150 + Math.sin(t * 8) * 20 : -10)}deg)`;
+  $('dumb').style.transform = `translate(${-40}px,${t < SC[1] ? -330 - lift * 70 : 0}px) rotate(${t < SC[1] ? 0 : -8}deg)`;
+  // volantes: vuelan y caen al suelo
+  FL.forEach((f, i) => { const a = SC[1] + .2 + i * .35; const k = prog(t, a, 1.3); const show = t > a && t < SC[2] + .6;
+    f.style.opacity = show ? 1 : 0; const x = 260 + i * 120 + Math.sin(k * 6 + i) * 60, y = 1100 - Math.sin(k * Math.PI) * 500 + k * 150;
+    f.style.transform = `translate(${x}px,${y}px) rotate(${k * 300 * (i % 2 ? 1 : -1) + j(i)}deg) scale(.8)`; });
+  vis($('pocos'), back(prog(t, SC[1] + 2.6, .4)) * (1 - prog(t, SC[2], .2)), 0, 0, -4 + j(3));
+  // celular con búsqueda y mapa
+  $('phone').style.opacity = phoneIn > .01 ? 1 : 0; $('phone').style.transform = `translateY(${(1 - phoneIn) * 1400}px) rotate(${(1 - phoneIn) * 8 + j(5) * .5}deg)`;
+  const q = 'gimnasio cerca de mí'; const n = Math.floor(q.length * prog(t, SC[2] + 1.0, 1.6)); $('srch').textContent = '🔍 ' + q.slice(0, n);
+  vis($('r1'), back(prog(t, SC[3] + .2, .4)), 0, 0, j(6) * .3); vis($('r2'), back(prog(t, SC[2] + 3.0, .4)), 0, t > SC[3] + .2 ? 0 : -170 * 0, j(7) * .3);
+  $('r1').style.zIndex = 2; if (t < SC[3] + .2) $('r2').style.transform += ' translateY(-170px)';
+  vis($('map'), back(prog(t, SC[3] + 1.2, .5)), 0, 0, j(8) * .3);
+  vis($('pin'), back(prog(t, SC[3] + 1.8, .4)), 0, Math.abs(Math.sin(t * 5)) * -30, -45);
+  // gente que entra al gym y burbuja de WhatsApp
+  PP.forEach((p, i) => { const k = ease(prog(t, SC[4] + i * .35, 1.2)); p.style.opacity = t > SC[4] - .1 && t < SC[5] + .4 ? 1 : 0;
+    p.style.transform = `translate(${1150 - k * (560 + i * 30)}px,${1060 + Math.abs(Math.sin(t * 10 + i)) * -14}px) rotate(${j(i + 9)}deg)`; });
+  vis($('insc'), back(prog(t, SC[4] + .4, .4)) * (1 - prog(t, SC[5] + .2, .2)), 0, 0, 3 + j(12));
+  vis($('insc2'), back(prog(t, SC[4] + 1.0, .4)) * (1 - prog(t, SC[5] + .2, .2)), 0, 0, -3 + j(13));
+  // cierre
+  const c = back(prog(t, SC[5] + .4, .6)); $('cta').style.opacity = c > .01 ? 1 : 0; $('cta').style.transform = `rotate(${(1 - c) * -10 + j(14) * .4}deg) scale(${Math.max(.001, c)})`;
+  $('gym').style.transform = `rotate(${j(15) * .3}deg)`;
+};
+window.seek(0);
+</script></body></html>
