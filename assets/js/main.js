@@ -145,6 +145,19 @@ function initForm() {
   const form = document.getElementById("contactForm");
   const msg = document.getElementById("formMsg");
 
+  // Anti-robots invisible: ficha firmada por el servidor + interacción real con el formulario
+  let ficha = null, fichaEn = 0, toques = 0;
+  const pedirFicha = async () => {
+    try {
+      const r = await fetch("api/token.php", { cache: "no-store" });
+      const d = await r.json();
+      if (d.t) { ficha = d.t; fichaEn = Date.now(); }
+    } catch (_) { /* sin ficha: se reintenta al enviar */ }
+  };
+  setTimeout(pedirFicha, 600);
+  ["input", "keydown", "pointerdown", "touchstart"].forEach(ev =>
+    form.addEventListener(ev, () => { toques++; }, { passive: true }));
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
     msg.className = "form-msg";
@@ -162,7 +175,14 @@ function initForm() {
     btn.disabled = true;
     btn.textContent = "Enviando...";
     try {
-      const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+      if (!ficha) await pedirFicha();
+      if (!ficha) throw new Error("Sin ficha");
+      const espera = 4500 - (Date.now() - fichaEn);
+      if (espera > 0) await new Promise(r => setTimeout(r, espera));
+      const datos = new FormData(form);
+      datos.append("tk", ficha);
+      datos.append("it", String(Math.max(1, toques)));
+      const res = await fetch(form.action, { method: "POST", body: datos });
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Error");
       msg.textContent = "¡Gracias! Te contactaremos muy pronto 🚀";

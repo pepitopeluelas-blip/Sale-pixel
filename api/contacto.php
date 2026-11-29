@@ -23,7 +23,16 @@ if (!empty($_POST['website'])) {
 }
 
 require __DIR__ . '/db.php';
+require __DIR__ . '/antispam.php';
 $config = config();
+
+// Anti-robots invisible: ficha firmada, tiempo mínimo, interacción y reglas de contenido.
+// A los robots se les responde "ok" para que no insistan, pero no se guarda ni se avisa.
+$motivo = motivo_spam($_POST);
+if ($motivo !== '') {
+    error_log('SafePixel contacto descartado (' . $motivo . ') desde ' . ($_SERVER['REMOTE_ADDR'] ?? '?'));
+    responder(200, ['ok' => true]);
+}
 
 // Limpieza y validación
 $campo = fn(string $k, int $max) => mb_substr(trim((string)($_POST[$k] ?? '')), 0, $max);
