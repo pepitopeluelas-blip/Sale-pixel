@@ -1,0 +1,64 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Caricatura 3D: el taller de Don Beto</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@700&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="motor.css"></head><body><div class="stage">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="brand"><i></i>SAFE PIXEL</div><div class="tag">HISTORIA DE EJEMPLO</div>
+<div class="cta" id="cta"><div class="p">Chatbot de WhatsApp<b>$2,499</b></div>
+  <span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>55 6780 7245</span></div>
+<div id="kara"></div></div>
+<script src="../three.min.js"></script><script src="../logo-data.js"></script><script src="motor.js"></script>
+<script>
+const SC = [0, 4.0, 8.2, 11.7, 16.3, 19.5];
+const MSG = [['Carlos', '¿Cuánto la afinación?'], ['Lupe', '¿Ya está mi carro?'], ['Toño', '¿Tienen lugar hoy?']];
+let bubs, busy, ready, tires;
+Caricatura({
+  SC, wall: 0xdfe6ea, floor: 0x8a8f94, baseboard: 0xb8c2c9, counterFront: 0x4a5a6a, counterTop: 0xc9ced3, counterLines: 0x3a4855,
+  sign: ['Taller Don Beto', '#e67e22', 128],
+  FR: [[0.40, 1.39, 'Imagina a Don Beto:'], [1.90, 3.71, 'tiene un taller mecánico en Cuautitlán.'], [4.04, 5.16, 'Todo el día le escriben:'],
+       [5.65, 6.71, '¿cuánto cuesta la afinación?'], [7.05, 7.75, '¿Ya está mi carro?'], [8.31, 11.05, 'Y con las manos llenas de grasa, no puede contestar.'],
+       [11.73, 15.89, 'Con un chatbot de WhatsApp, sus clientes reciben precios al instante y agendan su cita.'],
+       [16.32, 18.93, 'Y cuando el carro está listo, el bot les avisa solito.'], [19.51, 22.69, 'Chatbot de WhatsApp desde $2,499|34 pesos.'], [23.06, 24.88, 'Cotiza gratis con Safe Pixel.']],
+  CAM: [[0, [0, 3.4, 15], [0, 2.9, 0]], [3.9, [0, 3.3, 11.5], [0, 2.9, 0]], [8.1, [1.4, 3.0, 10], [.6, 2.7, 0]], [11.6, [-1.2, 3.2, 10.8], [0, 2.8, 0]],
+        [16.2, [1.6, 3.0, 9.8], [1.0, 2.7, 0]], [19.4, [0, 3.3, 10.5], [0, 3.0, 0]], [21.5, [0, 3.2, 13.5], [0, 3.9, 0]], [27, [0, 3.2, 13], [0, 3.9, 0]]],
+  hero: { skin: 0xd99a6c, shirt: 0x2f5d8a, pants: 0x2f5d8a, sleeves: true, apron: ['TALLER', 'DON BETO'], apronColor: '#24486b', glove: 0x5b4636, mustache: 0x2b2b2b, hat: 'gorra', hatColor: 0xe67e22, nose: 0xc9805a },
+  setup(a) {
+    const { add, M, THREE } = a;
+    tires = new THREE.Group(); tires.position.set(-2.15, 1.76, .6); a.scene.add(tires);
+    for (let i = 0; i < 3; i++) { const tr = add(new THREE.TorusGeometry(.32, .14, 14, 28), M(0x1e1e1e, { roughness: .9 }), 0, .14 + i * .27, 0, tires); tr.rotation.x = Math.PI / 2; add(new THREE.CylinderGeometry(.19, .19, .1, 20), M(0x9aa3ab, { metalness: .6, roughness: .3 }), 0, .14 + i * .27, 0, tires); }
+    const wr = new THREE.Group(); wr.position.set(-1.0, 1.78, 1.1); wr.rotation.set(-Math.PI / 2, 0, .5); a.scene.add(wr);
+    add(new THREE.BoxGeometry(.09, .7, .04), M(0xb0b8bf, { metalness: .8, roughness: .25 }), 0, 0, 0, wr); add(new THREE.TorusGeometry(.12, .045, 8, 16, 4.6), M(0xb0b8bf, { metalness: .8, roughness: .25 }), 0, .42, 0, wr);
+    // manchas de grasa en el mandil
+    [[-.3, 1.8], [.25, 2.3], [.4, 1.6]].forEach(([x, y]) => add(new THREE.SphereGeometry(.09, 10, 8), M(0x2a2018), x, y, .86, a.hero.g, false).scale.set(1, .7, .2));
+    bubs = MSG.map(() => a.card(1.7, .6, 680)); busy = a.card(1.9, .62, 700); ready = a.card(1.9, .64, 720);
+  },
+  update(t, a) {
+    const { SC, prog, ease, show, bub } = a;
+    const stress = ease(prog(t, SC[1] + 1.2, .4)) * (1 - ease(prog(t, SC[3] + .5, .4)));
+    a.pose(a.hero, t, { wave: (t < 3.6 ? 1 - prog(t, 3.1, .5) : 0) + (t > SC[5] + .6 ? prog(t, SC[5] + .6, .5) : 0), stress, look: t > SC[1] && t < SC[3] ? .35 : 0,
+      thumbs: ease(prog(t, SC[3] + 1.4, .4)) * (1 - ease(prog(t, SC[5] - .3, .4))) });
+    tires.rotation.y = Math.sin(t * .5) * .3;
+    bubs.forEach((b, i) => { const lost = prog(t, SC[2] + .3 + i * .2, .4) > .5, ok = prog(t, SC[3] + 1.5 + i * .7, .2) > .5;
+      show(b, t, SC[1] + .3 + i * 1.3, SC[4] - .2, [1.3 + (i % 2) * .1, 2.6 + i * .66, 1.6], .82, i % 2 ? -.04 : .04);
+      if (ok) bub(b, MSG[i][0], '✓ Respondido', '#22c55e', '#fff', 1); else if (lost) bub(b, MSG[i][0], 'Sin respuesta…', '#9a9a9a', '#fff', 1); else bub(b, MSG[i][0], MSG[i][1], '#ffffff', '#111', 1); });
+    show(busy, t, SC[2] + .4, SC[3] - .1, [.25, 4.95, 1.2], .9, .05); bub(busy, '✋ Manos ocupadas', '', '#e11d48', '#fff', -1);
+    show(ready, t, SC[4] + .5, SC[5] - .1, [.25, 4.95, 1.2], .95, -.04); bub(ready, 'Asistente del taller', '🚗 Tu carro está listo', '#22c55e', '#fff', -1);
+  },
+  screen(t, c, a) {
+    const { SC, rr, txt, prog } = a;
+    if (t < SC[3]) return false;
+    c.fillStyle = '#efeae2'; c.fillRect(0, 0, 960, 600); c.fillStyle = '#008069'; c.fillRect(0, 0, 960, 90);
+    txt(c, 'Chatbot · Taller Don Beto', 30, 46, '700 40px Fredoka', '#fff'); rr(c, 760, 22, 170, 46, 23); c.fillStyle = '#25d366'; c.fill(); txt(c, 'Activo', 845, 46, '700 30px Inter', '#fff', 'center');
+    const R = t < SC[4] ? [['¿Cuánto la afinación?', 'Afinación desde $890'], ['¿Tienen lugar hoy?', 'Sí: hoy 4:00 p. m. ¿Te aparto?'], ['Sí, por favor', 'Listo, cita agendada ✓']]
+                        : [['', 'Tu carro está listo ✓'], ['', 'Total: $890 · Te esperamos']];
+    let y = 115; const t0 = t < SC[4] ? SC[3] : SC[4];
+    R.forEach((r, i) => [[r[0], false, 1.0 + i * 1.3], [r[1], true, 1.5 + i * 1.3]].forEach(([s, me, at]) => { if (!s) return; const k = prog(t - t0, at, .3); if (k <= 0) { y += 80; return; }
+      c.font = '600 32px Inter'; const w = c.measureText(s).width + 44; const x = me ? 930 - w : 30; c.globalAlpha = k; rr(c, x, y, w, 62, 20); c.fillStyle = me ? '#d9fdd3' : '#fff'; c.fill(); txt(c, s, x + 22, y + 32, '600 32px Inter', '#111'); y += 80; c.globalAlpha = 1; }));
+  },
+  phoneScreen(t, c, a) {
+    const { SC, txt, prog } = a; const bot = t >= SC[3]; const n = bot ? 0 : Math.min(9, Math.floor(prog(t, SC[1] + .3, 3.5) * 9));
+    txt(c, bot ? 'Bot activo' : 'WhatsApp', 150, 70, '700 40px Inter', bot ? '#4ade80' : '#e9edef', 'center');
+    c.fillStyle = bot ? '#22c55e' : n ? '#25d366' : '#2a3942'; c.beginPath(); c.arc(150, 290, 95, 0, 7); c.fill(); txt(c, bot ? '✓' : String(n), 150, 296, '700 120px Inter', '#fff', 'center');
+    a.phone.rotation.z = t > SC[1] + .3 && t < SC[3] ? Math.sin(t * 70) * .03 : 0;
+  }
+});
+</script></body></html>
