@@ -13,3 +13,8 @@ Videos verticales 1080x1920 que cuentan un caso de ejemplo (personajes ficticios
 - `historia.css`: textos de arriba, etiqueta, precio y botón de WhatsApp. `logo-data.js` lleva el logotipo para dibujarlo en la pantalla 3D.
 - Grabar: `node ../herramientas/render.js <ruta absoluta> <seg> full <carpeta>` (≈3 min), luego `musica.py`, `colocar_voz.py` (voz en 0.4 s) y `mezclar.sh`.
 - Voz: ElevenLabs, Arturo (`svrHd8NySjbCTALnWLoS`), `eleven_v4`; audios en `audio/`.
+
+## Estilo caricatura (pedido por el dueño el 2026-11-29)
+`caricatura/` — personajes 3D de figuras simples (cabeza grande, bigote, gorro, mandil con el nombre del negocio), cuarto cálido con mostrador, reloj y ventana (día/noche), subtítulos grandes palabra por palabra (blanco con contorno negro; la palabra que suena en amarillo).
+- `caricatura/taqueria.html` → `taqueria.mp4`: Don Memo (misma voz que `audio/voz-taqueria.mp3`).
+- Para otra historia: copia el archivo, cambia `FR` (frases con su inicio y fin), `SC`, la cámara `CAM`, el personaje (`guy({...})`) y los objetos del mostrador.

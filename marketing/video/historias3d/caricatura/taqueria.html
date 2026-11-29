@@ -1,0 +1,258 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Caricatura 3D: la taquería de Don Memo</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@700&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Historia en caricatura 3D (personajes de figuras simples, cuarto cálido, subtítulos palabra por palabra). 28.5 s */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#e9e1d3;font-family:Inter}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.brand{position:absolute;top:60px;left:40px;display:flex;align-items:center;gap:14px;padding:12px 26px 12px 16px;border-radius:50px;background:#0b0b0bcc;color:#fff;font:700 30px "Space Grotesk";letter-spacing:.08em}
+.brand i{width:58px;height:46px;background:url(../../logo-safepixel.png) center/contain no-repeat}
+.tag{position:absolute;top:76px;right:40px;padding:12px 20px;border-radius:30px;background:#ffffffcc;color:#333;font:700 22px Inter;letter-spacing:.12em}
+#kara{position:absolute;left:40px;right:40px;top:1330px;text-align:center;font:700 112px/1.05 Fredoka;letter-spacing:-.01em}
+#kara span{color:#fff;-webkit-text-stroke:16px #111;paint-order:stroke fill;display:inline-block;margin:0 .14em;transition:none}
+#kara span.on{color:#ffd21f;transform:scale(1.08)}
+.cta{position:absolute;left:0;right:0;top:190px;display:flex;flex-direction:column;align-items:center;gap:26px;opacity:0}
+.cta .p{font:700 64px Fredoka;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill;text-align:center;line-height:1.05}
+.cta .p b{display:block;font-size:150px;color:#ffd21f}
+.wa{display:inline-flex;align-items:center;gap:16px;padding:24px 46px;border-radius:70px;background:#25d366;color:#fff;font:700 50px Inter;box-shadow:0 12px 0 #128c4a,0 30px 50px -10px #0006}
+.wa svg{width:54px;height:54px;fill:#fff}
+</style></head><body><div class="stage">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="brand"><i></i>SAFE PIXEL</div><div class="tag">HISTORIA DE EJEMPLO</div>
+<div class="cta" id="cta"><div class="p">Chatbot de WhatsApp<b>$2,499</b></div>
+  <span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>55 6780 7245</span></div>
+<div id="kara"></div>
+</div>
+<script src="../three.min.js"></script><script src="../logo-data.js"></script>
+<script>
+// ---------- Tiempos (voz colocada en 0.4 s) ----------
+const SC = [0, 3.28, 8.47, 12.0, 18.17, 22.0], T = 28.5;
+const FR = [ // [inicio, fin, texto]  ("palabra|peso" para palabras que se dicen largas)
+  [0.40, 1.34, 'Imagina a Don Memo,'], [1.69, 2.79, 'con su taquería en Coacalco.'],
+  [3.28, 4.48, 'Son las 11 de la noche.'], [4.97, 5.46, 'Ya cerró…'], [6.08, 7.86, 'y el WhatsApp no deja de sonar.'],
+  [8.47, 11.38, 'Cada mensaje sin contestar, es un cliente que se va con otro.'],
+  [12.02, 13.20, 'Con un chatbot de WhatsApp,'], [13.46, 15.47, 'cada mensaje recibe respuesta al instante:'], [15.80, 17.80, 'el menú, los precios y el horario.'],
+  [18.17, 21.58, 'Y los pedidos para mañana quedan anotados, aunque él esté dormido.'],
+  [22.02, 25.25, 'Chatbot de WhatsApp desde $2,499|34 pesos'], [25.56, 27.10, 'Cotiza gratis con Safe Pixel.']];
+// Palabras con su tiempo, agrupadas de a 3
+const CH = [];
+FR.forEach(([a, b, s]) => {
+  const w = s.split(' ').map(x => { const [t, p] = x.split('|'); return { t, p: p ? +p : t.length + 2 }; });
+  const tot = w.reduce((k, x) => k + x.p, 0); let c = a;
+  w.forEach(x => { x.a = c; c += (b - a) * x.p / tot; x.b = c; });
+  for (let i = 0; i < w.length; i += 3) { const g = w.slice(i, i + 3); if (g.length === 1 && i) { CH[CH.length - 1].w.push(g[0]); CH[CH.length - 1].b = g[0].b; continue; } CH.push({ a: g[0].a, b: g[g.length - 1].b, w: g }); }
+});
+const kara = document.getElementById('kara'); let lastChunk = -1;
+function karaoke(t) {
+  const i = CH.findIndex((c, j) => t >= c.a - .05 && t < (CH[j + 1] ? Math.min(CH[j + 1].a - .05, c.b + .5) : c.b + .6));
+  if (i !== lastChunk) { kara.innerHTML = i < 0 ? '' : CH[i].w.map(x => `<span>${x.t}</span>`).join(''); lastChunk = i; }
+  if (i >= 0) [...kara.children].forEach((s, k) => s.classList.toggle('on', t >= CH[i].w[k].a && t < CH[i].w[k].b + .05));
+}
+
+// ---------- Utilidades ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, a, d = .5) => clamp((t - a) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function txt(c, s, x, y, f, col, al = 'left') { c.font = f; c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(s, x, y); }
+function ctex(w, h) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return { cv, c: cv.getContext('2d'), t, w, h }; }
+const M = (col, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: col, roughness: .8, metalness: 0 }, o));
+
+// ---------- Render, cámara, luces ----------
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe9e1d3);
+const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+const hemi = new THREE.HemisphereLight(0xfff4e6, 0x8a7a6a, .95); scene.add(hemi);
+const sunL = new THREE.DirectionalLight(0xffffff, .75); sunL.position.set(4, 9, 7); sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048);
+Object.assign(sunL.shadow.camera, { left: -7, right: 7, top: 8, bottom: -3 }); sunL.shadow.radius = 6; scene.add(sunL);
+const glowL = new THREE.PointLight(0x7cf2a8, 0, 6); glowL.position.set(1.7, 2.6, 1.2); scene.add(glowL);
+const add = (geo, mat, x, y, z, p = scene, sh = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = sh; m.receiveShadow = true; p.add(m); return m; };
+
+// ---------- Cuarto ----------
+const wallM = M(0xe9e1d3), floorM = M(0x9c8a73);
+add(new THREE.PlaneGeometry(60, 30), wallM, 0, 10, -2.2, scene, false);
+const fl = add(new THREE.PlaneGeometry(90, 90), floorM, 0, 0, 0, scene, false); fl.rotation.x = -Math.PI / 2;
+add(new THREE.BoxGeometry(30, .5, .1), M(0xd8cdbb), 0, .25, -2.14, scene, false);
+// Letrero
+const SIGN = ctex(1200, 360); { const c = SIGN.c; rr(c, 10, 10, 1180, 340, 60); c.fillStyle = '#c0392b'; c.fill(); c.lineWidth = 16; c.strokeStyle = '#fff'; c.stroke(); }
+const signM = add(new THREE.PlaneGeometry(3.3, 1), new THREE.MeshStandardMaterial({ map: SIGN.t, roughness: .7 }), 0, 5.55, -2.15, scene, false);
+// Ventana
+const WIN = ctex(400, 400);
+add(new THREE.BoxGeometry(1.9, 1.9, .12), M(0xffffff), -2.5, 3.7, -2.17, scene, false);
+add(new THREE.PlaneGeometry(1.65, 1.65), new THREE.MeshBasicMaterial({ map: WIN.t, toneMapped: false }), -2.5, 3.7, -2.1, scene, false);
+add(new THREE.BoxGeometry(.08, 1.65, .05), M(0xffffff), -2.5, 3.7, -2.07, scene, false); add(new THREE.BoxGeometry(1.65, .08, .05), M(0xffffff), -2.5, 3.7, -2.07, scene, false);
+// Reloj
+const clock = new THREE.Group(); clock.position.set(2.45, 4.6, -2.1); scene.add(clock);
+add(new THREE.CircleGeometry(.55, 48), M(0xffffff), 0, 0, 0, clock, false);
+add(new THREE.TorusGeometry(.56, .07, 12, 48), M(0xd63031), 0, 0, .02, clock);
+for (let i = 0; i < 12; i++) { const m = add(new THREE.BoxGeometry(.03, .1, .02), M(0x222222), Math.sin(i / 12 * 6.283) * .45, Math.cos(i / 12 * 6.283) * .45, .02, clock, false); m.rotation.z = -i / 12 * 6.283; }
+const hh = new THREE.Group(), mh = new THREE.Group(); clock.add(hh); clock.add(mh); hh.position.z = mh.position.z = .04;
+add(new THREE.BoxGeometry(.05, .26, .02), M(0x111111), 0, .13, 0, hh, false); add(new THREE.BoxGeometry(.035, .38, .02), M(0x111111), 0, .19, 0, mh, false);
+// Mostrador
+const wood = M(0xc98a4b), woodD = M(0xa86a35);
+add(new THREE.BoxGeometry(5.6, 1.6, 1.3), woodD, 0, .8, .7);
+add(new THREE.BoxGeometry(5.9, .16, 1.7), wood, 0, 1.68, .7);
+for (let i = -2; i <= 2; i++) add(new THREE.BoxGeometry(.06, 1.4, .02), M(0x8f5a2c), i * 1.1, .8, 1.36, scene, false);
+// Trompo
+const trompo = new THREE.Group(); trompo.position.set(-2.1, 1.76, .55); scene.add(trompo);
+add(new THREE.CylinderGeometry(.03, .03, 1.7, 8), M(0x999999, { metalness: .6, roughness: .3 }), 0, .85, 0, trompo);
+const meat = add(new THREE.CylinderGeometry(.27, .4, .95, 20), M(0xc0532a), 0, .75, 0, trompo);
+for (let i = 0; i < 5; i++) add(new THREE.TorusGeometry(.36 - i * .025, .03, 6, 24), M(0x8e3216), 0, .38 + i * .19, 0, trompo).rotation.x = Math.PI / 2;
+add(new THREE.SphereGeometry(.18, 16, 12), M(0xf6c445), 0, 1.4, 0, trompo);
+for (let i = 0; i < 4; i++) { const l = add(new THREE.ConeGeometry(.05, .3, 6), M(0x3fae49), Math.cos(i * 1.57) * .06, 1.6, Math.sin(i * 1.57) * .06, trompo); l.rotation.set(Math.sin(i * 1.57) * .5, 0, -Math.cos(i * 1.57) * .5); }
+add(new THREE.CylinderGeometry(.3, .3, .06, 20), M(0x777777, { metalness: .5 }), 0, .03, 0, trompo);
+// Platos con tacos
+for (let i = 0; i < 2; i++) { const p = new THREE.Group(); p.position.set(-1.0 + i * .7, 1.78, 1.05); scene.add(p);
+  add(new THREE.CylinderGeometry(.26, .22, .05, 24), M(0xffffff), 0, 0, 0, p);
+  for (let j = 0; j < 2; j++) { const tc = add(new THREE.CylinderGeometry(.13, .13, .05, 20, 1, false, 0, Math.PI), M(0xf0d58c), -.07 + j * .14, .08, 0, p); tc.rotation.set(0, 0, Math.PI / 2); } }
+// Celular
+const phone = new THREE.Group(); phone.position.set(.55, 1.78, 1.0); phone.rotation.x = -.45; scene.add(phone);
+add(new THREE.BoxGeometry(.5, .92, .05), M(0x1a1a1a, { roughness: .3 }), 0, .46, 0, phone);
+const PH = ctex(300, 560); add(new THREE.PlaneGeometry(.44, .84), new THREE.MeshBasicMaterial({ map: PH.t, toneMapped: false }), 0, .46, .03, phone, false);
+// Monitor
+const mon = new THREE.Group(); mon.position.set(1.85, 1.76, .4); mon.rotation.y = -.35; scene.add(mon);
+add(new THREE.BoxGeometry(1.7, 1.12, .08), M(0x222222, { roughness: .4 }), 0, .95, 0, mon);
+add(new THREE.BoxGeometry(.12, .4, .08), M(0x333333), 0, .2, -.05, mon); add(new THREE.BoxGeometry(.7, .04, .4), M(0x333333), 0, .02, 0, mon);
+const SCR = ctex(960, 600); add(new THREE.PlaneGeometry(1.6, 1.0), new THREE.MeshBasicMaterial({ map: SCR.t, toneMapped: false }), 0, .95, .045, mon, false);
+
+// ---------- Personajes ----------
+function guy(o) {
+  const g = new THREE.Group(); scene.add(g);
+  const skin = M(o.skin), shirt = M(o.shirt), pants = M(o.pants), blk = M(0x161616), wht = M(0xffffff);
+  add(new THREE.CylinderGeometry(.26, .24, 1.3, 20), pants, -.32, .65, 0, g); add(new THREE.CylinderGeometry(.26, .24, 1.3, 20), pants, .32, .65, 0, g);
+  add(new THREE.CylinderGeometry(.72, .85, 1.7, 32), shirt, 0, 2.05, 0, g);
+  add(new THREE.SphereGeometry(.72, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), shirt, 0, 2.9, 0, g);
+  if (o.apron) { const A = ctex(800, 520); const c = A.c;
+    g.userData.apron = () => { c.fillStyle = '#151515'; c.fillRect(0, 0, 800, 520); txt(c, o.apron[0], 400, 120, '700 82px Fredoka', '#fff', 'center'); txt(c, o.apron[1], 400, 215, '700 82px Fredoka', '#fff', 'center'); A.t.needsUpdate = true; };
+    add(new THREE.CylinderGeometry(.74, .87, 1.45, 32, 1, true, -1.05, 2.1), new THREE.MeshStandardMaterial({ map: A.t, roughness: .8, side: THREE.DoubleSide }), 0, 2.0, 0, g); }
+  const arm = s => { const p = new THREE.Group(); p.position.set(s * .8, 2.72, 0); g.add(p);
+    add(new THREE.SphereGeometry(.24, 16, 12), shirt, 0, 0, 0, p); add(new THREE.CylinderGeometry(.2, .18, 1.25, 16), skin, 0, -.62, 0, p);
+    add(new THREE.SphereGeometry(.27, 16, 12), o.glove ? wht : skin, 0, -1.3, 0, p); p.rotation.z = s * .18; return p; };
+  const armL = arm(-1), armR = arm(1);
+  const head = new THREE.Group(); head.position.set(0, 3.6, 0); g.add(head);
+  add(new THREE.CylinderGeometry(.25, .3, .3, 16), skin, 0, -.55, 0, head);
+  add(new THREE.SphereGeometry(.82, 40, 28), skin, 0, 0, 0, head).scale.set(1, 1.03, .95);
+  add(new THREE.SphereGeometry(.17, 16, 12), skin, -.8, 0, 0, head); add(new THREE.SphereGeometry(.17, 16, 12), skin, .8, 0, 0, head);
+  const eyes = new THREE.Group(); head.add(eyes);
+  [-1, 1].forEach(s => { add(new THREE.SphereGeometry(.2, 24, 16), wht, s * .27, .16, .66, eyes, false).scale.set(1, 1.15, .55); add(new THREE.SphereGeometry(.095, 16, 12), blk, s * .27, .13, .77, eyes, false); });
+  const brows = [-1, 1].map(s => { const b = add(new THREE.BoxGeometry(.34, .09, .08), blk, s * .27, .47, .7, head, false); b.userData.s = s; return b; });
+  add(new THREE.SphereGeometry(.16, 20, 14), M(o.nose || 0xe0855a), 0, -.03, .8, head);
+  [-1, 1].forEach(s => add(new THREE.SphereGeometry(.17, 16, 12), M(0xf39b9b), s * .5, -.14, .6, head, false).scale.set(1, .7, .3));
+  if (o.mustache) [-1, 1].forEach(s => { const m = add(new THREE.SphereGeometry(.2, 20, 14), blk, s * .19, -.24, .74, head, false); m.scale.set(1.35, .55, .6); m.rotation.z = s * .35; });
+  const mouth = add(new THREE.TorusGeometry(.15, .035, 8, 20, Math.PI), blk, 0, -.42, .73, head, false);
+  if (o.hat) { add(new THREE.CylinderGeometry(.62, .58, .55, 32), wht, 0, .78, -.05, head); add(new THREE.TorusGeometry(.6, .06, 8, 32), M(0xd63031), 0, .55, -.05, head).rotation.x = Math.PI / 2; }
+  if (o.hair) { add(new THREE.SphereGeometry(.88, 32, 20), M(o.hair), 0, .12, -.16, head); add(new THREE.SphereGeometry(.3, 16, 12), M(o.hair), 0, .3, -.85, head); }
+  return { g, head, armL, armR, eyes, brows, mouth };
+}
+const memo = guy({ skin: 0xe8a37a, shirt: 0xffffff, pants: 0x2c3e66, apron: ['TAQUERÍA', 'DON MEMO'], glove: true, mustache: true, hat: true });
+memo.g.position.set(0, 0, -.55);
+const client = guy({ skin: 0xc98b62, shirt: 0x3f7fd9, pants: 0x333333, hair: 0x3b2416, nose: 0xb87650 });
+client.g.scale.setScalar(.72); client.g.visible = false;
+
+// ---------- Burbujas y Zzz ----------
+const CHATS = [['Ana', '¿Siguen abiertos?'], ['Carlos', '¿Cuánto el de pastor?'], ['Oficina', '¿Pedido para mañana?'], ['Luis', '¿A qué hora abren?']];
+const bubbles = CHATS.map(() => { const B = ctex(640, 250); const m = add(new THREE.PlaneGeometry(1.55, .6), new THREE.MeshBasicMaterial({ map: B.t, transparent: true, toneMapped: false, side: THREE.DoubleSide }), 0, 0, 0, scene, false); m.visible = false; return { B, m }; });
+const zz = [0, 1, 2].map(() => { const Z = ctex(160, 160); txt(Z.c, 'Z', 80, 85, '700 150px Fredoka', '#2d3a8c', 'center'); const m = add(new THREE.PlaneGeometry(.4, .4), new THREE.MeshBasicMaterial({ map: Z.t, transparent: true, toneMapped: false }), 0, 0, 0, scene, false); m.visible = false; return m; });
+
+// ---------- Cámara ----------
+const CAM = [[0, [0, 3.4, 15], [0, 2.9, 0]], [3.2, [0, 3.3, 11.5], [0, 2.9, 0]], [8.4, [1.4, 3.0, 9.8], [.6, 2.6, 0]], [12, [-1.2, 3.2, 10.8], [0, 2.8, 0]],
+  [18, [1.8, 3.0, 9.8], [1.0, 2.6, 0]], [21.9, [0, 3.3, 10.5], [0, 3.0, 0]], [24, [0, 3.2, 13.5], [0, 3.9, 0]], [28.5, [0, 3.2, 13], [0, 3.9, 0]]];
+function camAt(t) { let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++; const [t0, p0, l0] = CAM[i], [t1, p1, l1] = CAM[i + 1]; const e = ease((t - t0) / (t1 - t0));
+  cam.position.set(lerp(p0[0], p1[0], e), lerp(p0[1], p1[1], e), lerp(p0[2], p1[2], e)); cam.lookAt(lerp(l0[0], l1[0], e), lerp(l0[1], l1[1], e), lerp(l0[2], l1[2], e)); }
+
+const logo = new Image(); logo.src = window.LOGO_SP;
+const DAY = new THREE.Color(0xe9e1d3), NIGHT = new THREE.Color(0x3a3f5c);
+
+// ---------- Cuadro a cuadro ----------
+window.seek = t => {
+  camAt(t); karaoke(t);
+  memo.g.userData.apron();
+  { const k = 1 - ease(prog(t, SC[5] + .1, .5)); signM.scale.setScalar(Math.max(.01, k)); signM.visible = k > .02; }
+  // Día / noche
+  const night = ease(prog(t, SC[1], 1.2)) * (1 - ease(prog(t, 20.6, 1.4)));
+  scene.background.copy(DAY).lerp(NIGHT, night); wallM.color.copy(DAY).lerp(NIGHT, night * .85); floorM.color.set(0x9c8a73).lerp(new THREE.Color(0x2f3247), night * .8);
+  hemi.intensity = lerp(.95, .38, night); hemi.color.set(0xfff4e6).lerp(new THREE.Color(0x8d9bdc), night); sunL.intensity = lerp(.75, .22, night);
+  const monOn = prog(t, SC[3] + .2, .4); glowL.intensity = monOn * night * 2.2;
+  // Letrero
+  { const c = SIGN.c; c.clearRect(0, 0, 1200, 360); rr(c, 10, 10, 1180, 340, 60); c.fillStyle = '#c0392b'; c.fill(); c.lineWidth = 16; c.strokeStyle = '#fff'; c.stroke();
+    txt(c, 'Taquería Don Memo', 600, 185, '700 116px Fredoka', '#fff', 'center'); SIGN.t.needsUpdate = true; }
+  // Ventana: día, noche con luna, amanecer
+  { const c = WIN.c; const sky = new THREE.Color(0x8fd3ff).lerp(new THREE.Color(0x101a40), night); c.fillStyle = '#' + sky.getHexString(); c.fillRect(0, 0, 400, 400);
+    if (night > .3) { c.globalAlpha = (night - .3) / .7; c.fillStyle = '#f5f3e1'; c.beginPath(); c.arc(270, 120, 60, 0, 7); c.fill(); c.fillStyle = '#' + sky.getHexString(); c.beginPath(); c.arc(300, 100, 55, 0, 7); c.fill();
+      c.fillStyle = '#fff'; [[80, 80], [150, 200], [60, 300], [330, 300]].forEach(([x, y]) => c.fillRect(x, y, 6, 6)); c.globalAlpha = 1; }
+    else { c.fillStyle = '#ffd34d'; c.beginPath(); c.arc(110, 120, 55, 0, 7); c.fill(); c.fillStyle = '#ffffffcc'; c.beginPath(); c.ellipse(260, 260, 90, 35, 0, 0, 7); c.fill(); }
+    WIN.t.needsUpdate = true; }
+  // Reloj
+  const hour = t < SC[1] ? 14 + t * .3 : t < 20.6 ? 23 + (t - SC[1]) * .05 : 7 + (t - 20.6) * .2;
+  hh.rotation.z = -(hour % 12) / 12 * 6.283; mh.rotation.z = -(hour % 1) * 6.283;
+  trompo.children[1].rotation.y = t * 1.4;
+  // Don Memo: estados
+  const g = memo; const sleep = ease(prog(t, SC[4] + 1.0, .8)) * (1 - ease(prog(t, 21.0, .6)));
+  const sad = ease(prog(t, SC[1] + 2.6, .5)) * (1 - ease(prog(t, SC[3] + .6, .4)));
+  const happy = 1 - Math.max(sad, sleep);
+  g.g.position.y = Math.sin(t * 2.2) * .03 * (1 - sleep) - sleep * .25;
+  g.head.rotation.set(sleep * .25 + Math.sin(t * 1.3) * .03, Math.sin(t * .9) * .15 * (1 - sleep) + (t > SC[1] + 1.8 && t < SC[3] ? .35 : 0) * (1 - sleep), sleep * .3);
+  g.g.rotation.y = Math.sin(t * .6) * .06;
+  const blink = (t % 3.1) < .12 ? .1 : 1; g.eyes.scale.y = lerp(blink, .1, sleep);
+  g.brows.forEach(b => { b.rotation.z = -b.userData.s * sad * .4 + b.userData.s * happy * .06; b.position.y = .47 + happy * .03 + sad * .03; });
+  g.mouth.rotation.z = sad > .5 ? 0 : Math.PI; g.mouth.scale.set(1, sad > .5 ? .7 : 1, 1); g.mouth.position.y = sad > .5 ? -.47 : -.42;
+  // brazos: saluda al inicio y al final, pulgar arriba con el bot
+  const wave = Math.max(1 - prog(t, 2.6, .5), prog(t, 22.4, .5)) * (t < 3.2 || t > 22.2 ? 1 : 0);
+  const thumbs = ease(prog(t, SC[3] + 1.0, .4)) * (1 - ease(prog(t, SC[4] - .3, .4)));
+  g.armR.rotation.z = lerp(.18, 2.55 + Math.sin(t * 9) * .3, ease(wave)) + thumbs * 2.0; g.armR.rotation.x = thumbs * -.6;
+  g.armL.rotation.z = -.18 - sad * .1 - sleep * .1; g.armL.rotation.x = sad * -.5;
+  // Cliente que se va
+  { const k = prog(t, SC[2] + .2, 3.2); client.g.visible = t > SC[2] && t < SC[3] + .2;
+    client.g.position.set(lerp(.6, 4.2, ease(k)), Math.abs(Math.sin(t * 9)) * .08, 2.3); client.g.rotation.y = Math.PI / 2 - .5;
+    client.armL.rotation.x = Math.sin(t * 9) * .6; client.armR.rotation.x = -Math.sin(t * 9) * .6; client.mouth.rotation.z = 0; client.brows.forEach(b => b.rotation.z = -b.userData.s * .3); }
+  // Celular: vibra con mensajes
+  { const buzz = t > SC[1] + 1.8 && t < SC[3] ? Math.sin(t * 70) * .03 : 0; phone.rotation.z = buzz; phone.position.y = 1.78 + Math.abs(buzz);
+    const c = PH.c; const bot = t >= SC[3]; c.fillStyle = bot ? '#0b2a1c' : '#111b21'; c.fillRect(0, 0, 300, 560);
+    const n = bot ? 0 : Math.min(9, Math.floor(prog(t, SC[1] + 1.8, 3) * 9));
+    txt(c, bot ? 'Bot activo' : 'WhatsApp', 150, 70, '700 40px Inter', bot ? '#4ade80' : '#e9edef', 'center');
+    c.fillStyle = bot ? '#22c55e' : n ? '#25d366' : '#2a3942'; c.beginPath(); c.arc(150, 290, 95, 0, 7); c.fill();
+    txt(c, bot ? '✓' : String(n), 150, 296, '700 120px Inter', '#fff', 'center'); PH.t.needsUpdate = true; }
+  // Burbujas de mensajes
+  bubbles.forEach((b, i) => {
+    const ap = back(prog(t, SC[1] + 2.0 + i * .55, .4)); const lost = ease(prog(t, SC[2] + .1 + i * .15, .6)); const ok = prog(t, SC[3] + 1.3 + i * .5, .25);
+    const out = ease(prog(t, SC[4] - .2, .5)); const vis = ap * (1 - out); b.m.visible = vis > .01;
+    const fly = lost * (1 - ok);
+    b.m.position.set(1.25 + (i % 2) * .12 + fly * 1.2, 2.45 + i * .6 + fly * 1.4 + Math.sin(t * 2 + i) * .04, 1.6);
+    b.m.scale.setScalar(Math.max(.01, vis * .82 * (1 - .3 * fly))); b.m.rotation.z = (i % 2 ? -.05 : .05);
+    const c = b.B.c; c.clearRect(0, 0, 640, 250); const st = ok > .5 ? 'ok' : lost > .4 ? 'lost' : 'new';
+    c.fillStyle = st === 'ok' ? '#22c55e' : st === 'lost' ? '#9a9a9a' : '#ffffff'; rr(c, 10, 10, 620, 190, 50); c.fill();
+    c.beginPath(); c.moveTo(80, 195); c.lineTo(60, 245); c.lineTo(140, 195); c.fill(); c.lineWidth = 8; c.strokeStyle = '#111'; rr(c, 10, 10, 620, 190, 50); c.stroke();
+    txt(c, CHATS[i][0], 50, 65, '700 44px Fredoka', st === 'new' ? '#128c4a' : '#fff');
+    txt(c, st === 'ok' ? '✓ Respondido' : st === 'lost' ? 'Sin respuesta…' : CHATS[i][1], 50, 140, '600 46px Fredoka', st === 'new' ? '#111' : '#fff');
+    b.B.t.needsUpdate = true; });
+  // Zzz
+  zz.forEach((z, i) => { const k = ((t - SC[4] - 1.2 - i * .6) % 1.8) / 1.8; z.visible = sleep > .5 && t > SC[4] + 1.2 + i * .6;
+    z.position.set(.7 + k * .6 + i * .1, 4.4 + k * 1.2, -.2); z.material.opacity = 1 - k; z.scale.setScalar(.6 + k * .8); });
+  // Monitor
+  { const c = SCR.c; c.fillStyle = '#0d0d0d'; c.fillRect(0, 0, 960, 600);
+    if (t < SC[3]) { if (t < SC[1]) { c.globalAlpha = .9; c.drawImage(logo, 330, 130, 300, 235); txt(c, 'Safe Pixel', 480, 450, '700 60px Fredoka', '#fff', 'center'); c.globalAlpha = 1; } }
+    else if (t < SC[4]) { c.globalAlpha = monOn; c.fillStyle = '#efeae2'; c.fillRect(0, 0, 960, 600); c.fillStyle = '#008069'; c.fillRect(0, 0, 960, 90);
+      txt(c, 'Chatbot · Don Memo', 30, 46, '700 40px Fredoka', '#fff'); rr(c, 760, 22, 170, 46, 23); c.fillStyle = '#25d366'; c.fill(); txt(c, 'Activo', 845, 46, '700 30px Inter', '#fff', 'center');
+      const R = [['¿Siguen abiertos?', 'Abrimos mañana 1:00 p. m.'], ['¿Cuánto el de pastor?', 'Pastor $18 · Suadero $20'], ['¿Pedido para mañana?', 'Claro, ¿cuántos y a qué hora?']];
+      let y = 115; R.forEach((r, i) => { const a = 1.0 + i * 1.6; [[r[0], false, a], [r[1], true, a + .6]].forEach(([s, me, at]) => { const k = prog(t - SC[3], at, .3); if (k <= 0) { y += 80; return; }
+        c.font = '600 32px Inter'; const w = c.measureText(s).width + 44; const x = me ? 930 - w : 30; c.globalAlpha = monOn * k; rr(c, x, y, w, 62, 20); c.fillStyle = me ? '#d9fdd3' : '#fff'; c.fill();
+        txt(c, s, x + 22, y + 32, '600 32px Inter', '#111'); y += 80; c.globalAlpha = monOn; }); });
+      c.globalAlpha = 1; }
+    else if (t < SC[5]) { c.fillStyle = '#f7f4ee'; c.fillRect(0, 0, 960, 600); txt(c, 'Pedidos para mañana', 40, 70, '700 56px Fredoka', '#111');
+      [['Oficina', '30 tacos', '1:30 p. m.'], ['Ana', '10 de pastor', '2:00 p. m.'], ['Luis', '5 de suadero', '3:00 p. m.']].forEach((o, i) => { const k = back(prog(t, SC[4] + .4 + i * .6, .4)); if (k <= 0) return;
+        c.globalAlpha = Math.min(1, k); const y = 140 + i * 145; rr(c, 40, y, 880, 120, 24); c.fillStyle = '#fff'; c.fill(); c.fillStyle = '#22c55e'; c.beginPath(); c.arc(105, y + 60, 34, 0, 7); c.fill();
+        txt(c, '✓', 105, y + 62, '700 40px Inter', '#fff', 'center'); txt(c, o[0] + ' · ' + o[1], 165, y + 60, '700 40px Fredoka', '#111'); txt(c, o[2], 890, y + 60, '700 36px Inter', '#555', 'right'); c.globalAlpha = 1; }); }
+    else { c.drawImage(logo, 330, 110, 300, 235); txt(c, 'safepixels.com.mx', 480, 440, '700 56px Fredoka', '#fff', 'center'); }
+    SCR.t.needsUpdate = true; }
+  // CTA
+  { const k = ease(prog(t, SC[5] + .4, .6)); const el = document.getElementById('cta'); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 60}px) scale(${.9 + .1 * back(prog(t, SC[5] + .4, .6))})`; }
+  renderer.render(scene, cam);
+};
+const go = () => window.seek(0); if (logo.complete) go(); else logo.onload = go;
+</script></body></html>
