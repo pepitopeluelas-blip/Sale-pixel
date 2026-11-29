@@ -1,0 +1,249 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Caricatura 3D: la estética de Lupita</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@700&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Historia en caricatura 3D (personajes de figuras simples, cuarto cálido, subtítulos palabra por palabra). 28.5 s */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#e9e1d3;font-family:Inter}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.brand{position:absolute;top:60px;left:40px;display:flex;align-items:center;gap:14px;padding:12px 26px 12px 16px;border-radius:50px;background:#0b0b0bcc;color:#fff;font:700 30px "Space Grotesk";letter-spacing:.08em}
+.brand i{width:58px;height:46px;background:url(../../logo-safepixel.png) center/contain no-repeat}
+.tag{position:absolute;top:76px;right:40px;padding:12px 20px;border-radius:30px;background:#ffffffcc;color:#333;font:700 22px Inter;letter-spacing:.12em}
+#kara{position:absolute;left:40px;right:40px;top:1330px;text-align:center;font:700 112px/1.05 Fredoka;letter-spacing:-.01em}
+#kara span{color:#fff;-webkit-text-stroke:16px #111;paint-order:stroke fill;display:inline-block;margin:0 .14em;transition:none}
+#kara span.on{color:#ffd21f;transform:scale(1.08)}
+.cta{position:absolute;left:0;right:0;top:190px;display:flex;flex-direction:column;align-items:center;gap:26px;opacity:0}
+.cta .p{font:700 64px Fredoka;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill;text-align:center;line-height:1.05}
+.cta .p b{display:block;font-size:150px;color:#ffd21f}
+.wa{display:inline-flex;align-items:center;gap:16px;padding:24px 46px;border-radius:70px;background:#25d366;color:#fff;font:700 50px Inter;box-shadow:0 12px 0 #128c4a,0 30px 50px -10px #0006}
+.wa svg{width:54px;height:54px;fill:#fff}
+</style></head><body><div class="stage">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="brand"><i></i>SAFE PIXEL</div><div class="tag">HISTORIA DE EJEMPLO</div>
+<div class="cta" id="cta"><div class="p">Tu página web desde<b>$1,999</b></div>
+  <span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>55 6780 7245</span></div>
+<div id="kara"></div>
+</div>
+<script src="../three.min.js"></script><script src="../logo-data.js"></script>
+<script>
+// ---------- Tiempos (voz colocada en 0.4 s) ----------
+const SC = [0, 3.7, 7.5, 13.1, 16.6, 19.6], T = 28;
+const FR = [ // [inicio, fin, texto]  ("palabra|peso" para palabras que se dicen largas)
+  [0.40, 1.40, 'Imagina a Lupita:'], [1.90, 3.28, 'tiene una estética en Tultitlán.'],
+  [3.75, 5.30, 'Sus clientas la buscaban en Google…'], [5.80, 7.00, 'pero no aparecía.'],
+  [7.60, 8.99, 'Así que le hicimos su página web:'], [9.45, 12.57, 'con sus servicios, sus precios y un botón directo a WhatsApp.'],
+  [13.18, 16.25, 'Ahora, cuando alguien busca una estética cerca, la encuentra.'],
+  [16.70, 19.10, 'Y le escribe para agendar su cita, desde el celular.'],
+  [19.65, 21.08, '¿Tu negocio ya sale en Google?'], [21.49, 24.11, 'Tu página desde $1,999|34 pesos.'], [24.45, 26.24, 'Cotiza gratis con Safe Pixel.']];
+// Palabras con su tiempo, agrupadas de a 3
+const CH = [];
+FR.forEach(([a, b, s]) => {
+  const w = s.split(' ').map(x => { const [t, p] = x.split('|'); return { t, p: p ? +p : t.length + 2 }; });
+  const tot = w.reduce((k, x) => k + x.p, 0); let c = a;
+  w.forEach(x => { x.a = c; c += (b - a) * x.p / tot; x.b = c; });
+  for (let i = 0; i < w.length; i += 3) { const g = w.slice(i, i + 3); if (g.length === 1 && i) { CH[CH.length - 1].w.push(g[0]); CH[CH.length - 1].b = g[0].b; continue; } CH.push({ a: g[0].a, b: g[g.length - 1].b, w: g }); }
+});
+const kara = document.getElementById('kara'); let lastChunk = -1;
+function karaoke(t) {
+  const i = CH.findIndex((c, j) => t >= c.a - .05 && t < (CH[j + 1] ? Math.min(CH[j + 1].a - .05, c.b + .5) : c.b + .6));
+  if (i !== lastChunk) { kara.innerHTML = i < 0 ? '' : CH[i].w.map(x => `<span>${x.t}</span>`).join(''); lastChunk = i; }
+  if (i >= 0) [...kara.children].forEach((s, k) => s.classList.toggle('on', t >= CH[i].w[k].a && t < CH[i].w[k].b + .05));
+}
+
+// ---------- Utilidades ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, a, d = .5) => clamp((t - a) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function txt(c, s, x, y, f, col, al = 'left') { c.font = f; c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(s, x, y); }
+function ctex(w, h) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return { cv, c: cv.getContext('2d'), t, w, h }; }
+const M = (col, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: col, roughness: .8, metalness: 0 }, o));
+
+// ---------- Render, cámara, luces ----------
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe9e1d3);
+const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+const hemi = new THREE.HemisphereLight(0xfff4e6, 0x8a7a6a, .95); scene.add(hemi);
+const sunL = new THREE.DirectionalLight(0xffffff, .75); sunL.position.set(4, 9, 7); sunL.castShadow = true; sunL.shadow.mapSize.set(2048, 2048);
+Object.assign(sunL.shadow.camera, { left: -7, right: 7, top: 8, bottom: -3 }); sunL.shadow.radius = 6; scene.add(sunL);
+const glowL = new THREE.PointLight(0x7cf2a8, 0, 6); glowL.position.set(1.7, 2.6, 1.2); scene.add(glowL);
+const add = (geo, mat, x, y, z, p = scene, sh = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = sh; m.receiveShadow = true; p.add(m); return m; };
+
+// ---------- Estética ----------
+const wallM = M(0xf6e1e6), floorM = M(0xb59c95);
+add(new THREE.PlaneGeometry(60, 30), wallM, 0, 10, -2.2, scene, false);
+const fl = add(new THREE.PlaneGeometry(90, 90), floorM, 0, 0, 0, scene, false); fl.rotation.x = -Math.PI / 2;
+add(new THREE.BoxGeometry(30, .5, .1), M(0xffffff), 0, .25, -2.14, scene, false);
+// Letrero
+const SIGN = ctex(1200, 360);
+const signM = add(new THREE.PlaneGeometry(3.3, 1), new THREE.MeshStandardMaterial({ map: SIGN.t, roughness: .7 }), 0, 5.55, -2.15, scene, false);
+// Espejo con focos
+const mirror = new THREE.Group(); mirror.position.set(-2.55, 3.7, -2.12); scene.add(mirror);
+add(new THREE.CircleGeometry(.85, 48), M(0xcfe6f2, { metalness: .4, roughness: .15 }), 0, 0, 0, mirror, false);
+add(new THREE.TorusGeometry(.88, .08, 12, 48), M(0xf5c542, { metalness: .5, roughness: .3 }), 0, 0, .02, mirror);
+const bulbs = []; for (let i = 0; i < 10; i++) bulbs.push(add(new THREE.SphereGeometry(.07, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfff1b8 }), Math.cos(i / 10 * 6.283) * 1.02, Math.sin(i / 10 * 6.283) * 1.02, .05, mirror, false));
+// Repisa con productos
+const shelf = new THREE.Group(); shelf.position.set(2.45, 4.1, -1.95); scene.add(shelf);
+add(new THREE.BoxGeometry(1.6, .08, .4), M(0xffffff), 0, 0, 0, shelf);
+[[0xf28cb1, .35], [0x8ed1c6, .45], [0xf5c542, .3], [0xb39ddb, .4]].forEach(([c, h], i) => { add(new THREE.CylinderGeometry(.11, .12, h, 16), M(c), -.55 + i * .37, .04 + h / 2, 0, shelf); add(new THREE.CylinderGeometry(.05, .05, .08, 10), M(0xffffff), -.55 + i * .37, .08 + h, 0, shelf); });
+// Mostrador de recepción
+add(new THREE.BoxGeometry(5.6, 1.6, 1.3), M(0xf2a7b8), 0, .8, .7);
+add(new THREE.BoxGeometry(5.9, .16, 1.7), M(0xffffff), 0, 1.68, .7);
+for (let i = -2; i <= 2; i++) add(new THREE.BoxGeometry(.06, 1.4, .02), M(0xe48aa0), i * 1.1, .8, 1.36, scene, false);
+// Florero
+const vase = new THREE.Group(); vase.position.set(-2.1, 1.76, .6); scene.add(vase);
+add(new THREE.CylinderGeometry(.18, .24, .5, 20), M(0x8ed1c6), 0, .25, 0, vase);
+[[0, .95, 0, 0xf06292], [-.18, .82, .05, 0xffd54f], [.18, .85, -.03, 0xffffff]].forEach(([x, y, z, c]) => { add(new THREE.CylinderGeometry(.015, .015, y - .3, 6), M(0x3fae49), x * .6, .3 + (y - .3) / 2, z, vase); add(new THREE.SphereGeometry(.13, 14, 10), M(c), x, y, z, vase); });
+// Tijeras y peine sobre el mostrador
+const sc = new THREE.Group(); sc.position.set(-1.0, 1.78, 1.1); sc.rotation.set(-Math.PI / 2, 0, .4); scene.add(sc);
+add(new THREE.TorusGeometry(.09, .03, 8, 20), M(0xe91e63), -.08, -.2, 0, sc); add(new THREE.TorusGeometry(.09, .03, 8, 20), M(0xe91e63), .08, -.2, 0, sc);
+add(new THREE.BoxGeometry(.04, .45, .02), M(0xcccccc, { metalness: .8, roughness: .2 }), -.03, .1, 0, sc).rotation.z = .12; add(new THREE.BoxGeometry(.04, .45, .02), M(0xcccccc, { metalness: .8, roughness: .2 }), .03, .1, 0, sc).rotation.z = -.12;
+// Celular
+const phone = new THREE.Group(); phone.position.set(.55, 1.78, 1.0); phone.rotation.x = -.45; scene.add(phone);
+add(new THREE.BoxGeometry(.5, .92, .05), M(0x1a1a1a, { roughness: .3 }), 0, .46, 0, phone);
+const PH = ctex(300, 560); add(new THREE.PlaneGeometry(.44, .84), new THREE.MeshBasicMaterial({ map: PH.t, toneMapped: false }), 0, .46, .03, phone, false);
+// Monitor
+const mon = new THREE.Group(); mon.position.set(1.85, 1.76, .4); mon.rotation.y = -.35; scene.add(mon);
+add(new THREE.BoxGeometry(1.7, 1.12, .08), M(0x222222, { roughness: .4 }), 0, .95, 0, mon);
+add(new THREE.BoxGeometry(.12, .4, .08), M(0x333333), 0, .2, -.05, mon); add(new THREE.BoxGeometry(.7, .04, .4), M(0x333333), 0, .02, 0, mon);
+const SCR = ctex(960, 600); add(new THREE.PlaneGeometry(1.6, 1.0), new THREE.MeshBasicMaterial({ map: SCR.t, toneMapped: false }), 0, .95, .045, mon, false);
+// Pin de ubicación
+const pin = new THREE.Group(); scene.add(pin); pin.visible = false;
+{ const pm = M(0xe11d48, { emissive: 0xe11d48, emissiveIntensity: .2, roughness: .4 });
+  add(new THREE.SphereGeometry(.45, 32, 20), pm, 0, .8, 0, pin); const cone = add(new THREE.ConeGeometry(.4, .85, 32), pm, 0, .28, 0, pin); cone.rotation.x = Math.PI;
+  add(new THREE.SphereGeometry(.18, 16, 12), M(0xffffff), 0, .8, .35, pin, false); }
+// ---------- Personajes ----------
+function guy(o) {
+  const g = new THREE.Group(); scene.add(g);
+  const skin = M(o.skin), shirt = M(o.shirt), pants = M(o.pants), blk = M(0x161616), wht = M(0xffffff);
+  add(new THREE.CylinderGeometry(.26, .24, 1.3, 20), pants, -.32, .65, 0, g); add(new THREE.CylinderGeometry(.26, .24, 1.3, 20), pants, .32, .65, 0, g);
+  add(new THREE.CylinderGeometry(.72, .85, 1.7, 32), shirt, 0, 2.05, 0, g);
+  add(new THREE.SphereGeometry(.72, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), shirt, 0, 2.9, 0, g);
+  if (o.apron) { const A = ctex(800, 520); const c = A.c;
+    g.userData.apron = () => { c.fillStyle = '#151515'; c.fillRect(0, 0, 800, 520); txt(c, o.apron[0], 400, 120, '700 82px Fredoka', '#fff', 'center'); txt(c, o.apron[1], 400, 215, '700 82px Fredoka', '#fff', 'center'); A.t.needsUpdate = true; };
+    add(new THREE.CylinderGeometry(.74, .87, 1.45, 32, 1, true, -1.05, 2.1), new THREE.MeshStandardMaterial({ map: A.t, roughness: .8, side: THREE.DoubleSide }), 0, 2.0, 0, g); }
+  const arm = s => { const p = new THREE.Group(); p.position.set(s * .8, 2.72, 0); g.add(p);
+    add(new THREE.SphereGeometry(.24, 16, 12), shirt, 0, 0, 0, p); add(new THREE.CylinderGeometry(.2, .18, 1.25, 16), skin, 0, -.62, 0, p);
+    add(new THREE.SphereGeometry(.27, 16, 12), o.glove ? wht : skin, 0, -1.3, 0, p); p.rotation.z = s * .18; return p; };
+  const armL = arm(-1), armR = arm(1);
+  const head = new THREE.Group(); head.position.set(0, 3.6, 0); g.add(head);
+  add(new THREE.CylinderGeometry(.25, .3, .3, 16), skin, 0, -.55, 0, head);
+  add(new THREE.SphereGeometry(.82, 40, 28), skin, 0, 0, 0, head).scale.set(1, 1.03, .95);
+  add(new THREE.SphereGeometry(.17, 16, 12), skin, -.8, 0, 0, head); add(new THREE.SphereGeometry(.17, 16, 12), skin, .8, 0, 0, head);
+  const eyes = new THREE.Group(); head.add(eyes);
+  [-1, 1].forEach(s => { add(new THREE.SphereGeometry(.2, 24, 16), wht, s * .27, .16, .66, eyes, false).scale.set(1, 1.15, .55); add(new THREE.SphereGeometry(.095, 16, 12), blk, s * .27, .13, .77, eyes, false); });
+  const brows = [-1, 1].map(s => { const b = add(new THREE.BoxGeometry(.34, .09, .08), blk, s * .27, .47, .7, head, false); b.userData.s = s; return b; });
+  add(new THREE.SphereGeometry(.16, 20, 14), M(o.nose || 0xe0855a), 0, -.03, .8, head);
+  [-1, 1].forEach(s => add(new THREE.SphereGeometry(.17, 16, 12), M(0xf39b9b), s * .5, -.14, .6, head, false).scale.set(1, .7, .3));
+  if (o.mustache) [-1, 1].forEach(s => { const m = add(new THREE.SphereGeometry(.2, 20, 14), blk, s * .19, -.24, .74, head, false); m.scale.set(1.35, .55, .6); m.rotation.z = s * .35; });
+  const mouth = add(new THREE.TorusGeometry(o.lips ? .13 : .15, o.lips ? .038 : .035, 8, 20, Math.PI), o.lips ? M(o.lips) : blk, 0, -.42, .73, head, false);
+  if (o.lashes) [-1, 1].forEach(s => { for (let k = 0; k < 3; k++) { const l = add(new THREE.BoxGeometry(.03, .12, .03), blk, s * (.2 + k * .08), .38, .7, head, false); l.rotation.z = s * (-.5 + k * .35); } });
+  if (o.earrings) [-1, 1].forEach(s => add(new THREE.SphereGeometry(.07, 12, 8), M(0xf5c542, { metalness: .6, roughness: .3 }), s * .82, -.2, .05, head, false));
+  if (o.hat) { add(new THREE.CylinderGeometry(.62, .58, .55, 32), wht, 0, .78, -.05, head); add(new THREE.TorusGeometry(.6, .06, 8, 32), M(0xd63031), 0, .55, -.05, head).rotation.x = Math.PI / 2; }
+  if (o.hair) { add(new THREE.SphereGeometry(.88, 32, 20), M(o.hair), 0, .12, -.16, head); add(new THREE.SphereGeometry(o.bun ? .42 : .3, 16, 12), M(o.hair), 0, o.bun ? .85 : .3, o.bun ? -.35 : -.85, head);
+    if (o.bangs) { const b = add(new THREE.SphereGeometry(.84, 32, 16, 0, Math.PI * 2, 0, .9), M(o.hair), 0, .1, .05, head); b.rotation.x = -.25; } }
+  return { g, head, armL, armR, eyes, brows, mouth };
+}
+const lupe = guy({ skin: 0xf0b48c, shirt: 0xffffff, pants: 0x2c3e66, apron: ['ESTÉTICA', 'LUPITA'], glove: false, hair: 0x4a2a1a, bun: true, bangs: true, lips: 0xd6336c, lashes: true, earrings: true, nose: 0xe39a70 });
+lupe.g.position.set(0, 0, -.55);
+const client = guy({ skin: 0xc98b62, shirt: 0x7e57c2, pants: 0x333333, hair: 0x1d1d1d, lips: 0xb83b5e, lashes: true, nose: 0xb87650 });
+client.g.scale.setScalar(.6); client.g.visible = false;
+
+// ---------- Tarjetas flotantes ----------
+const card = (w, h, pw) => { const ph = Math.round(pw * h / w); const B = ctex(pw, ph); const m = add(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: B.t, transparent: true, toneMapped: false, side: THREE.DoubleSide }), 0, 0, 0, scene, false); m.visible = false; return { B, m }; };
+const noCard = card(1.9, .62, 700), feats = [card(1.45, .5, 560), card(1.45, .5, 560), card(1.45, .5, 560)], chat = [card(1.7, .6, 680), card(1.7, .6, 680)];
+const FEATS = [['✂', 'Servicios', '#f06292'], ['$', 'Precios', '#f5a623'], ['✓', 'WhatsApp', '#25d366']];
+function bub(o, text, sub, bg, fg, tail) { const c = o.B.c, w = o.B.w, h = o.B.h; c.clearRect(0, 0, w, h); c.fillStyle = bg; rr(c, 8, 8, w - 16, h - 40, 44); c.fill();
+  if (tail) { c.beginPath(); c.moveTo(tail > 0 ? w - 120 : 80, h - 34); c.lineTo(tail > 0 ? w - 80 : 60, h - 2); c.lineTo(tail > 0 ? w - 170 : 140, h - 34); c.fill(); }
+  c.lineWidth = 7; c.strokeStyle = '#111'; rr(c, 8, 8, w - 16, h - 40, 44); c.stroke();
+  if (sub) { txt(c, text, 44, (h - 32) * .33, '700 40px Fredoka', fg); txt(c, sub, 44, (h - 32) * .72, '600 42px Fredoka', fg); } else txt(c, text, w / 2, (h - 32) / 2 + 4, '700 56px Fredoka', fg, 'center');
+  o.B.t.needsUpdate = true; }
+
+// ---------- Cámara ----------
+const CAM = [[0, [0, 3.4, 15], [0, 2.9, 0]], [3.6, [0, 3.3, 11.5], [0, 2.9, 0]], [7.4, [-1.2, 3.1, 10.5], [0, 2.8, 0]], [13, [1.6, 3.0, 9.8], [1.0, 2.7, 0]],
+  [16.5, [0, 3.6, 11.5], [0, 3.2, 0]], [19.5, [1.2, 3.1, 10.5], [.6, 2.7, 0]], [21.5, [0, 3.2, 13.5], [0, 3.9, 0]], [28, [0, 3.2, 13], [0, 3.9, 0]]];
+function camAt(t) { let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++; const [t0, p0, l0] = CAM[i], [t1, p1, l1] = CAM[i + 1]; const e = ease((t - t0) / (t1 - t0));
+  cam.position.set(lerp(p0[0], p1[0], e), lerp(p0[1], p1[1], e), lerp(p0[2], p1[2], e)); cam.lookAt(lerp(l0[0], l1[0], e), lerp(l0[1], l1[1], e), lerp(l0[2], l1[2], e)); }
+
+const logo = new Image(); logo.src = window.LOGO_SP;
+
+// ---------- Cuadro a cuadro ----------
+window.seek = t => {
+  camAt(t); karaoke(t); lupe.g.userData.apron();
+  // Letrero
+  { const k = 1 - ease(prog(t, SC[5] + .1, .5)); signM.scale.setScalar(Math.max(.01, k)); signM.visible = k > .02;
+    const c = SIGN.c; c.clearRect(0, 0, 1200, 360); rr(c, 10, 10, 1180, 340, 60); c.fillStyle = '#e8457a'; c.fill(); c.lineWidth = 16; c.strokeStyle = '#fff'; c.stroke();
+    txt(c, 'Estética Lupita', 600, 185, '700 132px Fredoka', '#fff', 'center'); SIGN.t.needsUpdate = true; }
+  bulbs.forEach((b, i) => b.material.color.setHex(Math.floor(t * 4 + i) % 3 ? 0xfff1b8 : 0xffffff));
+  const sadT = ease(prog(t, SC[1] + 1.9, .5)) * (1 - ease(prog(t, SC[2] + .3, .4)));
+  // Lupita
+  const g = lupe; const happy = 1 - sadT;
+  g.g.position.y = Math.sin(t * 2.2) * .03; g.g.rotation.y = Math.sin(t * .6) * .06;
+  g.head.rotation.set(Math.sin(t * 1.3) * .03, Math.sin(t * .9) * .15 + (t > SC[3] - .2 && t < SC[4] ? .35 : 0) + (t > SC[1] && t < SC[2] ? -.3 : 0), Math.sin(t * 1.1) * .04);
+  g.eyes.scale.y = (t % 3.3) < .12 ? .1 : 1;
+  g.brows.forEach(b => { b.rotation.z = -b.userData.s * sadT * .4 + b.userData.s * happy * .06; b.position.y = .47 + .03; });
+  g.mouth.rotation.z = sadT > .5 ? 0 : Math.PI; g.mouth.position.y = sadT > .5 ? -.47 : -.42;
+  const wave = (t < 3.4 ? 1 - prog(t, 2.9, .5) : 0) + (t > SC[5] + .6 ? prog(t, SC[5] + .6, .5) : 0);
+  const thumbs = ease(prog(t, SC[2] + 1.2, .4)) * (1 - ease(prog(t, SC[3] - .3, .4)));
+  const point = ease(prog(t, SC[1] + .3, .4)) * (1 - ease(prog(t, SC[1] + 1.8, .4)));
+  g.armR.rotation.z = lerp(.18, 2.55 + Math.sin(t * 9) * .3, ease(clamp(wave))) + thumbs * 2.0; g.armR.rotation.x = thumbs * -.6;
+  g.armL.rotation.z = -.18 - point * 1.4 - sadT * .05; g.armL.rotation.x = -point * .9 - sadT * .4;
+  // Clienta entra en la escena 5
+  { const k = ease(prog(t, SC[4] + .1, 1.8)); client.g.visible = t > SC[4] && t < SC[5] + .3;
+    client.g.position.set(lerp(4.0, 1.9, k), k < 1 ? Math.abs(Math.sin(t * 9)) * .08 : 0, 1.9); client.g.rotation.y = lerp(-Math.PI / 2 - .3, -.5, ease(prog(t, SC[4] + 1.7, .4)));
+    const walk = k < 1 ? 1 : 0; client.armL.rotation.x = Math.sin(t * 9) * .6 * walk; client.armR.rotation.x = -Math.sin(t * 9) * .6 * walk - (1 - walk) * 1.2; client.armR.rotation.z = (1 - walk) * .5;
+    client.mouth.rotation.z = Math.PI; client.eyes.scale.y = (t % 2.7) < .12 ? .1 : 1; }
+  // Tarjeta "No aparece"
+  { const k = back(prog(t, SC[1] + 2.0, .5)) * (1 - prog(t, SC[2] - .2, .3)); noCard.m.visible = k > .02; noCard.m.scale.setScalar(Math.max(.01, k));
+    noCard.m.position.set(-.75, 4.6 + Math.sin(t * 2) * .05, .6); noCard.m.rotation.z = .06; bub(noCard, '✕  No aparece', '', '#e11d48', '#fff', -1); }
+  // Tarjetas de la página
+  feats.forEach((f, i) => { const k = back(prog(t, SC[2] + 2.0 + i * 1.0, .45)) * (1 - prog(t, SC[3] - .2, .3)); f.m.visible = k > .02; f.m.scale.setScalar(Math.max(.01, k));
+    f.m.position.set(1.3, 4.8 - i * .62 + Math.sin(t * 2 + i) * .04, .9); f.m.rotation.z = (i % 2 ? -.05 : .05);
+    const c = f.B.c; c.clearRect(0, 0, 560, 193); c.fillStyle = '#fff'; rr(c, 6, 6, 548, 181, 50); c.fill(); c.lineWidth = 7; c.strokeStyle = '#111'; rr(c, 6, 6, 548, 181, 50); c.stroke();
+    c.fillStyle = FEATS[i][2]; c.beginPath(); c.arc(95, 96, 56, 0, 7); c.fill(); txt(c, FEATS[i][0], 95, 100, '700 64px Fredoka', '#fff', 'center'); txt(c, FEATS[i][1], 175, 100, '700 64px Fredoka', '#111'); f.B.t.needsUpdate = true; });
+  // Pin
+  { const k = back(prog(t, SC[3] + 1.0, .5)) * (1 - prog(t, SC[4] - .1, .3)); pin.visible = k > .02; pin.scale.setScalar(Math.max(.01, k) * .9);
+    pin.position.set(-.85, 4.15 + Math.abs(Math.sin(t * 4)) * .25, .5); pin.rotation.y = t * 1.5; }
+  // Chat de la cita
+  chat.forEach((cb, i) => { const k = back(prog(t, SC[4] + 1.4 + i * 1.1, .4)) * (1 - prog(t, SC[5] - .1, .3)); cb.m.visible = k > .02; cb.m.scale.setScalar(Math.max(.01, k) * .9);
+    cb.m.position.set(i ? -.55 : 1.3, i ? 4.95 : 4.6, 1.4);
+    if (i) bub(cb, 'Lupita', '¡Claro! Te agendo 😊'.replace(' 😊', ''), '#ffffff', '#111', -1); else bub(cb, 'Clienta', '¿Tienes lugar a las 5?', '#d9fdd3', '#111', 1); });
+  // Celular
+  { const c = PH.c; const n = t > SC[4] + 1.2 && t < SC[5]; c.fillStyle = '#111b21'; c.fillRect(0, 0, 300, 560); txt(c, 'WhatsApp', 150, 70, '700 40px Inter', '#e9edef', 'center');
+    c.fillStyle = n ? '#25d366' : '#2a3942'; c.beginPath(); c.arc(150, 290, 95, 0, 7); c.fill(); txt(c, n ? '1' : '0', 150, 296, '700 120px Inter', '#fff', 'center'); PH.t.needsUpdate = true;
+    const buzz = n && t < SC[4] + 2 ? Math.sin(t * 70) * .03 : 0; phone.rotation.z = buzz; }
+  // Monitor
+  { const c = SCR.c; c.fillStyle = '#0d0d0d'; c.fillRect(0, 0, 960, 600);
+    const search = (found, t0) => { c.fillStyle = '#fafafa'; c.fillRect(0, 0, 960, 600); rr(c, 60, 40, 840, 80, 40); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#ccc'; c.lineWidth = 3; c.stroke();
+      const q = 'estética cerca de mí'; const n = Math.floor(q.length * prog(t, t0 + .2, .9)); txt(c, q.slice(0, n), 100, 82, '500 36px Inter', '#222');
+      const R = found ? [['Estética Lupita', 'Tultitlán · WhatsApp', 1], ['Salón de belleza', 'Coacalco'], ['Barbería del centro', 'Tultitlán']] : [['Salón de belleza', 'Coacalco'], ['Barbería del centro', 'Tultitlán'], ['Estudio de uñas', 'Cuautitlán']];
+      R.forEach((r, i) => { const k = prog(t, t0 + 1.1 + i * .25, .3); if (k <= 0) return; c.globalAlpha = k; const y = 150 + i * 145; rr(c, 60, y, 840, 125, 22); c.fillStyle = r[2] ? '#111' : '#fff'; c.fill(); if (!r[2]) { c.strokeStyle = '#e2e2e2'; c.stroke(); }
+        txt(c, r[0], 100, y + 45, '700 40px Fredoka', r[2] ? '#fff' : '#222'); txt(c, r[1], 100, y + 92, '500 28px Inter', r[2] ? '#bbb' : '#777');
+        if (r[2]) { rr(c, 760, y + 38, 110, 50, 25); c.fillStyle = '#22c55e'; c.fill(); txt(c, '1º', 815, y + 64, '700 32px Inter', '#fff', 'center'); } c.globalAlpha = 1; }); };
+    if (t < SC[1]) { c.drawImage(logo, 330, 130, 300, 235); txt(c, 'Safe Pixel', 480, 450, '700 60px Fredoka', '#fff', 'center'); }
+    else if (t < SC[2]) search(false, SC[1]);
+    else if (t < SC[3]) { const L = t - SC[2]; c.fillStyle = '#fff5f8'; c.fillRect(0, 0, 960, 600);
+      const blk = (i, f) => { const k = back(prog(L, .3 + i * .7, .45)); if (k <= 0) return; c.save(); c.globalAlpha = Math.min(1, k); c.translate(0, (1 - k) * 40); f(); c.restore(); };
+      blk(0, () => { c.fillStyle = '#e8457a'; c.fillRect(0, 0, 960, 90); txt(c, 'Estética Lupita', 30, 46, '700 44px Fredoka', '#fff'); });
+      blk(1, () => { txt(c, 'Tu estilo, en buenas manos', 480, 160, '700 50px Fredoka', '#222', 'center'); });
+      [['Corte', '$120'], ['Tinte', '$450'], ['Uñas', '$180']].forEach((s2, i) => blk(2 + i, () => { rr(c, 40 + i * 300, 220, 280, 170, 22); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#f2c4d0'; c.lineWidth = 4; c.stroke();
+        txt(c, s2[0], 180 + i * 300, 275, '700 44px Fredoka', '#222', 'center'); txt(c, s2[1], 180 + i * 300, 340, '700 48px Inter', '#e8457a', 'center'); }));
+      blk(5, () => { rr(c, 230, 440, 500, 100, 50); c.fillStyle = '#25d366'; c.fill(); txt(c, 'Agenda por WhatsApp', 480, 492, '700 40px Inter', '#fff', 'center'); }); }
+    else if (t < SC[4]) search(true, SC[3]);
+    else if (t < SC[5]) { c.fillStyle = '#efeae2'; c.fillRect(0, 0, 960, 600); c.fillStyle = '#008069'; c.fillRect(0, 0, 960, 90); txt(c, 'Citas de hoy', 30, 46, '700 44px Fredoka', '#fff');
+      [['4:00 p. m.', 'Corte · Mariana'], ['5:00 p. m.', 'Tinte · Nueva clienta']].forEach((r, i) => { const k = back(prog(t, SC[4] + .3 + i * 1.9, .4)); if (k <= 0) return; c.globalAlpha = Math.min(1, k);
+        const y = 130 + i * 150; rr(c, 40, y, 880, 120, 24); c.fillStyle = '#fff'; c.fill(); c.fillStyle = '#22c55e'; c.beginPath(); c.arc(105, y + 60, 34, 0, 7); c.fill();
+        txt(c, '✓', 105, y + 62, '700 40px Inter', '#fff', 'center'); txt(c, r[1], 165, y + 60, '700 40px Fredoka', '#111'); txt(c, r[0], 890, y + 60, '700 34px Inter', '#555', 'right'); c.globalAlpha = 1; }); }
+    else { c.drawImage(logo, 330, 110, 300, 235); txt(c, 'safepixels.com.mx', 480, 440, '700 56px Fredoka', '#fff', 'center'); }
+    SCR.t.needsUpdate = true; }
+  // CTA
+  { const k = ease(prog(t, SC[5] + 1.6, .6)); const el = document.getElementById('cta'); el.style.opacity = k; el.style.transform = `translateY(${(1 - k) * 60}px) scale(${.9 + .1 * back(prog(t, SC[5] + 1.6, .6))})`; }
+  renderer.render(scene, cam);
+};
+const go = () => window.seek(0); if (logo.complete) go(); else logo.onload = go;
+</script></body></html>
