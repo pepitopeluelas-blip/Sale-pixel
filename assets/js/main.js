@@ -96,6 +96,7 @@ function initCounters() {
 /* ---------- Texto que se escribe solo ---------- */
 function initTyped() {
   const el = document.getElementById("typed");
+  if (!el) return;
   const words = ["pixel a pixel", "en Google", "en WhatsApp", "en todo celular"];
   let w = 0, c = words[0].length, deleting = true;
   const tick = () => {

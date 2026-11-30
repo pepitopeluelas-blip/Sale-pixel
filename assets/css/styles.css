@@ -73,7 +73,7 @@ p { margin: 0 0 1em; color: var(--muted); }
 .brand { display: flex; align-items: center; gap: .55rem; font: 700 1.35rem var(--font-head); }
 .brand > span:last-child { color: var(--cyan); }
 /* Logotipo oficial (ojo con globo rojo) */
-.brand-mark { display: inline-block; width: 46px; height: 36px; background: url(../img/logo-safepixel.png) center/contain no-repeat; }
+.brand-mark { display: inline-block; width: 46px; height: 36px; background: url(../img/logo-safepixel-sm.png) center/contain no-repeat; }
 .brand-mark i { display: none; }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
