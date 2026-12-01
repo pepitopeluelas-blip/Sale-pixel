@@ -28,9 +28,12 @@ npm run preview  # sirve el build
 
 ## Contenido
 
-- **13 Digimon compañeros** con su línea de digievolución (52 formas), 5 rarezas, elementos y atributos:
-  Agumon → Greymon → MetalGreymon → WarGreymon, Gabumon → Garurumon → WereGarurumon → MetalGarurumon,
-  Palmon, Tentomon, Gomamon, Wormmon, Biyomon, Hagurumon, Armadillomon, Patamon, DemiDevimon, Guilmon y Renamon.
+- **16 Digimon compañeros** con su línea de digievolución, 5 rarezas, elementos y atributos:
+  Agumon, Gabumon, Palmon, Tentomon, Gomamon, Wormmon, Biyomon, Hagurumon, Armadillomon, Patamon,
+  DemiDevimon, Guilmon, Renamon, Salamon, Veemon y Terriermon.
+- **Digievoluciones alternativas**: al llegar a la etapa indicada eliges camino.
+  Greymon → MetalGreymon **o** SkullGreymon → BlackWarGreymon; WarGrowlmon → Gallantmon **o** Megidramon;
+  Angewomon → Magnadramon **o** Ophanimon.
 - **Digievolución en partida** en los niveles 10, 25 y 45: cura total, más estadísticas, ataque firma potenciado y
   un **ataque especial** distinto en cada etapa (Mega Flama → Gigadestructor → Terra Force…).
 - **Triángulo de atributos**: Vacuna > Virus > Datos > Vacuna (×1,5 / ×0,75).
@@ -43,6 +46,19 @@ npm run preview  # sirve el build
   ajustes de sonido, gráficos y controles, y guardado automático en `localStorage`.
 - Música y efectos chiptune sintetizados con WebAudio.
 
+## Sprites personalizados
+
+El juego genera sprites provisionales, pero puedes poner los tuyos (32×32, mirando a la derecha):
+
+1. **Editor integrado**: en *Digivice*, pulsa **✏️ Sprite** bajo cualquier forma. Tiene lápiz, goma, cubo,
+   cuentagotas, simetría, **contorno automático** y **sombreado automático** (luz arriba, sombra abajo),
+   importar/exportar PNG. Se guarda en el navegador y se usa en partida, menús y Digihuevos.
+2. **Archivos**: copia tus PNG a `public/sprites/` y añádelos a `public/sprites/sprites.json`:
+   ```json
+   { "Agumon": "agumon.png", "Greymon": "greymon.png", "Kuwagamon": "kuwagamon.png" }
+   ```
+   Sirve también para enemigos y jefes (usa su nombre). Los sprites del editor tienen prioridad.
+
 ## Estructura
 
 ```
@@ -53,5 +69,6 @@ src/
     engine.ts    motor: bucle, entidades, armas, IA, evolución y render
     audio.ts     efectos y música sintetizados
     save.ts      guardado y estado global
+    customSprites.ts  sprites del editor y de public/sprites
   ui/            pantallas React (menú, Digihuevos, Digivice, mejoras, ajustes, partida)
 ```

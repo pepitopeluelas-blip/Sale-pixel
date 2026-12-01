@@ -53,7 +53,11 @@ export interface Line {
   ultimates: [string, string, string];
   /** Modificadores de estadísticas base (1 = normal). */
   stats: { hp: number; speed: number; might: number };
+  /** Digievolución alternativa: a partir de la etapa `from` se puede elegir otro camino. */
+  alt?: { from: number; name: string; desc: string; forms: Form[]; ultimates: string[] };
 }
+
+export type Path = 'main' | 'alt';
 
 export const ELEMENT_INFO: Record<Element, { name: string; color: string }> = {
   fuego: { name: 'Fuego', color: '#ff7a3d' },
@@ -105,6 +109,14 @@ export const LINES: Line[] = [
     ],
     signature: 'fireball', sigName: 'Llama Bebé', ultimates: ['Mega Flama', 'Gigadestructor', 'Terra Force'],
     stats: { hp: 1, speed: 1, might: 1.05 },
+    alt: {
+      from: 2, name: 'Camino oscuro', desc: 'Greymon pierde el control y se convierte en un esqueleto furioso.',
+      forms: [
+      { name: 'SkullGreymon', arch: 'dragon', desc: 'Esqueleto de dinosaurio con un misil a la espalda. Puro instinto.', palette: { base: '#f0ece0', accent: '#3a8a4a', belly: '#c8c0b0' } },
+      { name: 'BlackWarGreymon', arch: 'knight', desc: 'Guerrero de armadura negra que busca un rival digno.', palette: { base: '#4a4a5a', accent: '#ffd23f', belly: '#c89a70' } },
+      ],
+      ultimates: ['Ground Zero', 'Terra Destroyer'],
+    },
   },
   {
     id: 'gabumon', element: 'hielo', attribute: 'datos', rarity: 'comun',
@@ -226,6 +238,13 @@ export const LINES: Line[] = [
     ],
     signature: 'breath', sigName: 'Bola de Fuego', ultimates: ['Rayo de Dragón', 'Atomic Blaster', 'Final Elysion'],
     stats: { hp: 1.25, speed: 1.05, might: 1.2 },
+    alt: {
+      from: 3, name: 'Camino del Hazard', desc: 'La ira de WarGrowlmon despierta al dragón del apocalipsis.',
+      forms: [
+      { name: 'Megidramon', arch: 'dragon', desc: 'Dragón del caos nacido de la furia. Su llama lo consume todo.', palette: { base: '#4a1a2a', accent: '#ff3a3a', belly: '#a83a4a' } },
+      ],
+      ultimates: ['Megiddo Flame'],
+    },
   },
   {
     id: 'renamon', element: 'cosmos', attribute: 'datos', rarity: 'legendaria',
@@ -238,14 +257,69 @@ export const LINES: Line[] = [
     signature: 'meteor', sigName: 'Tormenta de Diamantes', ultimates: ['Rueda del Dragón', 'Talismán del Cielo', 'Amethyst Mandala'],
     stats: { hp: 1.15, speed: 1.1, might: 1.2 },
   },
+  {
+    id: 'salamon', element: 'luz', attribute: 'vacuna', rarity: 'epica',
+    forms: [
+      { name: 'Salamon', arch: 'beast', desc: 'Cachorrita de orejas rosas con un collar sagrado.', palette: { base: '#f4f0ff', accent: '#ff8ab8', belly: '#ffffff' } },
+      { name: 'Gatomon', arch: 'beast', desc: 'Gata guerrera de guantes amarillos y cola anillada.', palette: { base: '#f8f8ff', accent: '#ffd23f', belly: '#ffffff' } },
+      { name: 'Angewomon', arch: 'angel', desc: 'Ángel guerrera de la luz con arco celestial.', palette: { base: '#f0f0ff', accent: '#ff8ac8', belly: '#ffffff' } },
+      { name: 'Magnadramon', arch: 'dragon', desc: 'Dragón sagrado de los cielos digitales.', palette: { base: '#ff9ac8', accent: '#ffd23f', belly: '#ffffff' } },
+    ],
+    signature: 'chain', sigName: 'Aullido Cachorro', ultimates: ['Puño Relámpago', 'Flecha Celestial', 'Tornado de Fuego'],
+    stats: { hp: 1.05, speed: 1.12, might: 1.12 },
+    alt: {
+      from: 3, name: 'Camino celestial', desc: 'Angewomon asciende como guardiana de la ley divina.',
+      forms: [
+  { name: 'Ophanimon', arch: 'angel', desc: 'Guardiana del Edén armada con jabalina y escudo.', palette: { base: '#e8fff0', accent: '#ffd23f', belly: '#ffffff' } },
+      ],
+      ultimates: ['Eden Javelin'],
+    },
+  },
+  {
+    id: 'veemon', element: 'dragon', attribute: 'vacuna', rarity: 'rara',
+    forms: [
+      { name: 'Veemon', arch: 'dino', desc: 'Dragoncito azul, travieso y lleno de energía.', palette: { base: '#3a6ad8', accent: '#ffd23f', belly: '#ffffff' } },
+      { name: 'ExVeemon', arch: 'dragon', desc: 'Dragón humanoide con una X en el pecho.', palette: { base: '#3a6ad8', accent: '#ffffff', belly: '#e8f0ff' } },
+      { name: 'Paildramon', arch: 'knight', desc: 'Dragón insecto con cañones en la cadera.', palette: { base: '#2a3a8a', accent: '#d82a2a', belly: '#a8b8e8' } },
+      { name: 'Imperialdramon', arch: 'dragon', desc: 'Emperador dragón de poder legendario.', palette: { base: '#3a2a4a', accent: '#ffd23f', belly: '#8a6aa8' } },
+    ],
+    signature: 'frost', sigName: 'Cabezazo V', ultimates: ['Láser V', 'Desperado Blaster', 'Positron Laser'],
+    stats: { hp: 1.1, speed: 1.05, might: 1.1 },
+  },
+  {
+    id: 'terriermon', element: 'viento', attribute: 'vacuna', rarity: 'rara',
+    forms: [
+      { name: 'Terriermon', arch: 'beast', desc: 'Conejito de orejas largas que gira como un tornado.', palette: { base: '#f0ead8', accent: '#3ab85a', belly: '#ffffff' } },
+      { name: 'Gargomon', arch: 'golem', desc: 'Guerrero con ametralladoras en los brazos.', palette: { base: '#f0ead8', accent: '#3ab85a', belly: '#3a6ad8' } },
+      { name: 'Rapidmon', arch: 'knight', desc: 'Androide veloz de armadura verde.', palette: { base: '#3ad86a', accent: '#ffd23f', belly: '#e8eef4' } },
+      { name: 'MegaGargomon', arch: 'golem', desc: 'Robot colosal cargado de misiles.', palette: { base: '#3a8a4a', accent: '#ff3a3a', belly: '#a8b0c0' } },
+    ],
+    signature: 'tornado', sigName: 'Tornado Terrier', ultimates: ['Gargo Láser', 'Rapid Fire', 'Misiles Gargo'],
+    stats: { hp: 1, speed: 1.15, might: 1.05 },
+  },
 ];
 
 export const LINE_BY_ID: Record<string, Line> = Object.fromEntries(LINES.map((l) => [l.id, l]));
 export const STARTERS = ['agumon', 'gabumon', 'palmon'];
 
 /** Nombre del ataque especial según la etapa (1 = Campeón … 3 = Mega). */
-export function ultimateName(line: Line, stage: number): string {
-  return line.ultimates[Math.max(1, Math.min(3, stage)) - 1];
+export function ultimateName(line: Line, stage: number, path: Path = 'main'): string {
+  const st = Math.max(1, Math.min(3, stage));
+  if (path === 'alt' && line.alt && st >= line.alt.from) return line.alt.ultimates[st - line.alt.from];
+  return line.ultimates[st - 1];
+}
+
+/** Forma del Digimon en una etapa según el camino evolutivo elegido. */
+export function formAt(line: Line, stage: number, path: Path = 'main'): Form {
+  if (path === 'alt' && line.alt && stage >= line.alt.from) return line.alt.forms[stage - line.alt.from];
+  return line.forms[stage];
+}
+
+/** Todas las formas (principales y alternativas) con su etapa y camino. */
+export function allForms(line: Line): { form: Form; stage: number; path: Path }[] {
+  const out = line.forms.map((form, stage) => ({ form, stage, path: 'main' as Path }));
+  if (line.alt) line.alt.forms.forEach((form, i) => out.push({ form, stage: line.alt!.from + i, path: 'alt' }));
+  return out;
 }
 
 // ───────────────────────── Ataques ─────────────────────────

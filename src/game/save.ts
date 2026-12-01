@@ -29,6 +29,8 @@ export interface SaveData {
   eggsOpened: number;
   /** Mejor etapa alcanzada por especie (para la Bitdex). */
   bestStage: Record<string, number>;
+  /** Formas vistas (incluidas las alternativas), por nombre. */
+  seen: Record<string, boolean>;
 }
 
 const KEY = 'digisurvivor-save';
@@ -46,6 +48,7 @@ function defaults(): SaveData {
     pity: 0,
     eggsOpened: 0,
     bestStage: {},
+    seen: {},
   };
 }
 

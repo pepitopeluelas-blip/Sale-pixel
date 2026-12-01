@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { DIFFICULTY_INFO, ELEMENT_INFO, LINE_BY_ID, PASSIVES, STAGES, WEAPONS, ultimateName, type Difficulty } from '../game/data';
+import { DIFFICULTY_INFO, ELEMENT_INFO, LINE_BY_ID, PASSIVES, STAGES, WEAPONS, formAt, ultimateName, type Difficulty, type Path } from '../game/data';
 import { Game, type HudState, type LevelOption, type RunResult } from '../game/engine';
 import { updateSave, useSave } from '../game/save';
 import { audio } from '../game/audio';
@@ -19,6 +19,7 @@ export function GameScreen({ difficulty, exit }: { difficulty: Difficulty; exit:
   const [evo, setEvo] = useState<{ from: string; to: string; stage: string; key: number } | null>(null);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [result, setResult] = useState<RunResult | null>(null);
+  const [evoChoice, setEvoChoice] = useState<{ path: Path; name: string; label: string; desc: string }[] | null>(null);
 
   const lineId = save.partner!;
   const shiny = save.partnerShiny;
@@ -31,6 +32,7 @@ export function GameScreen({ difficulty, exit }: { difficulty: Difficulty; exit:
       onHud: setHud,
       onLevelUp: (opts, rerolls) => setLevelUp({ opts, rerolls }),
       onEvolve: (info) => setEvo({ ...info, key: Date.now() }),
+      onEvoChoice: setEvoChoice,
       onToast: (msg, color = '#ffffff') => {
         const id = ++tid;
         setToasts((t) => [...t.slice(-3), { id, msg, color }]);
@@ -46,6 +48,7 @@ export function GameScreen({ difficulty, exit }: { difficulty: Difficulty; exit:
           d.stats.bestLevel = Math.max(d.stats.bestLevel, r.level);
           d.bestStage[r.lineId] = Math.max(d.bestStage[r.lineId] ?? 0, r.stage);
           if (r.won) d.stats.wins[r.difficulty] = true;
+          r.forms.forEach((f) => { d.seen[f] = true; });
         });
       },
     });
@@ -65,6 +68,7 @@ export function GameScreen({ difficulty, exit }: { difficulty: Difficulty; exit:
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (result) return;
+      if (evoChoice) return;
       if (levelUp) {
         const n = parseInt(e.key, 10);
         if (n >= 1 && n <= levelUp.opts.length) choose(levelUp.opts[n - 1]);
@@ -94,7 +98,7 @@ export function GameScreen({ difficulty, exit }: { difficulty: Difficulty; exit:
             <span>Nv. {hud.level}</span>
           </div>
           <div className="hud-left">
-            <div className="portrait" style={{ borderColor: color }}><Sprite line={line} stage={hud.stage} shiny={shiny} size={50} /></div>
+            <div className="portrait" style={{ borderColor: color }}><Sprite line={line} stage={hud.stage} path={hud.path} shiny={shiny} size={50} /></div>
             <div>
               <div className="hud-name">{hud.formName}<small>{STAGES[hud.stage]}</small></div>
               <div className="hpbar"><div style={{ width: `${(hud.hp / hud.maxHp) * 100}%` }} /></div>
@@ -131,7 +135,7 @@ export function GameScreen({ difficulty, exit }: { difficulty: Difficulty; exit:
             title="Ataque especial (Espacio)"
           >
             <div className="fill" style={{ height: `${hud.ultReady * 100}%`, background: color }} />
-            <span>{hud.ultUnlocked ? ultimateName(line, hud.stage) : '🔒 Campeón'}</span>
+            <span>{hud.ultUnlocked ? ultimateName(line, hud.stage, hud.path) : '🔒 Campeón'}</span>
           </button>
           <div className="toasts">
             {toasts.map((t) => <div className="toast" key={t.id} style={{ color: t.color }}>{t.msg}</div>)}
@@ -174,6 +178,29 @@ export function GameScreen({ difficulty, exit }: { difficulty: Difficulty; exit:
         </div>
       )}
 
+      {evoChoice && !result && hud && (
+        <div className="modal-back">
+          <div className="panel levelup">
+            <h2>¡Digievolución!</h2>
+            <p className="center muted" style={{ margin: 0 }}>{hud.formName} puede digievolucionar por dos caminos. Elige uno:</p>
+            <div className="evo-choice">
+              {evoChoice.map((o) => (
+                <button
+                  key={o.path}
+                  className={'option ' + (o.path === 'alt' ? 'dark' : '')}
+                  onClick={() => { audio.play('click'); setEvoChoice(null); gameRef.current?.chooseEvo(o.path); }}
+                >
+                  <Sprite line={line} stage={hud.stage + 1} path={o.path} shiny={shiny} size={96} />
+                  <h4>{o.name}</h4>
+                  <small style={{ color: o.path === 'alt' ? '#ff8aa0' : 'var(--yellow)' }}>{o.label}</small>
+                  <p>{o.desc}</p>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {paused && !result && !settings && (
         <div className="modal-back">
           <div className="panel modal" style={{ width: 'min(460px, 100%)' }}>
@@ -196,8 +223,8 @@ export function GameScreen({ difficulty, exit }: { difficulty: Difficulty; exit:
               {result.won ? '¡VICTORIA!' : 'Fin de la partida'}
             </h2>
             <div className="center" style={{ marginTop: 8 }}>
-              <Sprite line={line} stage={result.stage} shiny={shiny} size={110} />
-              <div>{line.forms[result.stage].name} · {STAGES[result.stage]}</div>
+              <Sprite line={line} stage={result.stage} path={result.path} shiny={shiny} size={110} />
+              <div>{formAt(line, result.stage, result.path).name} · {STAGES[result.stage]}</div>
             </div>
             <div className="result-stats">
               <div><b>{fmtTime(result.time)}</b><span>Tiempo</span></div>

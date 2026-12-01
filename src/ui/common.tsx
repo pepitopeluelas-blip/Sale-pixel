@@ -1,13 +1,19 @@
 import { useMemo } from 'react';
-import { LINE_BY_ID, type Line } from '../game/data';
+import { LINE_BY_ID, type Line, type Path } from '../game/data';
+import { useSpriteVersion } from '../game/customSprites';
 import { lineSprite, shade, spriteDataUrl } from '../game/sprites';
 import { audio } from '../game/audio';
 import { updateSave, useSave } from '../game/save';
 
-export function Sprite({ line, stage = 0, shiny = false, size = 72, locked = false, className }: {
-  line: Line; stage?: number; shiny?: boolean; size?: number; locked?: boolean; className?: string;
+export function Sprite({ line, stage = 0, shiny = false, path = 'main', size = 72, locked = false, className }: {
+  line: Line; stage?: number; shiny?: boolean; path?: Path; size?: number; locked?: boolean; className?: string;
 }) {
-  const src = useMemo(() => spriteDataUrl(lineSprite(line, stage, shiny), 4, locked), [line, stage, shiny, locked]);
+  const v = useSpriteVersion();
+  const src = useMemo(
+    () => spriteDataUrl(lineSprite(line, stage, shiny, path), 4, locked),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [line, stage, shiny, path, locked, v],
+  );
   return <img className={'px ' + (className ?? '')} src={src} width={size} height={size} alt={locked ? '???' : line.forms[stage].name} draggable={false} />;
 }
 

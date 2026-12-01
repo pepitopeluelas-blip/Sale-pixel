@@ -441,3 +441,22 @@ input[type='range'] { accent-color: var(--yellow); width: min(320px, 45vw); }
   .egg-stage { grid-template-columns: 1fr; }
 }
 .ult span { font-size: 11px; line-height: 1.15; overflow-wrap: anywhere; }
+
+.evo-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.evo-choice .option { flex-direction: column; text-align: center; align-items: center; }
+.evo-choice .option.dark { border-color: rgba(255, 90, 120, 0.5); }
+.evo-choice .option.dark:hover { border-color: #ff5a7a; background: rgba(255, 60, 90, 0.12); }
+.evo-alt { margin-top: 8px; padding: 8px; border: 2px dashed rgba(255, 90, 120, 0.5); border-radius: 12px; }
+.evo-step .edit { margin-top: 4px; font-size: 11px; padding: 2px 8px; border-radius: 8px; }
+
+/* ───────── editor de sprites ───────── */
+.modal.editor { width: min(1040px, 100%); }
+.editor-body { display: flex; gap: 16px; overflow: auto; min-height: 0; flex-wrap: wrap; }
+.editor-canvas { image-rendering: pixelated; border: 3px solid var(--line); border-radius: 6px; touch-action: none; display: block; }
+.editor-side { flex: 1; min-width: 260px; display: flex; flex-direction: column; gap: 10px; }
+.swatches { display: grid; grid-template-columns: repeat(9, 28px); gap: 5px; }
+.swatch { width: 28px; height: 28px; border-radius: 6px; border: 2px solid rgba(255, 255, 255, 0.25); cursor: pointer; padding: 0; }
+.swatch.on { border-color: var(--yellow); box-shadow: 0 0 0 2px var(--yellow); }
+.swatch.custom { position: relative; overflow: hidden; background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); }
+.swatch.custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.editor-preview { display: flex; align-items: end; gap: 12px; padding: 10px; border-radius: 12px; background: linear-gradient(180deg, #3f8a3a, #2f6e2c); }

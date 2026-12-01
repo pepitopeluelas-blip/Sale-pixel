@@ -8,7 +8,8 @@
 //   L  barriga clara    W  blanco
 //   E  ojo (blanco)     P  pupila
 // ─────────────────────────────────────────────────────────────
-import type { Arch, Line, Palette } from './data';
+import { formAt, type Arch, type Line, type Palette, type Path } from './data';
+import { getCustomSprite } from './customSprites';
 
 const MASKS: Record<Arch, string[]> = {
   blob: [
@@ -274,9 +275,18 @@ export function spriteDataUrl(cv: HTMLCanvasElement, scale = 4, silhouette = fal
 
 // ───────────── atajos para criaturas ─────────────
 
-/** Sprite de una especie en la etapa indicada (0 = Novato … 3 = Mega). */
-export function lineSprite(line: Line, stage: number, shiny = false): HTMLCanvasElement {
-  const form = line.forms[stage];
+/** Sprite de un Digimon en una etapa (0 = Novato … 3 = Mega) y camino evolutivo.
+ *  Si el jugador ha dibujado o añadido un sprite propio, se usa ese. */
+export function lineSprite(line: Line, stage: number, shiny = false, path: Path = 'main'): HTMLCanvasElement {
+  const form = formAt(line, stage, path);
+  const custom = getCustomSprite(form.name, shiny);
+  if (custom) return custom;
   const p = shiny ? shinyPalette(form.palette) : form.palette;
-  return getSprite(`${line.id}-${stage}`, form.arch, p, stage);
+  const alt = path === 'alt' && line.alt && stage >= line.alt.from;
+  return getSprite(`${line.id}-${alt ? 'alt' : ''}${stage}`, form.arch, p, stage);
+}
+
+/** Sprite de un enemigo o jefe por nombre (personalizado si existe). */
+export function namedSprite(name: string, arch: Arch, palette: Palette, stage: number): HTMLCanvasElement {
+  return getCustomSprite(name) ?? getSprite('enemy-' + name, arch, palette, stage);
 }

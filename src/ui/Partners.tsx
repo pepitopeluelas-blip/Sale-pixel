@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
 import {
-  ATTRIBUTE_INFO, ELEMENT_INFO, EVOLVE_LEVELS, LINES, RARITY_INFO, STAGES, WEAPONS, type Line,
+  ATTRIBUTE_INFO, ELEMENT_INFO, EVOLVE_LEVELS, LINES, RARITY_INFO, STAGES, WEAPONS, formAt, type Line, type Path,
 } from '../game/data';
 import { updateSave, useSave } from '../game/save';
+import { lineSprite } from '../game/sprites';
+import { SpriteEditor } from './SpriteEditor';
 import { audio } from '../game/audio';
 import { Sprite } from './common';
 
@@ -33,6 +35,7 @@ export function Partners({ back }: { back: () => void }) {
   const isPartner = save.partner === sel.id && save.partnerShiny === shiny;
   const best = save.bestStage[sel.id] ?? 0;
   const sig = WEAPONS[sel.signature];
+  const [editing, setEditing] = useState<{ stage: number; path: Path } | null>(null);
 
   return (
     <div className="screen">
@@ -113,14 +116,40 @@ export function Partners({ back }: { back: () => void }) {
 
             <h3>Línea evolutiva</h3>
             <div className="evo-line">
-              {sel.forms.map((f, i) => (
-                <div className="evo-step" key={i}>
-                  <Sprite line={sel} stage={i} shiny={shiny} size={64} locked={!owned || i > best} />
-                  <div style={{ fontSize: 13 }}>{owned && i <= best ? f.name : '???'}</div>
-                  <small>{STAGES[i]} · Nv.{EVOLVE_LEVELS[i]}</small>
-                </div>
-              ))}
+              {sel.forms.map((f, i) => {
+                const known = !!owned && (i === 0 || i <= best || !!save.seen[f.name]);
+                return (
+                  <div className="evo-step" key={i}>
+                    <Sprite line={sel} stage={i} shiny={shiny} size={64} locked={!known} />
+                    <div style={{ fontSize: 13 }}>{known ? f.name : '???'}</div>
+                    <small>{STAGES[i]} · Nv.{EVOLVE_LEVELS[i]}</small>
+                    {known && <button className="btn edit" onClick={() => setEditing({ stage: i, path: 'main' })}>✏️ Sprite</button>}
+                  </div>
+                );
+              })}
             </div>
+            {sel.alt && (
+              <div className="evo-alt">
+                <b style={{ color: '#ff8aa0' }}>Digievolución alternativa: {sel.alt.name}</b>
+                <small className="muted" style={{ display: 'block' }}>
+                  Al llegar al nivel {EVOLVE_LEVELS[sel.alt.from]} podrás elegir este camino en lugar de {sel.forms[sel.alt.from].name}.
+                </small>
+                <div className="evo-line">
+                  {sel.alt.forms.map((f, i) => {
+                    const stage = sel.alt!.from + i;
+                    const known = !!owned && !!save.seen[f.name];
+                    return (
+                      <div className="evo-step" key={f.name}>
+                        <Sprite line={sel} stage={stage} path="alt" shiny={shiny} size={64} locked={!known} />
+                        <div style={{ fontSize: 13 }}>{known ? f.name : '???'}</div>
+                        <small>{STAGES[stage]} · {sel.alt!.ultimates[i]}</small>
+                        {known && <button className="btn edit" onClick={() => setEditing({ stage, path: 'alt' })}>✏️ Sprite</button>}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
             {owned && (
               <p className="muted" style={{ fontSize: 14 }}>
                 {sel.forms[Math.min(best, 3)].desc} {best < 3 && 'Digievoluciona en partida para descubrir sus siguientes formas.'}
@@ -139,6 +168,13 @@ export function Partners({ back }: { back: () => void }) {
           </div>
         </div>
       </div>
+      {editing && (
+        <SpriteEditor
+          name={formAt(sel, editing.stage, editing.path).name}
+          current={lineSprite(sel, editing.stage, false, editing.path)}
+          close={() => setEditing(null)}
+        />
+      )}
     </div>
   );
 }

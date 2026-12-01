@@ -5,10 +5,10 @@
 import {
   ATTRIBUTE_INFO, BOSSES, DIFFICULTY_INFO, ELEMENT_INFO, ENEMIES, EVOLVE_LEVELS, LINE_BY_ID,
   MAX_PASSIVES, MAX_WEAPONS, MAX_WEAPON_LEVEL, PASSIVES, STAGES, WEAPONS,
-  attributeMultiplier, ultimateName,
-  type Attribute, type Difficulty, type EnemyType, type Line, type PassiveId, type WeaponId,
+  attributeMultiplier, formAt, ultimateName,
+  type Attribute, type Difficulty, type EnemyType, type Line, type PassiveId, type Path, type WeaponId,
 } from './data';
-import { getSilhouette, getSprite, hashString, lineSprite, mulberry32, shade } from './sprites';
+import { getSilhouette, hashString, lineSprite, mulberry32, namedSprite, shade } from './sprites';
 import { audio } from './audio';
 import { getSave } from './save';
 
@@ -30,6 +30,7 @@ export interface HudState {
   kills: number;
   coins: number;
   stage: number;
+  path: Path;
   formName: string;
   weapons: { id: WeaponId; level: number }[];
   passives: { id: PassiveId; level: number }[];
@@ -54,6 +55,9 @@ export interface RunResult {
   kills: number;
   coins: number;
   stage: number;
+  path: Path;
+  /** Formas alcanzadas en la partida (para desbloquearlas en el Digivice). */
+  forms: string[];
   won: boolean;
   lineId: string;
   difficulty: Difficulty;
@@ -63,6 +67,8 @@ export interface GameCallbacks {
   onHud(h: HudState): void;
   onLevelUp(opts: LevelOption[], rerolls: number): void;
   onEvolve(info: { from: string; to: string; stage: string }): void;
+  /** Se llama cuando el Digimon puede digievolucionar por dos caminos. */
+  onEvoChoice(options: { path: Path; name: string; label: string; desc: string }[]): void;
   onEnd(r: RunResult): void;
   onToast(msg: string, color?: string): void;
 }
@@ -157,7 +163,10 @@ export class Game {
   private player = {
     x: 0, y: 0, hp: 100, level: 1, xp: 0, stage: 0,
     fx: 1, fy: 0, moving: false, hurt: 0, iframes: 0, anim: 0, revives: 0, flip: false,
+    path: 'main' as Path,
   };
+  private pathChosen = false;
+  private choosingEvo = false;
   private stats!: Stats;
   private weapons: WeaponState[] = [];
   private passives = new Map<PassiveId, number>();
@@ -256,7 +265,7 @@ export class Game {
     if (this.destroyed) return;
     const dt = Math.min(0.05, (now - this.last) / 1000);
     this.last = now;
-    if (!this.paused && !this.levelUpOpen && !this.ended) {
+    if (!this.paused && !this.levelUpOpen && !this.ended && !this.choosingEvo) {
       if (this.evolveT > 0) this.updateEvolve(dt);
       else this.update(dt);
     }
@@ -827,7 +836,7 @@ export class Game {
     const attrs: Attribute[] = ['vacuna', 'datos', 'virus'];
     const attr = attrs[hashString(t.id) % 3] as Attribute;
     const elite = kind === 'elite';
-    const sprite = getSprite('enemy-' + t.id, t.arch, t.palette, elite ? 2 : 0);
+    const sprite = namedSprite(t.name, t.arch, t.palette, elite ? 2 : 0);
     const size = 18 * t.scale * 0.85 * (elite ? 1.6 : 1);
     return {
       id: this.nextId++, x, y, kx: 0, ky: 0,
@@ -898,7 +907,7 @@ export class Game {
     if (b && this.time >= b.minute * 60) {
       this.nextBoss++;
       const [x, y] = this.spawnPos();
-      const sprite = getSprite('boss-' + b.name, b.arch, b.palette, 3);
+      const sprite = namedSprite(b.name, b.arch, b.palette, 3);
       const size = 18 * b.scale;
       const hp = b.hp * this.diff.hp;
       const attrs: Attribute[] = ['vacuna', 'datos', 'virus'];
@@ -1021,7 +1030,7 @@ export class Game {
   // ───────────── definitivo ─────────────
 
   useUltimate() {
-    if (this.paused || this.levelUpOpen || this.ended || this.evolveT > 0) return;
+    if (this.paused || this.levelUpOpen || this.ended || this.evolveT > 0 || this.choosingEvo) return;
     if (this.player.stage < 1 || this.ultCd > 0) return;
     this.ultCd = this.ultMax * this.stats.cooldown;
     const P = this.player;
@@ -1044,7 +1053,7 @@ export class Game {
         }
       },
     });
-    this.cb.onToast(`✦ ${ultimateName(this.line, P.stage)} ✦`, color);
+    this.cb.onToast(`✦ ${ultimateName(this.line, P.stage, P.path)} ✦`, color);
   }
 
   // ───────────── experiencia, niveles y evolución ─────────────
@@ -1061,16 +1070,24 @@ export class Game {
     }
   }
 
+  /** Elección del camino evolutivo desde la interfaz. */
+  chooseEvo(path: Path) {
+    this.player.path = path;
+    this.pathChosen = true;
+    this.choosingEvo = false;
+    this.last = performance.now();
+  }
+
   private startEvolve() {
     const P = this.player;
-    this.evolveFrom = lineSprite(this.line, P.stage, this.cfg.shiny);
-    const from = this.line.forms[P.stage].name;
+    this.evolveFrom = lineSprite(this.line, P.stage, this.cfg.shiny, P.path);
+    const from = formAt(this.line, P.stage, P.path).name;
     P.stage++;
     this.recomputeStats();
     P.hp = this.stats.maxHp;
     this.evolveT = 2.4;
     audio.play('evolve');
-    this.cb.onEvolve({ from, to: this.line.forms[P.stage].name, stage: STAGES[P.stage] });
+    this.cb.onEvolve({ from, to: formAt(this.line, P.stage, P.path).name, stage: STAGES[P.stage] });
   }
 
   private updateEvolve(dt: number) {
@@ -1088,7 +1105,7 @@ export class Game {
       this.effects.push({ type: 'ring', x: P.x, y: P.y, r: 180, life: 0.6, max: 0.6, color });
       for (const e of this.query(P.x, P.y, 180)) this.damage(e, 30 * P.stage, 350, P.x, P.y);
       this.shake(0.4, 5);
-      this.cb.onToast(`¡Nuevo ataque especial: ${ultimateName(this.line, P.stage)}! (Espacio)`, color);
+      this.cb.onToast(`¡Nuevo ataque especial: ${ultimateName(this.line, P.stage, P.path)}! (Espacio)`, color);
     }
   }
 
@@ -1188,6 +1205,17 @@ export class Game {
   private update(dt: number) {
     const next = this.player.stage + 1;
     if (next < 4 && this.player.level >= EVOLVE_LEVELS[next]) {
+      const alt = this.line.alt;
+      if (alt && alt.from === next && !this.pathChosen) {
+        this.choosingEvo = true;
+        audio.play('levelup');
+        this.cb.onEvoChoice([
+          { path: 'main', name: this.line.forms[next].name, label: 'Camino normal', desc: this.line.forms[next].desc },
+          { path: 'alt', name: alt.forms[0].name, label: alt.name, desc: alt.desc },
+        ]);
+        this.sendHud();
+        return;
+      }
       this.startEvolve();
       return;
     }
@@ -1325,7 +1353,7 @@ export class Game {
     const P = this.player;
     this.cb.onHud({
       hp: Math.max(0, P.hp), maxHp: this.stats.maxHp, xp: P.xp, xpNeed: this.xpNeed(P.level), level: P.level,
-      time: this.time, kills: this.kills, coins: this.coins, stage: P.stage, formName: this.line.forms[P.stage].name,
+      time: this.time, kills: this.kills, coins: this.coins, stage: P.stage, path: P.path, formName: formAt(this.line, P.stage, P.path).name,
       weapons: this.weapons.map((w) => ({ id: w.id, level: w.level })),
       passives: [...this.passives].map(([id, level]) => ({ id, level })),
       ultUnlocked: P.stage >= 1,
@@ -1344,6 +1372,8 @@ export class Game {
     this.sendHud();
     this.cb.onEnd({
       time: this.time, level: this.player.level, kills: this.kills, coins: earned, stage: this.player.stage,
+      path: this.player.path,
+      forms: Array.from({ length: this.player.stage + 1 }, (_, i) => formAt(this.line, i, this.player.path).name),
       won, lineId: this.line.id, difficulty: this.cfg.difficulty,
     });
   }
@@ -1606,8 +1636,9 @@ export class Game {
     const c = this.ctx;
     const P = this.player;
     const scale = [1.7, 2.0, 2.3, 2.6][P.stage];
-    let spr = lineSprite(this.line, P.stage, this.cfg.shiny);
-    const size = 18 * scale;
+    let spr = lineSprite(this.line, P.stage, this.cfg.shiny, P.path);
+    // los sprites dibujados a mano (32 px) tienen más detalle: se muestran algo más grandes
+    const size = 18 * scale * (spr.width > 18 ? 1.3 : 1);
     const color = ELEMENT_INFO[this.line.element].color;
 
     if (this.evolveT > 0 && this.evolveFrom) {
@@ -1674,10 +1705,11 @@ export class Game {
     c.save();
     c.translate(e.x, e.y + bob);
     if (flip) c.scale(-1, 1);
-    c.drawImage(e.flash > 0 ? getSilhouette(e.sprite) : e.sprite, -e.size / 2, -e.size / 2, e.size, e.size);
+    const ds = e.size * (e.sprite.width > 18 ? 1.3 : 1);
+    c.drawImage(e.flash > 0 ? getSilhouette(e.sprite) : e.sprite, -ds / 2, -ds / 2, ds, ds);
     if (e.slowT > 0 && e.flash <= 0) {
       c.globalAlpha = 0.35;
-      c.drawImage(getSilhouette(e.sprite, '#7ad8ff'), -e.size / 2, -e.size / 2, e.size, e.size);
+      c.drawImage(getSilhouette(e.sprite, '#7ad8ff'), -ds / 2, -ds / 2, ds, ds);
       c.globalAlpha = 1;
     }
     c.restore();
