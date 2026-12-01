@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { DIFFICULTY_INFO, ELEMENT_INFO, LINE_BY_ID, PASSIVES, STAGES, WEAPONS, type Difficulty } from '../game/data';
+import { DIFFICULTY_INFO, ELEMENT_INFO, LINE_BY_ID, PASSIVES, STAGES, WEAPONS, ultimateName, type Difficulty } from '../game/data';
 import { Game, type HudState, type LevelOption, type RunResult } from '../game/engine';
 import { updateSave, useSave } from '../game/save';
 import { audio } from '../game/audio';
@@ -116,7 +116,7 @@ export function GameScreen({ difficulty, exit }: { difficulty: Difficulty; exit:
           <div className="slots">
             <div className="line">
               {hud.weapons.map((w) => (
-                <div className="slot" key={w.id} title={WEAPONS[w.id].name}>{WEAPONS[w.id].icon}<b>{w.level}</b></div>
+                <div className="slot" key={w.id} title={w.id === line.signature ? line.sigName : WEAPONS[w.id].name}>{WEAPONS[w.id].icon}<b>{w.level}</b></div>
               ))}
             </div>
             <div className="line">
@@ -128,17 +128,17 @@ export function GameScreen({ difficulty, exit }: { difficulty: Difficulty; exit:
           <button
             className={'ult ' + (hud.ultUnlocked && hud.ultReady >= 1 ? 'ready' : '')}
             onClick={() => gameRef.current?.useUltimate()}
-            title="Ataque definitivo (Espacio)"
+            title="Ataque especial (Espacio)"
           >
             <div className="fill" style={{ height: `${hud.ultReady * 100}%`, background: color }} />
-            <span>{hud.ultUnlocked ? line.ultimate : '🔒 Campeón'}</span>
+            <span>{hud.ultUnlocked ? ultimateName(line, hud.stage) : '🔒 Campeón'}</span>
           </button>
           <div className="toasts">
             {toasts.map((t) => <div className="toast" key={t.id} style={{ color: t.color }}>{t.msg}</div>)}
           </div>
           {evo && (
             <div className="evo-banner" key={evo.key} onAnimationEnd={() => setEvo(null)}>
-              ¡{evo.from} evoluciona a {evo.to}!
+              {evo.from} digievoluciona a… ¡{evo.to}!
               <small>Etapa {evo.stage}</small>
             </div>
           )}

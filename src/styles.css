@@ -440,3 +440,4 @@ input[type='range'] { accent-color: var(--yellow); width: min(320px, 45vw); }
   .panel-head h2 { font-size: 20px; }
   .egg-stage { grid-template-columns: 1fr; }
 }
+.ult span { font-size: 11px; line-height: 1.15; overflow-wrap: anywhere; }

@@ -1,8 +1,8 @@
 // ─────────────────────────────────────────────────────────────
-//  Datos del juego: especies (líneas evolutivas), ataques,
+//  Datos del juego: Digimon (líneas de digievolución), ataques,
 //  chips pasivos, mejoras permanentes y enemigos.
-//  Todas las criaturas son originales; las mecánicas se inspiran
-//  en los monstruos digitales (huevos, etapas, atributos).
+//  Fan game sin ánimo de lucro. Digimon es propiedad de
+//  Bandai / Toei Animation.
 // ─────────────────────────────────────────────────────────────
 
 export type Element =
@@ -23,7 +23,7 @@ export type PassiveId =
   | 'might' | 'haste' | 'area' | 'speed' | 'vital' | 'armor'
   | 'magnet' | 'luck' | 'regen' | 'growth' | 'amount';
 
-export const STAGES = ['Novato', 'Campeón', 'Supremo', 'Mega'] as const;
+export const STAGES = ['Novato', 'Campeón', 'Ultra', 'Mega'] as const;
 /** Nivel en el que se alcanza cada etapa. */
 export const EVOLVE_LEVELS = [1, 10, 25, 45];
 
@@ -37,6 +37,7 @@ export interface Form {
   name: string;
   arch: Arch;
   desc: string;
+  palette: Palette;
 }
 
 export interface Line {
@@ -44,10 +45,12 @@ export interface Line {
   element: Element;
   attribute: Attribute;
   rarity: Rarity;
-  palette: Palette;
   forms: [Form, Form, Form, Form];
   signature: WeaponId;
-  ultimate: string;
+  /** Nombre del ataque firma (el arma inicial) de esta línea. */
+  sigName: string;
+  /** Ataque especial en Campeón, Ultra y Mega. */
+  ultimates: [string, string, string];
   /** Modificadores de estadísticas base (1 = normal). */
   stats: { hp: number; speed: number; might: number };
 }
@@ -65,7 +68,7 @@ export const ELEMENT_INFO: Record<Element, { name: string; color: string }> = {
   tierra: { name: 'Tierra', color: '#d6a060' },
   insecto: { name: 'Insecto', color: '#b8d84a' },
   dragon: { name: 'Dragón', color: '#ff5a6a' },
-  cosmos: { name: 'Cosmos', color: '#ff8af5' },
+  cosmos: { name: 'Místico', color: '#ff8af5' },
 };
 
 export const ATTRIBUTE_INFO: Record<Attribute, { name: string; color: string; beats: Attribute }> = {
@@ -93,165 +96,157 @@ export const SHINY_RATE = 1; // %
 
 export const LINES: Line[] = [
   {
-    id: 'chispin', element: 'fuego', attribute: 'vacuna', rarity: 'comun',
-    palette: { base: '#e8572a', accent: '#ffd23f', belly: '#ffcf8a' },
+    id: 'agumon', element: 'fuego', attribute: 'vacuna', rarity: 'comun',
     forms: [
-      { name: 'Chispín', arch: 'blob', desc: 'Una brasa con patas que nunca deja de saltar.' },
-      { name: 'Flamurón', arch: 'dino', desc: 'Pequeño saurio que escupe bolas de fuego.' },
-      { name: 'Pirodrako', arch: 'dragon', desc: 'Dragón alado cuyas escamas arden a mil grados.' },
-      { name: 'Solgrevius', arch: 'knight', desc: 'Caballero solar envuelto en una armadura de magma.' },
+      { name: 'Agumon', arch: 'dino', desc: 'Pequeño dinosaurio valiente. Escupe bolas de fuego.', palette: { base: '#f2a23a', accent: '#ffffff', belly: '#ffd88a' } },
+      { name: 'Greymon', arch: 'dino', desc: 'Dinosaurio con casco de hueso. Su Mega Flama lo derrite todo.', palette: { base: '#f28a2a', accent: '#3a6ad8', belly: '#ffd0a0' } },
+      { name: 'MetalGreymon', arch: 'dragon', desc: 'Cyborg con brazo metálico y alas. Dispara misiles Gigadestructor.', palette: { base: '#f07a2a', accent: '#c0c8d0', belly: '#ffd0a0' } },
+      { name: 'WarGreymon', arch: 'knight', desc: 'Guerrero dragón con armadura de Chrome Digizoid.', palette: { base: '#f5c242', accent: '#ff5a2a', belly: '#ffe8a0' } },
     ],
-    signature: 'fireball', ultimate: 'Nova Solar',
+    signature: 'fireball', sigName: 'Llama Bebé', ultimates: ['Mega Flama', 'Gigadestructor', 'Terra Force'],
     stats: { hp: 1, speed: 1, might: 1.05 },
   },
   {
-    id: 'burbi', element: 'agua', attribute: 'datos', rarity: 'comun',
-    palette: { base: '#3a8fe0', accent: '#9ef0ff', belly: '#cfe9ff' },
+    id: 'gabumon', element: 'hielo', attribute: 'datos', rarity: 'comun',
     forms: [
-      { name: 'Burbi', arch: 'blob', desc: 'Gotita curiosa que flota entre los archivos.' },
-      { name: 'Marejón', arch: 'fish', desc: 'Pez de combate que dispara burbujas a presión.' },
-      { name: 'Abisaurio', arch: 'dino', desc: 'Reptil de las fosas de datos más profundas.' },
-      { name: 'Leviatrix', arch: 'dragon', desc: 'Serpiente marina que gobierna las mareas digitales.' },
+      { name: 'Gabumon', arch: 'beast', desc: 'Tímido reptil que viste la piel de un Garurumon.', palette: { base: '#f2d24a', accent: '#4a7ad8', belly: '#ffffff' } },
+      { name: 'Garurumon', arch: 'beast', desc: 'Lobo de pelaje azul y blanco, rápido como el viento.', palette: { base: '#e8f0ff', accent: '#4a7ad8', belly: '#ffffff' } },
+      { name: 'WereGarurumon', arch: 'knight', desc: 'Hombre lobo luchador con puños demoledores.', palette: { base: '#4a6ab8', accent: '#e85a5a', belly: '#c8d8ff' } },
+      { name: 'MetalGarurumon', arch: 'beast', desc: 'Lobo cubierto de metal que congela todo a su paso.', palette: { base: '#8fb0d8', accent: '#ffd23f', belly: '#e8f0ff' } },
     ],
-    signature: 'bubble', ultimate: 'Maremoto Abisal',
-    stats: { hp: 1.1, speed: 1, might: 1 },
+    signature: 'frost', sigName: 'Fuego Azul', ultimates: ['Aullido Explosivo', 'Garra de Lobo', 'Aliento Glacial'],
+    stats: { hp: 1.05, speed: 1.02, might: 1 },
   },
   {
-    id: 'brotito', element: 'planta', attribute: 'datos', rarity: 'comun',
-    palette: { base: '#4fbf4a', accent: '#ff6fae', belly: '#d8f5a2' },
+    id: 'palmon', element: 'planta', attribute: 'datos', rarity: 'comun',
     forms: [
-      { name: 'Brotito', arch: 'plant', desc: 'Un brote que se alimenta de luz de pantalla.' },
-      { name: 'Espinox', arch: 'beast', desc: 'Bestia cubierta de lianas espinosas.' },
-      { name: 'Silvatauro', arch: 'golem', desc: 'Toro de madera milenaria.' },
-      { name: 'Gaiadón', arch: 'plant', desc: 'Guardián del bosque binario primigenio.' },
+      { name: 'Palmon', arch: 'plant', desc: 'Digimon planta con una flor en la cabeza.', palette: { base: '#6ad86a', accent: '#ff6aa0', belly: '#e8ffd0' } },
+      { name: 'Togemon', arch: 'plant', desc: 'Cactus boxeador que dispara agujas.', palette: { base: '#4ab84a', accent: '#ff4a6a', belly: '#d8f5a2' } },
+      { name: 'Lillymon', arch: 'angel', desc: 'Hada de las flores con un cañón floral.', palette: { base: '#a8f088', accent: '#ff8ac8', belly: '#ffffff' } },
+      { name: 'Rosemon', arch: 'angel', desc: 'Reina de las rosas, bella y letal.', palette: { base: '#e8326a', accent: '#ffd23f', belly: '#ffc0d0' } },
     ],
-    signature: 'whip', ultimate: 'Jardín Eterno',
+    signature: 'whip', sigName: 'Hiedra Venenosa', ultimates: ['Agujas Espinosas', 'Cañón de Flor', 'Tentación Prohibida'],
     stats: { hp: 1.15, speed: 0.95, might: 1 },
   },
   {
-    id: 'voltix', element: 'rayo', attribute: 'virus', rarity: 'pococomun',
-    palette: { base: '#f2c230', accent: '#3a3a6a', belly: '#fff3b0' },
+    id: 'tentomon', element: 'rayo', attribute: 'vacuna', rarity: 'pococomun',
     forms: [
-      { name: 'Voltix', arch: 'blob', desc: 'Pelusa estática que da calambres al tocarla.' },
-      { name: 'Tronakan', arch: 'beast', desc: 'Felino veloz con cola de pararrayos.' },
-      { name: 'Fulgorex', arch: 'beast', desc: 'Bestia tormenta que corre más que la luz.' },
-      { name: 'Zeustrón', arch: 'knight', desc: 'Señor de las descargas del servidor central.' },
+      { name: 'Tentomon', arch: 'insect', desc: 'Mariquita sabia que lanza descargas eléctricas.', palette: { base: '#d83a2a', accent: '#3a2a1a', belly: '#ffd8a0' } },
+      { name: 'Kabuterimon', arch: 'insect', desc: 'Escarabajo gigante con poder eléctrico.', palette: { base: '#3a6ad8', accent: '#ffd23f', belly: '#a8c0ff' } },
+      { name: 'MegaKabuterimon', arch: 'insect', desc: 'Escarabajo colosal de caparazón rojo.', palette: { base: '#d82a2a', accent: '#3a2a1a', belly: '#ffa08a' } },
+      { name: 'HerculesKabuterimon', arch: 'knight', desc: 'El insecto definitivo. Su Giga Blaster lo arrasa todo.', palette: { base: '#f5c242', accent: '#3a3a5a', belly: '#fff0a0' } },
     ],
-    signature: 'chain', ultimate: 'Juicio Trueno',
-    stats: { hp: 0.95, speed: 1.1, might: 1.05 },
+    signature: 'chain', sigName: 'Súper Choque', ultimates: ['Electrochoque', 'Rayo Cuerno', 'Giga Blaster'],
+    stats: { hp: 1, speed: 1.05, might: 1.05 },
   },
   {
-    id: 'pedrusco', element: 'tierra', attribute: 'virus', rarity: 'pococomun',
-    palette: { base: '#a0703a', accent: '#7aa84a', belly: '#d9b48a' },
+    id: 'gomamon', element: 'agua', attribute: 'vacuna', rarity: 'pococomun',
     forms: [
-      { name: 'Pedrusco', arch: 'blob', desc: 'Piedrecita testaruda con mucho aguante.' },
-      { name: 'Golemorro', arch: 'golem', desc: 'Gólem de barro que golpea el suelo.' },
-      { name: 'Terremox', arch: 'golem', desc: 'Coloso de roca que provoca seísmos.' },
-      { name: 'Titanegro', arch: 'knight', desc: 'Titán de obsidiana, muro imbatible.' },
+      { name: 'Gomamon', arch: 'fish', desc: 'Foca bromista que manda a los peces a luchar.', palette: { base: '#f0f4ff', accent: '#ff7a2a', belly: '#ffffff' } },
+      { name: 'Ikkakumon', arch: 'beast', desc: 'Morsa con cuerno que lanza torpedos.', palette: { base: '#f0f4ff', accent: '#ff9a3a', belly: '#ffffff' } },
+      { name: 'Zudomon', arch: 'golem', desc: 'Gigante con caparazón y un martillo forjado en hielo.', palette: { base: '#e0e8f0', accent: '#3a8ad8', belly: '#ffffff' } },
+      { name: 'Vikemon', arch: 'golem', desc: 'Bestia vikinga de los mares helados.', palette: { base: '#c8d8f0', accent: '#ffd23f', belly: '#ffffff' } },
     ],
-    signature: 'quake', ultimate: 'Cataclismo',
-    stats: { hp: 1.35, speed: 0.88, might: 1 },
+    signature: 'bubble', sigName: 'Peces en Marcha', ultimates: ['Torpedo Arpón', 'Martillo Vulcano', 'Ventisca Ártica'],
+    stats: { hp: 1.1, speed: 1, might: 1 },
   },
   {
-    id: 'larvix', element: 'insecto', attribute: 'virus', rarity: 'pococomun',
-    palette: { base: '#c84a3a', accent: '#2a2a3a', belly: '#f0a070' },
+    id: 'wormmon', element: 'insecto', attribute: 'datos', rarity: 'pococomun',
     forms: [
-      { name: 'Larvix', arch: 'blob', desc: 'Larva glotona que roe cables.' },
-      { name: 'Mandibox', arch: 'insect', desc: 'Escarabajo de mandíbulas afiladas.' },
-      { name: 'Escaratón', arch: 'insect', desc: 'Insecto blindado de aguijón venenoso.' },
-      { name: 'Quitinarca', arch: 'knight', desc: 'Monarca de la colmena de código.' },
+      { name: 'Wormmon', arch: 'blob', desc: 'Gusanito leal que lanza una red pegajosa.', palette: { base: '#7ad83a', accent: '#c83aff', belly: '#e8ffb8' } },
+      { name: 'Stingmon', arch: 'insect', desc: 'Guerrero insecto con un aguijón retráctil.', palette: { base: '#3ad86a', accent: '#c83a3a', belly: '#a8ffc0' } },
+      { name: 'JewelBeemon', arch: 'insect', desc: 'Caballero abeja de armadura azul.', palette: { base: '#3a5ad8', accent: '#ffd23f', belly: '#a8b8ff' } },
+      { name: 'TigerVespamon', arch: 'knight', desc: 'Avispa tigre de velocidad imparable.', palette: { base: '#e8a02a', accent: '#3a3a3a', belly: '#ffe0a0' } },
     ],
-    signature: 'stinger', ultimate: 'Enjambre Final',
+    signature: 'stinger', sigName: 'Aguijón Espiral', ultimates: ['Golpe Relámpago', 'Lanza Espiral', 'Royal Smasher'],
     stats: { hp: 1, speed: 1.05, might: 1 },
   },
   {
-    id: 'copito', element: 'hielo', attribute: 'vacuna', rarity: 'rara',
-    palette: { base: '#8fd6f0', accent: '#ffffff', belly: '#e8faff' },
+    id: 'biyomon', element: 'viento', attribute: 'vacuna', rarity: 'rara',
     forms: [
-      { name: 'Copito', arch: 'blob', desc: 'Bolita de nieve que nunca se derrite.' },
-      { name: 'Glaciolobo', arch: 'beast', desc: 'Lobo de escarcha de aullido helador.' },
-      { name: 'Criomante', arch: 'angel', desc: 'Hechicero que congela el tiempo de proceso.' },
-      { name: 'Boreáltico', arch: 'dragon', desc: 'Dragón de aurora boreal.' },
+      { name: 'Biyomon', arch: 'bird', desc: 'Pájaro rosa que lanza una espiral de fuego verde.', palette: { base: '#ff8ab8', accent: '#ffd23f', belly: '#ffe0f0' } },
+      { name: 'Birdramon', arch: 'bird', desc: 'Ave de fuego gigantesca.', palette: { base: '#e8502a', accent: '#ffd23f', belly: '#ffc08a' } },
+      { name: 'Garudamon', arch: 'angel', desc: 'Hombre pájaro guardián de los cielos.', palette: { base: '#d83a2a', accent: '#ffffff', belly: '#ffd0a0' } },
+      { name: 'Hououmon', arch: 'bird', desc: 'Fénix sagrado de luz dorada.', palette: { base: '#ffd23f', accent: '#ff5a2a', belly: '#fff8d0' } },
     ],
-    signature: 'frost', ultimate: 'Cero Absoluto',
-    stats: { hp: 1.05, speed: 1, might: 1.1 },
+    signature: 'tornado', sigName: 'Espiral Mágica', ultimates: ['Alas de Meteoro', 'Espada Alada', 'Explosión Estelar'],
+    stats: { hp: 0.92, speed: 1.15, might: 1.05 },
   },
   {
-    id: 'plumi', element: 'viento', attribute: 'vacuna', rarity: 'rara',
-    palette: { base: '#5ad6a0', accent: '#ffffff', belly: '#d0ffe8' },
+    id: 'hagurumon', element: 'metal', attribute: 'virus', rarity: 'rara',
     forms: [
-      { name: 'Plumi', arch: 'bird', desc: 'Pajarito que aprende a volar en la red.' },
-      { name: 'Céfirax', arch: 'bird', desc: 'Halcón que corta el aire como un cúter.' },
-      { name: 'Tornadón', arch: 'beast', desc: 'Grifo envuelto en ráfagas.' },
-      { name: 'Huracaelus', arch: 'angel', desc: 'Señor de los vientos del firmamento digital.' },
+      { name: 'Hagurumon', arch: 'golem', desc: 'Engranaje viviente que descontrola las máquinas.', palette: { base: '#a8b0b8', accent: '#3a3a4a', belly: '#d8dee4' } },
+      { name: 'Guardromon', arch: 'golem', desc: 'Robot guardián cargado de misiles.', palette: { base: '#c8a84a', accent: '#3a3a4a', belly: '#e8d8a0' } },
+      { name: 'Andromon', arch: 'knight', desc: 'Androide perfecto con cuchillas giratorias.', palette: { base: '#c8d0d8', accent: '#2ad8ff', belly: '#e8eef4' } },
+      { name: 'HiAndromon', arch: 'knight', desc: 'Androide definitivo. Su Atomic Ray no falla.', palette: { base: '#e8eef4', accent: '#ff3a3a', belly: '#ffffff' } },
     ],
-    signature: 'tornado', ultimate: 'Ojo del Huracán',
-    stats: { hp: 0.9, speed: 1.18, might: 1.05 },
-  },
-  {
-    id: 'tuerki', element: 'metal', attribute: 'datos', rarity: 'rara',
-    palette: { base: '#9aa6b4', accent: '#ff6a3a', belly: '#dde4ea' },
-    forms: [
-      { name: 'Tuerki', arch: 'blob', desc: 'Robotito hecho de piezas sueltas.' },
-      { name: 'Engranox', arch: 'golem', desc: 'Máquina de guerra con sierras giratorias.' },
-      { name: 'Cromatitán', arch: 'knight', desc: 'Androide de cromo pulido.' },
-      { name: 'Omnimecha', arch: 'golem', desc: 'Fortaleza andante de aleación definitiva.' },
-    ],
-    signature: 'saw', ultimate: 'Cañón Omega',
+    signature: 'saw', sigName: 'Engranaje Oscuro', ultimates: ['Misil Guardián', 'Espada Relámpago', 'Atomic Ray'],
     stats: { hp: 1.2, speed: 0.95, might: 1.05 },
   },
   {
-    id: 'lumi', element: 'luz', attribute: 'vacuna', rarity: 'epica',
-    palette: { base: '#f5e6b8', accent: '#ffd700', belly: '#ffffff' },
+    id: 'armadillomon', element: 'tierra', attribute: 'datos', rarity: 'rara',
     forms: [
-      { name: 'Lumi', arch: 'star', desc: 'Chispa de luz nacida de un píxel puro.' },
-      { name: 'Halonix', arch: 'bird', desc: 'Ave sagrada de plumas brillantes.' },
-      { name: 'Seraphion', arch: 'angel', desc: 'Ángel guardián de seis alas.' },
-      { name: 'Arcangelux', arch: 'angel', desc: 'Juez celestial del mundo digital.' },
+      { name: 'Armadillomon', arch: 'blob', desc: 'Armadillo tranquilo con caparazón de diamante.', palette: { base: '#e8b85a', accent: '#8a5a2a', belly: '#fff0c0' } },
+      { name: 'Ankylomon', arch: 'golem', desc: 'Anquilosaurio con cola de martillo.', palette: { base: '#c89a4a', accent: '#6a4a2a', belly: '#e8d0a0' } },
+      { name: 'Triceramon', arch: 'dino', desc: 'Tricerátops blindado que hace temblar la tierra.', palette: { base: '#8a9a6a', accent: '#ffd23f', belly: '#c8d0a8' } },
+      { name: 'Craniamon', arch: 'knight', desc: 'Caballero real de escudo indestructible.', palette: { base: '#c8c0a0', accent: '#3a3aa8', belly: '#f0ecd8' } },
     ],
-    signature: 'orbs', ultimate: 'Juicio Celestial',
+    signature: 'quake', sigName: 'Martillo de Cola', ultimates: ['Megatón', 'Bombas Kachina', 'Lanza Andrómeda'],
+    stats: { hp: 1.35, speed: 0.88, might: 1 },
+  },
+  {
+    id: 'patamon', element: 'luz', attribute: 'vacuna', rarity: 'epica',
+    forms: [
+      { name: 'Patamon', arch: 'blob', desc: 'Pequeño de orejas aladas con un gran poder oculto.', palette: { base: '#f5b85a', accent: '#ffffff', belly: '#ffe8b8' } },
+      { name: 'Angemon', arch: 'angel', desc: 'Ángel guerrero de seis alas.', palette: { base: '#f0f4ff', accent: '#5a8aff', belly: '#ffffff' } },
+      { name: 'MagnaAngemon', arch: 'angel', desc: 'Ángel que abre la Puerta del Destino.', palette: { base: '#c8b0ff', accent: '#ffd23f', belly: '#ffffff' } },
+      { name: 'Seraphimon', arch: 'knight', desc: 'Serafín supremo, guardián de los cielos digitales.', palette: { base: '#e8e8ff', accent: '#ffd23f', belly: '#ffffff' } },
+    ],
+    signature: 'orbs', sigName: 'Burbuja de Aire', ultimates: ['Golpe de Fe', 'Puerta del Destino', 'Siete Cielos'],
     stats: { hp: 1.1, speed: 1.05, might: 1.12 },
   },
   {
-    id: 'sombrin', element: 'oscuridad', attribute: 'virus', rarity: 'epica',
-    palette: { base: '#5b3a8c', accent: '#ff3a6a', belly: '#9a7ac0' },
+    id: 'demidevimon', element: 'oscuridad', attribute: 'virus', rarity: 'epica',
     forms: [
-      { name: 'Sombrín', arch: 'blob', desc: 'Sombra traviesa que se esconde en los bugs.' },
-      { name: 'Umbralobo', arch: 'beast', desc: 'Lobo de la noche eterna.' },
-      { name: 'Nocturnox', arch: 'dragon', desc: 'Dragón que devora la luz.' },
-      { name: 'Abismaldor', arch: 'knight', desc: 'Señor oscuro del abismo de datos.' },
+      { name: 'DemiDevimon', arch: 'bird', desc: 'Murciélago travieso al servicio de la oscuridad.', palette: { base: '#3a3a4a', accent: '#ff3a6a', belly: '#8a8aa0' } },
+      { name: 'Devimon', arch: 'angel', desc: 'Ángel caído de garras alargadas.', palette: { base: '#2a2a3a', accent: '#ff3a3a', belly: '#6a6a8a' } },
+      { name: 'Myotismon', arch: 'knight', desc: 'Señor vampiro de la noche.', palette: { base: '#3a2a6a', accent: '#ffd23f', belly: '#8a7ac0' } },
+      { name: 'VenomMyotismon', arch: 'dragon', desc: 'Bestia colosal nacida del odio.', palette: { base: '#5a2a3a', accent: '#ff5a2a', belly: '#a06a7a' } },
     ],
-    signature: 'aura', ultimate: 'Eclipse Abismal',
+    signature: 'aura', sigName: 'Dardo Demi', ultimates: ['Garra Nocturna', 'Alas de Pesadilla', 'Infusión Venenosa'],
     stats: { hp: 1.1, speed: 1.05, might: 1.12 },
   },
   {
-    id: 'dracobit', element: 'dragon', attribute: 'virus', rarity: 'legendaria',
-    palette: { base: '#b8283a', accent: '#f5c542', belly: '#f09a6a' },
+    id: 'guilmon', element: 'dragon', attribute: 'virus', rarity: 'legendaria',
     forms: [
-      { name: 'Dracobit', arch: 'dino', desc: 'Cría de dragón con un rugido enorme.' },
-      { name: 'Wyvernex', arch: 'dragon', desc: 'Guiverno de alas carmesí.' },
-      { name: 'Dracoloso', arch: 'dragon', desc: 'Dragón colosal de escamas doradas.' },
-      { name: 'Omegadrako', arch: 'dragon', desc: 'El dragón definitivo. Su aliento borra servidores.' },
+      { name: 'Guilmon', arch: 'dino', desc: 'Dinosaurio rojo dibujado por un niño. Tiene el Hazard.', palette: { base: '#e83a3a', accent: '#2a2a2a', belly: '#ffffff' } },
+      { name: 'Growlmon', arch: 'dino', desc: 'Dragón con cuchillas en los codos.', palette: { base: '#e8323a', accent: '#ffffff', belly: '#ffd0d0' } },
+      { name: 'WarGrowlmon', arch: 'dragon', desc: 'Cyborg dragón con cañones en el pecho.', palette: { base: '#d82a3a', accent: '#c0c8d0', belly: '#ffc0c0' } },
+      { name: 'Gallantmon', arch: 'knight', desc: 'Caballero real con la lanza Gram y el escudo Aegis.', palette: { base: '#f0f0f8', accent: '#e83a3a', belly: '#ffffff' } },
     ],
-    signature: 'breath', ultimate: 'Fin de los Datos',
+    signature: 'breath', sigName: 'Bola de Fuego', ultimates: ['Rayo de Dragón', 'Atomic Blaster', 'Final Elysion'],
     stats: { hp: 1.25, speed: 1.05, might: 1.2 },
   },
   {
-    id: 'astrobit', element: 'cosmos', attribute: 'datos', rarity: 'legendaria',
-    palette: { base: '#3a3a8a', accent: '#ff7af5', belly: '#7ad0ff' },
+    id: 'renamon', element: 'cosmos', attribute: 'datos', rarity: 'legendaria',
     forms: [
-      { name: 'Astrobit', arch: 'star', desc: 'Polvo de estrellas con conciencia propia.' },
-      { name: 'Nebulón', arch: 'star', desc: 'Nebulosa viviente.' },
-      { name: 'Galaxor', arch: 'angel', desc: 'Guardián de las galaxias de memoria.' },
-      { name: 'Cosmarca', arch: 'star', desc: 'Monarca del cosmos. Crea y destruye mundos.' },
+      { name: 'Renamon', arch: 'beast', desc: 'Zorra ninja, rápida y serena.', palette: { base: '#f5c24a', accent: '#ffffff', belly: '#ffffff' } },
+      { name: 'Kyubimon', arch: 'beast', desc: 'Zorro de nueve colas envueltas en fuego azul.', palette: { base: '#f5d88a', accent: '#3a6aff', belly: '#ffffff' } },
+      { name: 'Taomon', arch: 'angel', desc: 'Hechicera que escribe talismanes con su pincel.', palette: { base: '#ffffff', accent: '#e8a02a', belly: '#fff0d0' } },
+      { name: 'Sakuyamon', arch: 'knight', desc: 'Sacerdotisa guerrera protectora de los espíritus.', palette: { base: '#f5e070', accent: '#8a3ad8', belly: '#ffffff' } },
     ],
-    signature: 'meteor', ultimate: 'Big Bang',
+    signature: 'meteor', sigName: 'Tormenta de Diamantes', ultimates: ['Rueda del Dragón', 'Talismán del Cielo', 'Amethyst Mandala'],
     stats: { hp: 1.15, speed: 1.1, might: 1.2 },
   },
 ];
 
 export const LINE_BY_ID: Record<string, Line> = Object.fromEntries(LINES.map((l) => [l.id, l]));
-export const STARTERS = ['chispin', 'burbi', 'brotito'];
+export const STARTERS = ['agumon', 'gabumon', 'palmon'];
+
+/** Nombre del ataque especial según la etapa (1 = Campeón … 3 = Mega). */
+export function ultimateName(line: Line, stage: number): string {
+  return line.ultimates[Math.max(1, Math.min(3, stage)) - 1];
+}
 
 // ───────────────────────── Ataques ─────────────────────────
 
@@ -409,15 +404,15 @@ export interface EnemyType {
 }
 
 export const ENEMIES: EnemyType[] = [
-  { id: 'bitbug', name: 'Bitbicho', arch: 'blob', palette: { base: '#8a4ad8', accent: '#ff5af0', belly: '#c09aff' }, hp: 6, speed: 42, dmg: 5, xp: 1, scale: 1.6, from: 0, to: 6, weight: 10 },
-  { id: 'glitch', name: 'Glitchi', arch: 'insect', palette: { base: '#3ad86a', accent: '#1a3a2a', belly: '#a8ffb8' }, hp: 10, speed: 58, dmg: 6, xp: 1, scale: 1.6, from: 1, to: 8, weight: 8 },
-  { id: 'pixbat', name: 'Murcipíxel', arch: 'bird', palette: { base: '#4a3a6a', accent: '#ff4a4a', belly: '#8a7aaa' }, hp: 8, speed: 82, dmg: 5, xp: 1, scale: 1.5, from: 2, to: 10, weight: 7 },
-  { id: 'datacrab', name: 'Cangrejo Corrupto', arch: 'fish', palette: { base: '#d8463a', accent: '#ffd23f', belly: '#ffa08a' }, hp: 30, speed: 40, dmg: 9, xp: 2, scale: 1.8, from: 3, to: 12, weight: 6 },
-  { id: 'trojan', name: 'Troyanito', arch: 'beast', palette: { base: '#6a7080', accent: '#ff3a3a', belly: '#a8b0c0' }, hp: 45, speed: 56, dmg: 10, xp: 2, scale: 1.8, from: 5, to: 14, weight: 6 },
-  { id: 'malwolf', name: 'Malobo', arch: 'beast', palette: { base: '#7a1a2a', accent: '#ffcc3a', belly: '#c05a6a' }, hp: 70, speed: 70, dmg: 12, xp: 3, scale: 1.9, from: 7, to: 15, weight: 6 },
-  { id: 'firewyrm', name: 'Gusano Ígneo', arch: 'dragon', palette: { base: '#d8601a', accent: '#3a1a1a', belly: '#ffc08a' }, hp: 120, speed: 50, dmg: 14, xp: 4, scale: 2, from: 9, to: 16, weight: 5 },
-  { id: 'golemvirus', name: 'Gólem Vírico', arch: 'golem', palette: { base: '#3a4a3a', accent: '#a8ff3a', belly: '#6a8a6a' }, hp: 260, speed: 34, dmg: 18, xp: 6, scale: 2.2, from: 10, to: 16, weight: 4 },
-  { id: 'shadowknight', name: 'Caballero Nulo', arch: 'knight', palette: { base: '#2a2a3a', accent: '#ff3a8a', belly: '#5a5a7a' }, hp: 200, speed: 64, dmg: 16, xp: 6, scale: 2, from: 12, to: 16, weight: 5 },
+  { id: 'kuramon', name: 'Kuramon', arch: 'blob', palette: { base: '#8a4ad8', accent: '#ff5af0', belly: '#c09aff' }, hp: 6, speed: 42, dmg: 5, xp: 1, scale: 1.6, from: 0, to: 6, weight: 10 },
+  { id: 'kunemon', name: 'Kunemon', arch: 'insect', palette: { base: '#f0d23a', accent: '#2a2a3a', belly: '#fff3a8' }, hp: 10, speed: 58, dmg: 6, xp: 1, scale: 1.6, from: 1, to: 8, weight: 8 },
+  { id: 'tsukaimon', name: 'Tsukaimon', arch: 'bird', palette: { base: '#4a3a6a', accent: '#ff4a4a', belly: '#8a7aaa' }, hp: 8, speed: 82, dmg: 5, xp: 1, scale: 1.5, from: 2, to: 10, weight: 7 },
+  { id: 'gesomon', name: 'Gesomon', arch: 'fish', palette: { base: '#d8463a', accent: '#ffd23f', belly: '#ffa08a' }, hp: 30, speed: 40, dmg: 9, xp: 2, scale: 1.8, from: 3, to: 12, weight: 6 },
+  { id: 'gazimon', name: 'Gazimon', arch: 'beast', palette: { base: '#8a8a98', accent: '#5a2a8a', belly: '#e8e8f0' }, hp: 45, speed: 56, dmg: 10, xp: 2, scale: 1.8, from: 5, to: 14, weight: 6 },
+  { id: 'ogremon', name: 'Ogremon', arch: 'golem', palette: { base: '#4a8a4a', accent: '#e8e0c0', belly: '#8ac08a' }, hp: 70, speed: 64, dmg: 12, xp: 3, scale: 1.9, from: 7, to: 15, weight: 6 },
+  { id: 'devidramon', name: 'Devidramon', arch: 'dragon', palette: { base: '#2a2a3a', accent: '#ff2a3a', belly: '#5a5a7a' }, hp: 120, speed: 52, dmg: 14, xp: 4, scale: 2, from: 9, to: 16, weight: 5 },
+  { id: 'golemon', name: 'Golemon', arch: 'golem', palette: { base: '#8a7a5a', accent: '#3ad8ff', belly: '#b8a888' }, hp: 260, speed: 34, dmg: 18, xp: 6, scale: 2.2, from: 10, to: 16, weight: 4 },
+  { id: 'skullsatamon', name: 'SkullSatamon', arch: 'knight', palette: { base: '#e8e0d0', accent: '#5a2a8a', belly: '#b8b0a0' }, hp: 200, speed: 64, dmg: 16, xp: 6, scale: 2, from: 12, to: 16, weight: 5 },
 ];
 
 export interface BossType {
@@ -433,11 +428,11 @@ export interface BossType {
 }
 
 export const BOSSES: BossType[] = [
-  { minute: 3, name: 'Megabicho', arch: 'insect', palette: { base: '#6a2ad8', accent: '#ffd23f', belly: '#b08aff' }, hp: 900, speed: 48, dmg: 18, scale: 4 },
-  { minute: 6, name: 'Hidra de Spam', arch: 'dragon', palette: { base: '#1a8a6a', accent: '#ff3a3a', belly: '#8affc8' }, hp: 3200, speed: 50, dmg: 22, scale: 4.5 },
-  { minute: 9, name: 'Gólem Ransom', arch: 'golem', palette: { base: '#4a4a5a', accent: '#ff9a1a', belly: '#9a9aaa' }, hp: 8000, speed: 42, dmg: 28, scale: 5 },
-  { minute: 12, name: 'Ángel Caído .exe', arch: 'angel', palette: { base: '#3a1a4a', accent: '#ff3a6a', belly: '#8a5aaa' }, hp: 16000, speed: 58, dmg: 32, scale: 5 },
-  { minute: 15, name: 'Reina Corrupta', arch: 'knight', palette: { base: '#1a0a2a', accent: '#ff2a5a', belly: '#6a3a8a' }, hp: 45000, speed: 55, dmg: 40, scale: 6, final: true },
+  { minute: 3, name: 'Kuwagamon', arch: 'insect', palette: { base: '#d82a2a', accent: '#c0c8d0', belly: '#ffa08a' }, hp: 900, speed: 48, dmg: 18, scale: 4 },
+  { minute: 6, name: 'Etemon', arch: 'golem', palette: { base: '#a8783a', accent: '#2a2a2a', belly: '#e8c890' }, hp: 3200, speed: 50, dmg: 22, scale: 4.5 },
+  { minute: 9, name: 'MegaSeadramon', arch: 'dragon', palette: { base: '#2a5ad8', accent: '#ffd23f', belly: '#a8c0ff' }, hp: 8000, speed: 46, dmg: 28, scale: 5 },
+  { minute: 12, name: 'Piedmon', arch: 'angel', palette: { base: '#e8e8f0', accent: '#d82a3a', belly: '#3a3a6a' }, hp: 16000, speed: 58, dmg: 32, scale: 5 },
+  { minute: 15, name: 'Apocalymon', arch: 'star', palette: { base: '#1a0a2a', accent: '#ff2a5a', belly: '#6a3a8a' }, hp: 45000, speed: 55, dmg: 40, scale: 6, final: true },
 ];
 
 export const RUN_LENGTH = 15 * 60; // segundos

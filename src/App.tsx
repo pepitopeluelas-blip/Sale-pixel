@@ -57,7 +57,7 @@ function StarterPick() {
     <div className="modal-back">
       <div className="panel modal" style={{ width: 'min(900px, 100%)' }}>
         <h2 className="center" style={{ fontFamily: 'var(--font-title)', margin: '0 0 4px' }}>¡Bienvenido al Mundo Digital!</h2>
-        <p className="center muted" style={{ marginTop: 0 }}>Un virus está corrompiendo los datos. Elige a tu primer compañero.</p>
+        <p className="center muted" style={{ marginTop: 0 }}>Los Digimon virus están invadiendo la Isla File. ¡Elige a tu primer compañero, Niño Elegido!</p>
         <div className="scroll" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
           {STARTERS.map((id) => {
             const l = LINE_BY_ID[id];
@@ -82,7 +82,7 @@ function StarterPick() {
                   <span className="tag" style={{ background: ATTRIBUTE_INFO[l.attribute].color }}>{ATTRIBUTE_INFO[l.attribute].name}</span>
                 </div>
                 <p className="muted" style={{ fontSize: 14 }}>{l.forms[0].desc}</p>
-                <small>{WEAPONS[l.signature].icon} {WEAPONS[l.signature].name}</small>
+                <small>{WEAPONS[l.signature].icon} {l.sigName}</small>
               </button>
             );
           })}

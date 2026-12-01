@@ -276,7 +276,7 @@ export function spriteDataUrl(cv: HTMLCanvasElement, scale = 4, silhouette = fal
 
 /** Sprite de una especie en la etapa indicada (0 = Novato … 3 = Mega). */
 export function lineSprite(line: Line, stage: number, shiny = false): HTMLCanvasElement {
-  const pal = shiny ? shinyPalette(line.palette) : line.palette;
-  const p: Palette = { base: shade(pal.base, -0.05 * stage), accent: pal.accent, belly: pal.belly };
-  return getSprite(`${line.id}-${stage}`, line.forms[stage].arch, p, stage);
+  const form = line.forms[stage];
+  const p = shiny ? shinyPalette(form.palette) : form.palette;
+  return getSprite(`${line.id}-${stage}`, form.arch, p, stage);
 }

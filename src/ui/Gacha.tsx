@@ -84,15 +84,15 @@ export function Gacha({ back }: { back: () => void }) {
     <div className="screen">
       <div className="panel">
         <div className="panel-head">
-          <h2>Incubadora</h2>
+          <h2>Digihuevos</h2>
           <span className="spacer" />
           <button className="btn" onClick={back}>Volver</button>
         </div>
         <div className="scroll">
           <div className="egg-stage">
             <div>
-              <h3>Digi-huevos del Archivo Primigenio</h3>
-              <p>Cada huevo contiene una de las {LINES.length} especies del Mundo Digital. ¡Las legendarias esperan!</p>
+              <h3>Digihuevos de la Isla File</h3>
+              <p>Cada Digihuevo contiene uno de los {LINES.length} Digimon compañeros. ¡Guilmon y Renamon esperan!</p>
               <p className="muted" style={{ marginTop: 8 }}>Tienes {ownedCount} de {LINES.length} · ✨ {Object.values(save.owned).filter((o) => o.shiny).length} variantes</p>
             </div>
             <div className="egg-showcase">

@@ -38,8 +38,8 @@ export function Partners({ back }: { back: () => void }) {
     <div className="screen">
       <div className="panel">
         <div className="panel-head">
-          <h2>Compañeros</h2>
-          <span className="muted">{Object.keys(save.owned).length}/{LINES.length} especies</span>
+          <h2>Digivice</h2>
+          <span className="muted">{Object.keys(save.owned).length}/{LINES.length} Digimon</span>
           <span className="spacer" />
           <button className="btn" onClick={back}>Volver</button>
         </div>
@@ -123,13 +123,13 @@ export function Partners({ back }: { back: () => void }) {
             </div>
             {owned && (
               <p className="muted" style={{ fontSize: 14 }}>
-                {sel.forms[Math.min(best, 3)].desc} {best < 3 && 'Evoluciona en partida para descubrir sus siguientes formas.'}
+                {sel.forms[Math.min(best, 3)].desc} {best < 3 && 'Digievoluciona en partida para descubrir sus siguientes formas.'}
               </p>
             )}
 
             <dl className="info-list">
-              <dt>Ataque firma</dt><dd>{sig.icon} {sig.name} — {sig.desc}</dd>
-              <dt>Definitivo</dt><dd>✦ {sel.ultimate} (desde Campeón)</dd>
+              <dt>Ataque firma</dt><dd>{sig.icon} {sel.sigName} — {sig.desc}</dd>
+              <dt>Especiales</dt><dd>{sel.ultimates.map((u, i) => <div key={u}>✦ {u} <small className="muted">({STAGES[i + 1]})</small></div>)}</dd>
               <dt>Vida</dt><dd>{Math.round(sel.stats.hp * 100)}%</dd>
               <dt>Velocidad</dt><dd>{Math.round(sel.stats.speed * 100)}%</dd>
               <dt>Poder</dt><dd>{Math.round(sel.stats.might * 100)}%</dd>

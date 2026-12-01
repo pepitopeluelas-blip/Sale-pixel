@@ -88,7 +88,7 @@ export function TopBar({ onSettings }: { onSettings: () => void }) {
   return (
     <div className="topbar">
       <div className="logo">
-        <h1>BitBeasts Survivor</h1>
+        <h1>DigiSurvivor</h1>
         <small>MUNDO DIGITAL</small>
       </div>
       <span className="pill"><Coin /> {fmtNum(save.coins)}</span>

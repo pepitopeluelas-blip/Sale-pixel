@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import type { Difficulty } from './data';
+import { LINE_BY_ID, type Difficulty } from './data';
 
 export interface Settings {
   music: number;
@@ -31,7 +31,7 @@ export interface SaveData {
   bestStage: Record<string, number>;
 }
 
-const KEY = 'bitbeasts-survivor-save';
+const KEY = 'digisurvivor-save';
 
 function defaults(): SaveData {
   return {
@@ -55,11 +55,16 @@ function load(): SaveData {
     if (!raw) return defaults();
     const d = JSON.parse(raw) as Partial<SaveData>;
     const def = defaults();
+    // Descartar especies que ya no existen (versiones anteriores).
+    const owned = Object.fromEntries(Object.entries(d.owned ?? {}).filter(([id]) => LINE_BY_ID[id]));
+    const partner = d.partner && LINE_BY_ID[d.partner] ? d.partner : null;
     return {
       ...def,
       ...d,
       settings: { ...def.settings, ...(d.settings ?? {}) },
       stats: { ...def.stats, ...(d.stats ?? {}) },
+      owned,
+      partner,
     } as SaveData;
   } catch {
     return defaults();

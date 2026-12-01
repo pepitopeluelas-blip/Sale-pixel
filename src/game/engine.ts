@@ -5,7 +5,7 @@
 import {
   ATTRIBUTE_INFO, BOSSES, DIFFICULTY_INFO, ELEMENT_INFO, ENEMIES, EVOLVE_LEVELS, LINE_BY_ID,
   MAX_PASSIVES, MAX_WEAPONS, MAX_WEAPON_LEVEL, PASSIVES, STAGES, WEAPONS,
-  attributeMultiplier,
+  attributeMultiplier, ultimateName,
   type Attribute, type Difficulty, type EnemyType, type Line, type PassiveId, type WeaponId,
 } from './data';
 import { getSilhouette, getSprite, hashString, lineSprite, mulberry32, shade } from './sprites';
@@ -1044,7 +1044,7 @@ export class Game {
         }
       },
     });
-    this.cb.onToast(`✦ ${this.line.ultimate} ✦`, color);
+    this.cb.onToast(`✦ ${ultimateName(this.line, P.stage)} ✦`, color);
   }
 
   // ───────────── experiencia, niveles y evolución ─────────────
@@ -1058,10 +1058,6 @@ export class Game {
       P.level++;
       this.pendingLevels++;
       need = this.xpNeed(P.level);
-      const nextStage = P.stage + 1;
-      if (nextStage < 4 && P.level >= EVOLVE_LEVELS[nextStage] && this.evolveT <= 0) {
-        this.startEvolve();
-      }
     }
   }
 
@@ -1092,7 +1088,7 @@ export class Game {
       this.effects.push({ type: 'ring', x: P.x, y: P.y, r: 180, life: 0.6, max: 0.6, color });
       for (const e of this.query(P.x, P.y, 180)) this.damage(e, 30 * P.stage, 350, P.x, P.y);
       this.shake(0.4, 5);
-      if (P.stage === 1) this.cb.onToast(`¡Definitivo desbloqueado: ${this.line.ultimate}! (Espacio)`, color);
+      this.cb.onToast(`¡Nuevo ataque especial: ${ultimateName(this.line, P.stage)}! (Espacio)`, color);
     }
   }
 
@@ -1102,7 +1098,8 @@ export class Game {
     for (const w of this.weapons) {
       if (w.level < MAX_WEAPON_LEVEL) {
         const d = WEAPONS[w.id];
-        pool.push({ kind: 'weapon', id: w.id, level: w.level + 1, name: d.name, icon: d.icon, desc: d.levels[w.level], isNew: false, w: 10 });
+        const name = w.id === this.line.signature ? this.line.sigName : d.name;
+        pool.push({ kind: 'weapon', id: w.id, level: w.level + 1, name, icon: d.icon, desc: d.levels[w.level], isNew: false, w: 10 });
       }
     }
     if (this.weapons.length < MAX_WEAPONS) {
@@ -1189,6 +1186,11 @@ export class Game {
   // ───────────── actualización ─────────────
 
   private update(dt: number) {
+    const next = this.player.stage + 1;
+    if (next < 4 && this.player.level >= EVOLVE_LEVELS[next]) {
+      this.startEvolve();
+      return;
+    }
     if (this.pendingLevels > 0 && !this.levelUpOpen) {
       this.levelUpOpen = true;
       audio.play('levelup');

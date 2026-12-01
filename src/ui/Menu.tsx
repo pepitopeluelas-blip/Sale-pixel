@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ATTRIBUTE_INFO, DIFFICULTY_INFO, ELEMENT_INFO, LINE_BY_ID, LINES, type Difficulty } from '../game/data';
+import { ATTRIBUTE_INFO, DIFFICULTY_INFO, ELEMENT_INFO, LINE_BY_ID, LINES, STAGES, type Difficulty } from '../game/data';
 import { useSave } from '../game/save';
 import { Sprite, fmtNum, fmtTime } from './common';
 
@@ -26,15 +26,15 @@ export function Menu({ go, difficulty, setDifficulty }: {
         <div className="panel">
           <div className="menu-grid">
             <button className="tile play" onClick={() => go('game')} disabled={!partner}>
-              <span className="ico">🥚</span>
+              <span className="ico">⚔️</span>
               Jugar
             </button>
             <button className="tile" onClick={() => go('gacha')}>
-              <span className="ico">🧬</span> Incubadora
+              <span className="ico">🥚</span> Digihuevos
             </button>
             <button className="tile" onClick={() => go('partners')}>
               <span className="badge">{owned}/{LINES.length}</span>
-              <span className="ico">📟</span> Compañeros
+              <span className="ico">📟</span> Digivice
             </button>
             <button className="tile" onClick={() => go('upgrades')}>
               <span className="ico">⬆️</span> Mejoras
@@ -48,8 +48,8 @@ export function Menu({ go, difficulty, setDifficulty }: {
             <div className="tile" style={{ cursor: 'default', flexDirection: 'column', alignItems: 'flex-start', gap: 6 }}>
               <b>🚩 Objetivo</b>
               <span className="muted" style={{ fontSize: 14 }}>
-                Sobrevive 15 minutos en el Mundo Digital y derrota a la <b style={{ color: '#ff8aa0' }}>Reina Corrupta</b>.
-                Sube de nivel para evolucionar: Novato → Campeón (Nv.10) → Supremo (Nv.25) → Mega (Nv.45).
+                Sobrevive 15 minutos en el Mundo Digital y derrota a <b style={{ color: '#ff8aa0' }}>Apocalymon</b>.
+                Sube de nivel para digievolucionar: Novato → Campeón (Nv.10) → Ultra (Nv.25) → Mega (Nv.45).
               </span>
             </div>
             <div className="tile diff" style={{ cursor: 'default' }}>
@@ -88,7 +88,7 @@ export function Menu({ go, difficulty, setDifficulty }: {
               <div style={{ display: 'flex', gap: 4, opacity: 0.85 }}>
                 {[1, 2, 3].map((s) => <Sprite key={s} line={partner} stage={s} shiny={save.partnerShiny} size={44} locked={(save.bestStage[partner.id] ?? 0) < s} />)}
               </div>
-              <small className="muted">Mejor etapa alcanzada: {['Novato', 'Campeón', 'Supremo', 'Mega'][save.bestStage[partner.id] ?? 0]}</small>
+              <small className="muted">Mejor etapa alcanzada: {STAGES[save.bestStage[partner.id] ?? 0]}</small>
             </>
           )}
         </div>
@@ -102,12 +102,12 @@ export function Menu({ go, difficulty, setDifficulty }: {
               <p>🎮 <b>Movimiento:</b> WASD o flechas. En móvil, arrastra el dedo por la pantalla (joystick virtual).</p>
               <p>⚔️ <b>Ataques automáticos:</b> tu compañero ataca solo. Recoge los <b>datos</b> (gemas) que sueltan los enemigos para subir de nivel.</p>
               <p>⬆️ <b>Subir de nivel:</b> elige entre nuevos ataques (máx. 6) o <b>chips</b> pasivos (máx. 6). Cada ataque llega a nivel 7.</p>
-              <p>🧬 <b>Evolución:</b> en los niveles 10, 25 y 45 tu compañero evoluciona. Recupera toda la vida, gana estadísticas y su ataque firma se potencia.</p>
-              <p>✦ <b>Ataque definitivo:</b> desde la etapa Campeón, pulsa <b>Espacio</b> (o el botón redondo) para desatar el ataque definitivo de tu especie.</p>
+              <p>🧬 <b>Digievolución:</b> en los niveles 10, 25 y 45 tu Digimon digievoluciona (p. ej. Agumon → Greymon → MetalGreymon → WarGreymon). Recupera toda la vida, gana estadísticas y su ataque firma se potencia.</p>
+              <p>✦ <b>Ataque especial:</b> desde la etapa Campeón, pulsa <b>Espacio</b> (o el botón redondo) para lanzar el ataque especial de tu Digimon (Mega Flama, Gigadestructor, Terra Force…). Cambia en cada etapa.</p>
               <p>🔺 <b>Triángulo de atributos:</b> <span style={{ color: ATTRIBUTE_INFO.vacuna.color }}>Vacuna</span> vence a <span style={{ color: ATTRIBUTE_INFO.virus.color }}>Virus</span>,
                 Virus vence a <span style={{ color: ATTRIBUTE_INFO.datos.color }}>Datos</span> y Datos vence a Vacuna (×1,5 de daño; ×0,75 en contra). El cuadradito de color sobre cada enemigo indica su atributo.</p>
               <p>👑 <b>Jefes</b> en los minutos 3, 6, 9 y 12, y el jefe final en el 15. Los <b>élites</b> sueltan cofres con mejoras.</p>
-              <p>🥚 <b>Incubadora:</b> gasta Bits para abrir Digi-huevos y conseguir nuevas especies. 1% de probabilidad de variante de color.</p>
+              <p>🥚 <b>Digihuevos:</b> gasta Bits para abrir Digihuevos y conseguir nuevos Digimon. 1% de probabilidad de variante de color.</p>
             </div>
           </div>
         </div>
