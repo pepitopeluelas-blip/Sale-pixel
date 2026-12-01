@@ -17,7 +17,7 @@ CENTROS = {
     "Tlalnepantla": (19.5400, -99.1950),
 }
 RADIO = int(sys.argv[1]) if len(sys.argv) > 1 else 4000
-URL = "https://overpass-api.de/api/interpreter"
+URL = os.environ.get("OVERPASS_URL", "https://overpass.kumi.systems/api/interpreter")
 
 # Giros que suelen necesitar página, menú digital, chatbot o punto de venta
 FILTROS = [

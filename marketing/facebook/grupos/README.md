@@ -46,3 +46,42 @@ Corporativo Mareka · Narvaza · CATEM Tultitlán · Grúas y Madrinas JM · Mul
 
 ## Grupos sugeridos
 Tultitlán, Coacalco, Tlalnepantla, Cuautitlán Izcalli, Tultepec y Ecatepec (compra-venta, vecinos y emprendedores). Ver la lista completa y las reglas en `../README.md`.
+
+---
+
+# Nuevas (1/dic/2026) · enfocadas en el diagnóstico gratis
+
+Fuente: `diagnostico.html` (cada imagen es `diagnostico.html#g6` … `#g9`). Estas publicaciones **aportan algo** antes de vender: funcionan mejor en grupos de vecinos que un anuncio directo.
+
+## 6 · Diagnóstico gratis (`6-diagnostico-gratis.png`)
+```
+Vecinos con negocio 👋 Esta semana voy a revisar GRATIS cómo se ve su negocio en internet: Google Maps, Facebook, WhatsApp y página web.
+A cada uno le mando 3 cosas concretas que puede mejorar para que lo encuentren más clientes. Sin compromiso y sin venderle nada a la fuerza.
+Solo los primeros 5 que comenten "YO" 👇 (o escríbanme: wa.me/525567807245)
+```
+
+## 7 · Tip: aparecer en Google Maps (`7-tip-google-maps.png`)
+```
+¿Tu negocio no sale cuando alguien busca en Google Maps? Así lo das de alta GRATIS 👇
+1) Entra a business.google.com con tu Gmail
+2) Pon nombre, giro y dirección
+3) Verifícalo (Google te pide un video o un código)
+4) Sube fotos, horario y tu WhatsApp, y pide reseñas a tus clientes
+Si te atoras en algún paso, pregúntame aquí y te ayudo 🙌
+```
+
+## 8 · Chatbot cuando ya cerraste (`8-chatbot-cerrado.png`)
+```
+Pregunta para los que tienen negocio: ¿cuántos mensajes de WhatsApp les llegan cuando ya cerraron? 🌙
+Muchos de esos clientes compran en otro lado porque nadie les contestó.
+Un chatbot contesta solo: precios, menú, horarios y pedidos. ¿Les mando un video de cómo funciona? 👉 wa.me/525567807245
+```
+
+## 9 · Página web desde $1,999 (`9-pagina-1999.png`)
+```
+Hago páginas web para negocios de Tultitlán, Coacalco e Izcalli 💻
+Desde $1,999, hechas para celular, con botón directo a WhatsApp y listas en unos 7 días.
+Antes de cotizar te hago un diagnóstico gratis y tú decides. 👉 safepixels.com.mx · wa.me/525567807245
+```
+
+**Orden sugerido para esta semana:** lunes 7 (tip) · miércoles 6 (diagnóstico) · viernes 8 (chatbot) · domingo 9 (precio). Contesta cada comentario en menos de 1 hora y pásalo a WhatsApp.
