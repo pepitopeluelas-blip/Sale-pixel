@@ -1,0 +1,25 @@
+/* Capa de textos sobre la escena 3D (1080x1920). Animaciones CSS controladas por window.seek. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0b0b0b;font-family:Inter,sans-serif;color:#fff}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.brand{position:absolute;top:70px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:18px;font:700 34px "Space Grotesk";letter-spacing:.12em}
+.brand .lg{width:66px;height:52px;background:url(../logo-safepixel.png) center/contain no-repeat}
+.tag{position:absolute;top:140px;left:0;right:0;text-align:center;font:600 22px Inter;letter-spacing:.22em;color:#8c8c8c}
+.caps{position:absolute;top:190px;left:40px;right:40px;height:300px}
+.cap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 92px "Space Grotesk";letter-spacing:-.04em;line-height:1.02;opacity:0;
+  text-shadow:0 6px 30px #000c;animation:cap var(--d) linear var(--s) both}
+.cap b{display:block;color:#ff6b8a}
+.cap small{display:block;font:600 40px Inter;letter-spacing:0;color:#bdbdbd;margin-top:16px}
+.cap.last{animation-name:capLast}
+@keyframes cap{0%{opacity:0;transform:translateY(40px) scale(.96);filter:blur(8px)}10%{opacity:1;transform:none;filter:none}88%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-30px);filter:blur(6px)}}
+@keyframes capLast{0%{opacity:0;transform:translateY(40px) scale(.96);filter:blur(8px)}8%{opacity:1;transform:none;filter:none}100%{opacity:1}}
+.cta{position:absolute;left:0;right:0;bottom:190px;display:flex;flex-direction:column;align-items:center;gap:40px;text-align:center}
+.in{opacity:0;animation:up .8s cubic-bezier(.16,.84,.24,1) var(--s) both}
+@keyframes up{from{opacity:0;transform:translateY(60px) scale(.94);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.price{font:700 150px "Space Grotesk";letter-spacing:-.05em;line-height:1;text-shadow:0 8px 40px #000}
+.price small{display:block;font:600 44px Inter;letter-spacing:0;color:#d4d4d4;margin-bottom:10px}
+.price i{font-style:normal;font-size:52px;color:#9a9a9a;letter-spacing:0}
+.wa{display:inline-flex;align-items:center;gap:18px;padding:28px 52px;border-radius:80px;background:#fff;color:#0b0b0b;font:700 52px Inter;box-shadow:0 20px 60px -10px #000}
+.wa svg{width:58px;height:58px;fill:#0b0b0b}
+.cta p{margin-top:22px;font:600 40px Inter;color:#d4d4d4}

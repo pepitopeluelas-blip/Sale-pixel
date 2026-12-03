@@ -1,0 +1,112 @@
+<!doctype html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono&family=Inter:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet"><style>
+  /* Carruseles educativos 1080x1350 (4:5). Cada diapositiva se elige con #id (w1..w7 web, c1..c7 chatbot). */
+  html,body{margin:0;width:1080px;height:1350px;background:#070707;color:#f2f2f2;font-family:Inter}
+  .s{position:relative;width:1080px;height:1350px;overflow:hidden;padding:100px 90px 90px;box-sizing:border-box;
+     background:radial-gradient(ellipse at 50% 35%,#1f1f1f,#070707 65%);display:none;flex-direction:column}
+  .s.on{display:flex}
+  .grid{position:absolute;inset:0;opacity:.16;pointer-events:none;
+     background-image:linear-gradient(#ffffff22 2px,transparent 2px),linear-gradient(90deg,#ffffff22 2px,transparent 2px);background-size:90px 90px}
+  .top{display:flex;justify-content:space-between;align-items:center;position:relative}
+  .mono{font:400 26px "Space Mono";letter-spacing:.14em;color:#8c8c8c;text-transform:uppercase}
+  .brand{font:700 32px "Space Grotesk";display:flex;gap:12px;align-items:center}
+  .brand i{width:64px;height:50px;background:url(../../video/logo-safepixel.png) center/contain no-repeat}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:48px;position:relative}
+  h1{font:700 112px/1.0 "Space Grotesk";letter-spacing:-.045em;margin:0;color:#9a9a9a}
+  h1 b{color:#fff} h1 em{font-family:Inter;font-style:italic;font-weight:600;color:#fff}
+  h2{font:700 84px/1.02 "Space Grotesk";letter-spacing:-.04em;margin:0;color:#fff}
+  h2 span{color:#8c8c8c}
+  .step{font:700 30px "Space Mono";letter-spacing:.12em;color:#070707;background:#f2f2f2;padding:10px 22px;border-radius:12px;align-self:flex-start}
+  p.lead{font:500 40px/1.35 Inter;color:#cfcfcf;margin:0}
+  p.lead b{color:#fff}
+  .list div{display:flex;gap:26px;align-items:flex-start;padding:24px 0;border-bottom:2px solid #262626;font:600 40px/1.25 "Space Grotesk"}
+  .list div i{flex:none;width:46px;height:46px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font:700 24px "Space Mono";font-style:normal;margin-top:2px}
+  .list small{display:block;font:500 28px/1.35 Inter;color:#9a9a9a;margin-top:6px}
+  .foot{position:relative;display:flex;justify-content:space-between;align-items:center;font:400 26px "Space Mono";color:#7d7d7d;letter-spacing:.1em}
+  .dots{display:flex;gap:10px}.dots u{width:14px;height:14px;border-radius:50%;background:#3a3a3a}.dots u.on{background:#fff;width:40px;border-radius:8px}
+  .swipe{color:#fff}
+  .cta{position:relative;display:flex;justify-content:space-between;align-items:center;padding:34px 44px;border-radius:30px;background:#f2f2f2;color:#070707}
+  .cta b{font:700 40px "Space Grotesk"} .cta span{font:600 34px Inter}
+  .logo{width:300px;height:236px;background:url(../../video/logo-safepixel.png) center/contain no-repeat}
+  .price{font:700 200px/1 "Space Grotesk";letter-spacing:-.06em;color:#fff}
+  .price small{font-size:52px;color:#7d7d7d;letter-spacing:0}
+  .chips{display:flex;flex-wrap:wrap;gap:16px}
+  .chips span{padding:16px 28px;border:2px solid #333;border-radius:50px;font-size:32px;color:#d4d4d4}
+  /* Ilustraciones */
+  .url{display:flex;align-items:center;gap:18px;background:#f2f2f2;color:#111;border-radius:60px;padding:26px 40px;font:600 44px Inter}
+  .url i{width:26px;height:26px;border-radius:50%;background:#16a34a;flex:none}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .card{border:2px solid #333;border-radius:28px;padding:34px;background:#111}
+  .card b{display:block;font:700 44px "Space Grotesk";margin-bottom:10px}
+  .card span{font:500 29px/1.35 Inter;color:#a8a8a8}
+  .code{background:#0d0d0d;border:2px solid #2a2a2a;border-radius:24px;padding:34px 38px;font:400 30px/1.55 "Space Mono";color:#bdbdbd}
+  .code .k{color:#fff;font-weight:700}.code .c{color:#6f6f6f}.code .r{color:#ff6b8a}
+  .mock{display:flex;gap:34px;align-items:flex-end;justify-content:center}
+  .ph{width:250px;height:440px;border-radius:40px;border:6px solid #3a3a3a;background:#f2f2f2;padding:18px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
+  .pc{width:520px;height:330px;border-radius:20px;border:6px solid #3a3a3a;background:#f2f2f2;padding:18px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
+  .ph u,.pc u{display:block;border-radius:10px;background:#cfcfcf}
+  .ph u.h,.pc u.h{background:#111;height:60px}.ph u.b{background:#25d366;height:44px;width:70%}.pc u.b{background:#25d366;height:40px;width:36%}
+  .ph u.t,.pc u.t{height:18px}.ph u.i,.pc u.i{flex:1;background:#dcdcdc}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .checks span{display:flex;gap:16px;align-items:center;padding:24px 28px;border:2px solid #333;border-radius:22px;font:600 34px "Space Grotesk"}
+  .checks span:before{content:"✓";font:700 34px Inter;color:#070707;background:#fff;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;flex:none}
+  /* Chat */
+  .chat{background:#efeae2;border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:14px;color:#111b21}
+  .chat .m{max-width:78%;padding:18px 24px;border-radius:22px;background:#fff;font:500 32px/1.3 Inter;box-shadow:0 2px 2px #0000001a}
+  .chat .u{align-self:flex-end;background:#d9fdd3}
+  .chat .x{align-self:center;background:#fff3c4;font:600 26px Inter}
+  .chat ol{margin:8px 0 0 34px;padding:0}
+  .flow{display:flex;flex-direction:column;align-items:center;gap:0}
+  .node{border:3px solid #fff;border-radius:24px;padding:22px 34px;font:700 38px "Space Grotesk";background:#111;text-align:center}
+  .node.w{background:#f2f2f2;color:#070707}
+  .ar{width:4px;height:44px;background:#666}
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%}
+  .row .node{font-size:28px;padding:22px 10px}
+  .bar{height:4px;background:#666;width:76%}
+  .legs{display:grid;grid-template-columns:repeat(4,1fr);width:100%;justify-items:center}.legs i{width:4px;height:36px;background:#666}
+</style></head><body>
+<section class="s" id="g6"><div class="grid"></div>
+  <div class="top"><span class="mono">// Para negocios de la zona</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <h1>Te reviso <b>gratis</b> cómo se ve tu negocio <em>en internet</em></h1>
+    <div class="checks"><span>Google Maps</span><span>Facebook</span><span>WhatsApp</span><span>Página web</span></div>
+    <p class="lead">Te mando <b>3 cosas concretas</b> que puedes mejorar para que te encuentren más clientes. Sin compromiso.</p>
+  </div>
+  <div class="cta"><b>Comenta "YO" 👇</b><span>55 6780 7245</span></div>
+</section>
+<section class="s" id="g7"><div class="grid"></div>
+  <div class="top"><span class="mono">// Tip gratis</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <span class="step">PASO A PASO</span>
+    <h2>¿Tu negocio no sale en <span>Google Maps</span>?</h2>
+    <div class="list">
+      <div><i>1</i><p style="margin:0">Entra a business.google.com<small>Con tu cuenta de Gmail.</small></p></div>
+      <div><i>2</i><p style="margin:0">Agrega nombre, giro y dirección<small>Tal cual la ven tus clientes.</small></p></div>
+      <div><i>3</i><p style="margin:0">Verifica tu negocio<small>Google te pide un video o código.</small></p></div>
+      <div><i>4</i><p style="margin:0">Sube fotos, horario y WhatsApp<small>Y pide reseñas a tus clientes.</small></p></div>
+    </div>
+  </div>
+  <div class="cta"><b>¿Te atoras? Te ayudo</b><span>55 6780 7245</span></div>
+</section>
+<section class="s" id="g8" style="padding-top:80px"><div class="grid"></div>
+  <div class="top"><span class="mono">// Pregunta rápida</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <h1 style="font-size:84px">¿Cuántos clientes <b>te escribieron</b> cuando <em>ya habías cerrado</em>?</h1>
+    <div class="chat">
+      <div class="m u">¿Todavía tienen pedidos para hoy? 🎂</div>
+      <div class="m">¡Hola! Sí 😊 Te paso el menú y los precios:<ol><li>Pasteles</li><li>Gelatinas</li><li>Hablar con alguien</li></ol></div>
+      <div class="m x">🤖 Contestado solo a las 11:48 pm</div>
+    </div>
+    <p class="lead">Un chatbot de WhatsApp contesta por ti <b>las 24 horas</b>.</p>
+  </div>
+  <div class="cta"><b>Te muestro una demo</b><span>55 6780 7245</span></div>
+</section>
+<section class="s" id="g9"><div class="grid"></div>
+  <div class="top"><span class="mono">// Tultitlán · Coacalco · Izcalli</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <h2>Tu página web <span>lista en 7 días</span></h2>
+    <div class="mono" style="margin-bottom:-30px">DESDE</div><div class="price">$1,999<small> MXN</small></div>
+    <div class="chips"><span>Hecha para celular</span><span>Botón a WhatsApp</span><span>Sale en Google</span><span>Formulario de contacto</span></div>
+    <p class="lead">Somos de aquí de Tultitlán. <b>Primero te hago un diagnóstico gratis</b> y tú decides.</p>
+  </div>
+  <div class="cta"><b>Cotiza gratis</b><span>safepixels.com.mx</span></div>
+</section><script>const id=location.hash.slice(1)||"g6";document.getElementById(id).classList.add("on")</script></body></html>

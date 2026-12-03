@@ -1,0 +1,118 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Historia 3D: la estética de Lupita</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="historia.css">
+</head><body><div class="stage">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="brand"><span class="lg"></span>SAFE PIXEL</div>
+<div class="tag">HISTORIA DE EJEMPLO</div>
+<div class="caps">
+  <div class="cap" style="--s:.3s;--d:3.4s">Imagina a <b>Lupita</b><small>Estética en Tultitlán</small></div>
+  <div class="cap" style="--s:3.7s;--d:3.8s">La buscaban en Google…<b>y no aparecía</b></div>
+  <div class="cap" style="--s:7.5s;--d:5.6s">Le hicimos<b>su página web</b></div>
+  <div class="cap" style="--s:13.1s;--d:3.5s">Ahora <b>sí la encuentran</b></div>
+  <div class="cap" style="--s:16.6s;--d:3s">Y le agendan<b>por WhatsApp</b></div>
+  <div class="cap last" style="--s:19.6s;--d:8.4s">¿Tu negocio ya<b>sale en Google?</b></div>
+</div>
+<div class="cta">
+  <div class="price in" style="--s:21.4s"><small>Tu página desde</small>$1,999 <i>MXN</i></div>
+  <div class="in" style="--s:24.3s"><span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg> 55 6780 7245</span><p>Cotiza gratis con Safe Pixel</p></div>
+</div>
+</div>
+<script src="three.min.js"></script><script src="logo-data.js"></script><script src="escena3d.js"></script>
+<script>
+const SC = [0, 3.7, 7.5, 13.1, 16.6, 19.6]; // inicio de cada escena (voz colocada en 0.4 s)
+let pins = [], noCard, foundCard;
+Escena({
+  bg: 0x0b0b0b, rim: 0xe11d48,
+  cam: [[0, [-5.5, 5, 13], [0, 2.4, 0]], [3.6, [0, 2.9, 15], [0, 2.3, 0]], [7.5, [2.2, 3.1, 15], [0, 2.3, 0]], [13, [-1.6, 2.6, 14.5], [0, 2.3, 0]],
+        [16.6, [2.6, 3.6, 15], [0, 2.2, 0]], [19.5, [1.6, 2.9, 13.6], [.5, 2.1, 0]], [22, [0, 4.6, 17], [0, 1.4, 0]], [28, [0, 4.3, 16.2], [0, 1.4, 0]]],
+  setup(a) {
+    for (let i = 0; i < 4; i++) pins.push(a.pin(i === 0 ? 0xe11d48 : 0x9a9a9a));
+    noCard = a.card(2.2, .7, 880);
+    foundCard = a.card(2.6, .9, 1040);
+    a.phone.position.set(1.9, 1.35, 2.2);
+  },
+  update(t, a) {
+    const c = a.S.ctx, W = 1600, H = 1000; const { rr, txt, prog, ease, back } = a;
+    c.clearRect(0, 0, W, H);
+    // monitor flota suave
+    a.mon.position.y = 2.55 + Math.sin(t * 1.3) * .04; a.mon.rotation.y = Math.sin(t * .5) * .05;
+    a.ring.material.color.setHex(t > SC[3] ? 0x22c55e : 0xe11d48);
+    if (t < SC[1]) { // Fachada de la estética
+      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a2a2a'); g.addColorStop(1, '#141414'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      const k = ease(prog(t, .2, 1));
+      rr(c, 220, 150, 1160, 230, 40); c.fillStyle = '#f2f2f2'; c.globalAlpha = k; c.fill();
+      txt(c, 'Estética Lupita', 800, 265, '700 120px Space Grotesk', '#111', 'center');
+      c.globalAlpha = ease(prog(t, 1.2, .8));
+      txt(c, 'Cortes  ·  Tinte  ·  Uñas  ·  Peinados', 800, 470, '600 56px Inter', '#d4d4d4', 'center');
+      for (let i = 0; i < 3; i++) { rr(c, 300 + i * 360, 560, 280, 330, 30); c.fillStyle = '#1f1f1f'; c.fill(); c.strokeStyle = '#3a3a3a'; c.lineWidth = 6; c.stroke(); }
+      c.strokeStyle = '#e11d48'; c.lineWidth = 14; c.beginPath(); c.arc(440, 700, 40, 0, 7); c.stroke(); c.beginPath(); c.arc(440, 800, 40, 0, 7); c.stroke();
+      c.beginPath(); c.moveTo(470, 720); c.lineTo(560, 640); c.moveTo(470, 780); c.lineTo(560, 860); c.stroke();
+      c.globalAlpha = 1;
+    } else if (t < SC[2] || (t >= SC[3] && t < SC[4])) { // Buscador
+      const found = t >= SC[3]; const t0 = found ? SC[3] : SC[1];
+      c.fillStyle = '#fafafa'; c.fillRect(0, 0, W, H);
+      rr(c, 180, 90, 1240, 120, 60); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#d0d0d0'; c.lineWidth = 4; c.stroke();
+      const q = 'estética cerca de mí'; const n = Math.floor(q.length * prog(t, t0 + .1, 1.1));
+      txt(c, q.slice(0, n) + (n < q.length ? '|' : ''), 260, 152, '500 54px Inter', '#222');
+      c.strokeStyle = '#888'; c.lineWidth = 8; c.beginPath(); c.arc(1340, 145, 26, 0, 7); c.stroke();
+      const res = found ? [['Estética Lupita', 'Tultitlán · Servicios, precios y WhatsApp', true], ['Salón de belleza', 'Coacalco'], ['Barbería del centro', 'Tultitlán']]
+                        : [['Salón de belleza', 'Coacalco'], ['Barbería del centro', 'Tultitlán'], ['Estudio de uñas', 'Cuautitlán']];
+      res.forEach((r, i) => {
+        const k = back(prog(t, t0 + 1.3 + i * .25, .5)); if (k <= 0) return;
+        c.save(); c.globalAlpha = Math.min(1, k); c.translate(0, (1 - k) * 40);
+        const y = 290 + i * 230; rr(c, 180, y, 1240, 190, 26);
+        c.fillStyle = r[2] ? '#111' : '#fff'; c.fill(); if (!r[2]) { c.strokeStyle = '#e5e5e5'; c.lineWidth = 4; c.stroke(); }
+        txt(c, r[0], 240, y + 70, '700 58px Space Grotesk', r[2] ? '#fff' : '#1a1a1a'); txt(c, r[1], 240, y + 135, '500 40px Inter', r[2] ? '#bdbdbd' : '#777');
+        if (r[2]) { rr(c, 1170, y + 60, 200, 70, 35); c.fillStyle = '#22c55e'; c.fill(); txt(c, '1º', 1270, y + 96, '700 44px Inter', '#fff', 'center'); }
+        c.restore();
+      });
+      if (!found) { const k = prog(t, 5.6, .4); if (k > 0) { c.fillStyle = `rgba(225,29,72,${.12 * k})`; c.fillRect(0, 0, W, H); } }
+    } else if (t < SC[3]) { // Construcción de la página
+      const L = t - SC[2];
+      c.fillStyle = '#f5f5f5'; c.fillRect(0, 0, W, H);
+      const blk = (i, draw) => { const k = back(prog(L, .15 + i * .55, .5)); if (k <= 0) return; c.save(); c.globalAlpha = Math.min(1, k); c.translate(0, (1 - k) * 60); draw(); c.restore(); };
+      blk(0, () => { c.fillStyle = '#111'; c.fillRect(0, 0, W, 120); txt(c, 'Estética Lupita', 70, 62, '700 52px Space Grotesk', '#fff'); txt(c, 'Servicios   Precios   Contacto', 1530, 62, '500 34px Inter', '#bbb', 'right'); });
+      blk(1, () => { rr(c, 70, 170, 1460, 300, 30); const g = c.createLinearGradient(70, 0, 1530, 0); g.addColorStop(0, '#1f1f1f'); g.addColorStop(1, '#3a3a3a'); c.fillStyle = g; c.fill();
+        txt(c, 'Tu estilo, en buenas manos', 140, 280, '700 76px Space Grotesk', '#fff'); txt(c, 'Tultitlán · Lunes a sábado', 140, 380, '500 40px Inter', '#cfcfcf'); });
+      [['Corte', '$120'], ['Tinte', '$450'], ['Uñas', '$180']].forEach((s, i) => blk(2 + i, () => {
+        rr(c, 70 + i * 495, 520, 470, 250, 26); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#e2e2e2'; c.lineWidth = 4; c.stroke();
+        txt(c, s[0], 120 + i * 495, 600, '700 56px Space Grotesk', '#111'); txt(c, s[1], 120 + i * 495, 690, '700 60px Inter', '#e11d48'); }));
+      blk(5, () => { const p = 1 + Math.sin(L * 6) * .03 * prog(L, 3.4, .3); c.save(); c.translate(800, 875); c.scale(p, p);
+        rr(c, -330, -60, 660, 120, 60); c.fillStyle = '#22c55e'; c.fill(); txt(c, 'Agenda por WhatsApp', 0, 2, '700 50px Inter', '#fff', 'center'); c.restore(); });
+    } else if (t < SC[5]) { // Página con botón presionado
+      c.fillStyle = '#f5f5f5'; c.fillRect(0, 0, W, H); c.fillStyle = '#111'; c.fillRect(0, 0, W, 120); txt(c, 'Estética Lupita', 70, 62, '700 52px Space Grotesk', '#fff');
+      txt(c, 'Agenda tu cita', 800, 330, '700 96px Space Grotesk', '#111', 'center'); txt(c, 'Te contestamos por WhatsApp', 800, 450, '500 48px Inter', '#666', 'center');
+      const k = prog(t, SC[4] + .4, .3); c.save(); c.translate(800, 680); c.scale(1 - .06 * Math.sin(k * Math.PI), 1 - .06 * Math.sin(k * Math.PI));
+      rr(c, -360, -75, 720, 150, 75); c.fillStyle = '#22c55e'; c.fill(); txt(c, 'Abrir WhatsApp', 0, 2, '700 58px Inter', '#fff', 'center'); c.restore();
+    } else { // Cierre con logotipo
+      c.fillStyle = '#0b0b0b'; c.fillRect(0, 0, W, H);
+      const k = back(prog(t, SC[5] + .2, .7)); c.save(); c.globalAlpha = Math.min(1, k); c.translate(800, 420); c.scale(k, k);
+      c.drawImage(a.logo, -230, -180, 460, 361); c.restore();
+      c.globalAlpha = ease(prog(t, SC[5] + .8, .6)); txt(c, 'safepixels.com.mx', 800, 760, '700 72px Space Grotesk', '#fff', 'center');
+      txt(c, 'Páginas web · Chatbots · Sistemas', 800, 860, '500 44px Inter', '#9a9a9a', 'center'); c.globalAlpha = 1;
+    }
+    // Tarjetas (se dibujan aquí para usar las fuentes ya cargadas)
+    { const c = noCard.ctx; c.clearRect(0, 0, 880, 280); rr(c, 0, 0, 880, 280, 60); c.fillStyle = '#e11d48'; c.fill(); txt(c, '✕  No aparece', 440, 140, '700 96px Space Grotesk', '#fff', 'center'); noCard.tex.needsUpdate = true; }
+    { const c = foundCard.ctx; c.clearRect(0, 0, 1040, 360); rr(c, 0, 0, 1040, 360, 60); c.fillStyle = '#f2f2f2'; c.fill(); txt(c, 'Estética Lupita', 60, 120, '700 88px Space Grotesk', '#111'); txt(c, 'Tultitlán · Abierto · WhatsApp', 60, 250, '600 54px Inter', '#555'); foundCard.tex.needsUpdate = true; }
+    // Tarjeta "No aparece"
+    { const k = back(prog(t, 5.7, .5)) * (1 - prog(t, SC[2] - .3, .3)); noCard.m.visible = k > 0.01;
+      noCard.m.position.set(-.45, 1.2 + Math.sin(t * 2) * .05, 3.2); noCard.m.scale.setScalar(Math.max(.01, k) * .9); noCard.m.rotation.set(-.1, .15, -.05); }
+    // Pines y tarjeta "encontrada"
+    const pp = [[1.3, .3, 2.6], [-1.9, .3, 1.6], [2.0, .3, 1.2], [-.4, .3, 1.9]];
+    pins.forEach((p, i) => { const k = back(prog(t, SC[3] + .6 + i * .18, .5)) * (1 - prog(t, SC[5] + .3, .4)); p.visible = k > .01;
+      p.scale.setScalar(Math.max(.01, k) * (i === 0 ? 1.5 : 1)); p.position.set(pp[i][0], pp[i][1] + Math.abs(Math.sin(t * 3 + i)) * .12 * (i === 0), pp[i][2]); p.rotation.y = t * .8; });
+    { const k = back(prog(t, SC[3] + 1.4, .5)) * (1 - prog(t, SC[4] - .2, .3)); foundCard.m.visible = k > .01;
+      foundCard.m.position.set(-.4, .9, 3.7); foundCard.m.scale.setScalar(Math.max(.01, k) * .8); foundCard.m.rotation.set(-.15, .2, 0); }
+    // Celular con el chat
+    { const k = back(prog(t, SC[4] + .7, .6)) * (1 - prog(t, SC[5] + .4, .4)); a.phone.visible = k > .01; a.phone.scale.setScalar(Math.max(.01, k));
+      a.phone.rotation.set(-.05, -.35 + Math.sin(t) * .04, .04); a.phone.position.y = 1.4 + Math.sin(t * 1.6) * .05;
+      const p = a.P.ctx; p.fillStyle = '#efeae2'; p.fillRect(0, 0, 540, 1080); p.fillStyle = '#008069'; p.fillRect(0, 0, 540, 150);
+      txt(p, 'Estética Lupita', 40, 95, '700 40px Inter', '#fff');
+      const bub = (s, y, me, at) => { const kk = prog(t, at, .3); if (kk <= 0) return; p.globalAlpha = kk; p.font = '500 34px Inter'; const lines = s.split('\n'); const w = Math.max(...lines.map(l => p.measureText(l).width)) + 50;
+        const x = me ? 510 - w : 30; rr(p, x, y, w, 30 + lines.length * 44, 22); p.fillStyle = me ? '#d9fdd3' : '#fff'; p.fill(); lines.forEach((l, j) => txt(p, l, x + 25, y + 38 + j * 44, '500 34px Inter', '#111')); p.globalAlpha = 1; };
+      bub('Hola, ¿tienes lugar\nmañana a las 5?', 220, true, SC[4] + 1.0);
+      bub('¡Claro! Te agendo\na las 5:00 p. m.', 400, false, SC[4] + 1.9); }
+  }
+});
+</script></body></html>

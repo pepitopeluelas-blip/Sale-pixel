@@ -1,0 +1,130 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Historia 3D: la taquería de Don Memo</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="historia.css">
+<style>.cap b{color:#4ade80}.cap.r b{color:#ff6b8a}</style>
+</head><body><div class="stage">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="brand"><span class="lg"></span>SAFE PIXEL</div>
+<div class="tag">HISTORIA DE EJEMPLO</div>
+<div class="caps">
+  <div class="cap" style="--s:.3s;--d:2.9s">Imagina a <b>Don Memo</b><small>Taquería en Coacalco</small></div>
+  <div class="cap r" style="--s:3.3s;--d:5.1s">11 de la noche…<b>y el WhatsApp no para</b></div>
+  <div class="cap r" style="--s:8.45s;--d:3.5s">Mensaje sin respuesta<b>cliente que se va</b></div>
+  <div class="cap" style="--s:12s;--d:6.1s">El chatbot<b>contesta al instante</b></div>
+  <div class="cap" style="--s:18.15s;--d:3.8s">Pedidos anotados<b>para mañana</b></div>
+  <div class="cap last" style="--s:22s;--d:6.5s">Tu WhatsApp<b>atiende 24/7</b></div>
+</div>
+<div class="cta">
+  <div class="price in" style="--s:22.3s"><small>Chatbot de WhatsApp desde</small>$2,499 <i>MXN</i></div>
+  <div class="in" style="--s:25.4s"><span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg> 55 6780 7245</span><p>Cotiza gratis con Safe Pixel</p></div>
+</div>
+</div>
+<script src="three.min.js"></script><script src="logo-data.js"></script><script src="escena3d.js"></script>
+<script>
+const SC = [0, 3.28, 8.47, 12.0, 18.17, 22.0];
+const MSG = [['Ana', '¿Siguen abiertos?'], ['Carlos', '¿Cuánto el taco de pastor?'], ['Oficina', '¿Hacen pedido para mañana?'], ['Luis', '¿A qué hora abren?']];
+const REP = ['Abrimos mañana a la 1:00 p. m.', 'Pastor $18 · Suadero $20', 'Claro, ¿cuántos y a qué hora?', 'De 1:00 p. m. a 11:00 p. m.'];
+let notes = [], moon, sun;
+Escena({
+  bg: 0x070a14, rim: 0xe11d48,
+  cam: [[0, [5, 5, 13], [0, 2.4, 0]], [3.2, [0, 3, 15], [0, 2.3, 0]], [8.4, [-1.8, 2.5, 14], [0, 2, .8]], [12, [1.5, 2.7, 15], [0, 2.1, .5]],
+        [18, [-1.5, 3, 15], [0, 2.3, 0]], [21.9, [1.5, 3.4, 15], [0, 2.2, 0]], [24.4, [0, 4.6, 17], [0, 1.4, 0]], [28.5, [0, 4.3, 16.2], [0, 1.4, 0]]],
+  setup(a) {
+    for (let i = 0; i < 4; i++) notes.push(a.card(2.3, .62, 920));
+    moon = new a.THREE.Mesh(new a.THREE.SphereGeometry(.7, 32, 16), new a.THREE.MeshBasicMaterial({ color: 0xe8e8f0 })); moon.position.set(3.2, 3.6, -9); a.scene.add(moon);
+    sun = new a.THREE.Mesh(new a.THREE.SphereGeometry(1.1, 32, 16), new a.THREE.MeshBasicMaterial({ color: 0xffb547 })); sun.position.set(2.9, 4, -9); a.scene.add(sun);
+    a.phone.position.set(-1.35, 1.4, 2.5);
+  },
+  update(t, a) {
+    const c = a.S.ctx, W = 1600, H = 1000; const { rr, txt, prog, ease, back, lerp } = a;
+    c.clearRect(0, 0, W, H);
+    a.mon.position.y = 2.55 + Math.sin(t * 1.3) * .04; a.mon.rotation.y = Math.sin(t * .5) * .05;
+    // Noche -> amanecer
+    const day = ease(prog(t, SC[4], 2.5));
+    a.bg.setRGB(lerp(.027, .09, day), lerp(.039, .06, day), lerp(.078, .04, day)); a.scene.fog.color.copy(a.bg);
+    moon.position.y = 3.6 - 5 * day; moon.visible = day < .99;
+    sun.visible = day > .01; sun.position.y = lerp(-1.5, 3.6, day);
+    a.ring.material.color.setHex(t >= SC[4] ? 0xffb547 : t >= SC[3] ? 0x22c55e : 0xe11d48);
+    a.rim.color.setHex(t >= SC[3] ? 0x22c55e : 0xe11d48);
+    const shake = (t > SC[1] + 1.5 && t < SC[3]) ? Math.sin(t * 60) * .03 : 0;
+    a.phone.visible = t > SC[1] + .8 && t < SC[5] + .4;
+    { const k = back(prog(t, SC[1] + .8, .6)) * (1 - prog(t, SC[5], .4)); a.phone.scale.setScalar(Math.max(.01, k)); a.phone.rotation.set(-.05, .35, shake); }
+
+    if (t < SC[1]) { // Letrero de la taquería
+      const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a2018'); g.addColorStop(1, '#120d09'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+      const k = ease(prog(t, .2, 1)); c.globalAlpha = k;
+      rr(c, 200, 140, 1200, 240, 40); c.fillStyle = '#f2f2f2'; c.fill();
+      txt(c, 'Taquería Don Memo', 800, 262, '700 116px Space Grotesk', '#111', 'center');
+      c.globalAlpha = ease(prog(t, 1, .8));
+      ['Pastor', 'Suadero', 'Campechano'].forEach((n, i) => { rr(c, 230 + i * 390, 470, 360, 380, 30); c.fillStyle = '#1e1813'; c.fill(); c.strokeStyle = '#4a3a2c'; c.lineWidth = 6; c.stroke();
+        c.fillStyle = '#e8b04a'; c.beginPath(); c.ellipse(410 + i * 390, 640, 110, 60, 0, Math.PI, 0); c.fill(); c.fillStyle = '#e11d48'; c.fillRect(320 + i * 390, 600, 180, 18);
+        txt(c, n, 410 + i * 390, 770, '700 50px Space Grotesk', '#f2f2f2', 'center'); });
+      c.globalAlpha = 1;
+    } else if (t < SC[3]) { // Bandeja de WhatsApp llena
+      const L = t - SC[1]; const grey = prog(t, SC[2] + .2, .6);
+      c.fillStyle = '#0f1416'; c.fillRect(0, 0, W, H);
+      c.fillStyle = '#1f2c34'; c.fillRect(0, 0, W, 130); txt(c, 'WhatsApp · Taquería Don Memo', 60, 66, '700 48px Inter', '#e9edef');
+      txt(c, '11:0' + Math.min(9, Math.floor(L * 1.2)) + ' p. m.', 1540, 66, '600 44px Inter', '#8696a0', 'right');
+      MSG.concat([['Vecina Rosa', '¿Tienen servicio a domicilio?']]).forEach((m, i) => {
+        const k = back(prog(L, 1.6 + i * .55, .4)); if (k <= 0) return; c.save(); c.globalAlpha = Math.min(1, k); c.translate((1 - k) * 80, 0);
+        const y = 170 + i * 162; c.fillStyle = '#111b21'; c.fillRect(0, y, W, 150);
+        c.fillStyle = '#2a3942'; c.beginPath(); c.arc(110, y + 75, 50, 0, 7); c.fill(); txt(c, m[0][0], 110, y + 77, '700 46px Inter', '#e9edef', 'center');
+        txt(c, m[0], 200, y + 50, '700 44px Inter', '#e9edef'); txt(c, m[1], 200, y + 108, '500 38px Inter', '#8696a0');
+        const col = grey > 0 ? '#e11d48' : '#25d366'; c.fillStyle = col; c.beginPath(); c.arc(1500, y + 75, 34, 0, 7); c.fill(); txt(c, String(1 + (i % 3)), 1500, y + 77, '700 36px Inter', '#fff', 'center');
+        c.restore(); });
+      if (grey > 0) { c.fillStyle = `rgba(0,0,0,${.45 * grey})`; c.fillRect(0, 130, W, H); rr(c, 450, 420, 700, 160, 30); c.globalAlpha = grey; c.fillStyle = '#e11d48'; c.fill();
+        txt(c, '5 sin responder', 800, 502, '700 70px Space Grotesk', '#fff', 'center'); c.globalAlpha = 1; }
+    } else if (t < SC[4]) { // El bot contesta
+      const L = t - SC[3]; c.fillStyle = '#efeae2'; c.fillRect(0, 0, W, H); c.fillStyle = '#008069'; c.fillRect(0, 0, W, 130);
+      txt(c, 'Asistente automático · Taquería Don Memo', 60, 66, '700 46px Inter', '#fff');
+      rr(c, 1300, 38, 250, 56, 28); c.fillStyle = '#25d366'; c.fill(); txt(c, '● Activo', 1425, 67, '700 32px Inter', '#fff', 'center');
+      const pairs = [[MSG[0][1], REP[0]], [MSG[1][1], REP[1]], [MSG[2][1], REP[2]]];
+      let y = 170;
+      pairs.forEach((p, i) => {
+        const a0 = .4 + i * 1.9;
+        const bub = (s, me, at) => { const k = prog(L, at, .35); if (k <= 0) return; c.globalAlpha = k; c.font = '500 44px Inter'; const w = c.measureText(s).width + 70; const x = me ? 1540 - w : 60;
+          rr(c, x, y + (1 - k) * 30, w, 96, 26); c.fillStyle = me ? '#d9fdd3' : '#fff'; c.fill(); txt(c, s, x + 35, y + 48 + (1 - k) * 30, '500 44px Inter', '#111'); c.globalAlpha = 1; };
+        bub(p[0], false, a0); y += 112; bub(p[1], true, a0 + .7); y += 128;
+      });
+    } else if (t < SC[5]) { // Pedidos para mañana
+      const L = t - SC[4]; c.fillStyle = '#f7f4ee'; c.fillRect(0, 0, W, H);
+      txt(c, 'Pedidos para mañana', 80, 110, '700 80px Space Grotesk', '#111'); txt(c, 'Anotados por el chatbot', 80, 190, '500 40px Inter', '#777');
+      [['Oficina', '30 tacos surtidos', '1:30 p. m.'], ['Ana', '10 de pastor', '2:00 p. m.'], ['Luis', '5 de suadero', '3:00 p. m.']].forEach((o, i) => {
+        const k = back(prog(L, .3 + i * .45, .45)); if (k <= 0) return; c.save(); c.globalAlpha = Math.min(1, k); c.translate(0, (1 - k) * 50);
+        const y = 270 + i * 220; rr(c, 80, y, 1440, 190, 28); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#e5e0d6'; c.lineWidth = 4; c.stroke();
+        c.fillStyle = '#22c55e'; c.beginPath(); c.arc(170, y + 95, 44, 0, 7); c.fill(); txt(c, '✓', 170, y + 98, '700 50px Inter', '#fff', 'center');
+        txt(c, o[0], 250, y + 70, '700 56px Space Grotesk', '#111'); txt(c, o[1], 250, y + 135, '500 40px Inter', '#666'); txt(c, o[2], 1470, y + 95, '700 50px Inter', '#111', 'right');
+        c.restore(); });
+    } else { // Cierre
+      c.fillStyle = '#0b0b0b'; c.fillRect(0, 0, W, H);
+      const k = back(prog(t, SC[5] + .2, .7)); c.save(); c.globalAlpha = Math.min(1, k); c.translate(800, 420); c.scale(k, k); c.drawImage(a.logo, -230, -180, 460, 361); c.restore();
+      c.globalAlpha = ease(prog(t, SC[5] + .8, .6)); txt(c, 'safepixels.com.mx', 800, 760, '700 72px Space Grotesk', '#fff', 'center');
+      txt(c, 'Chatbots · Páginas web · Sistemas', 800, 860, '500 44px Inter', '#9a9a9a', 'center'); c.globalAlpha = 1;
+    }
+    // Pantalla del celular
+    if (a.phone.visible) { const p = a.P.ctx; const bot = t >= SC[3];
+      p.fillStyle = bot ? '#0b2a1c' : '#0f1416'; p.fillRect(0, 0, 540, 1080);
+      txt(p, t >= SC[4] ? '7:00' : bot ? '11:1' + Math.min(9, Math.floor((t - SC[3]) * 1.5)) : '11:0' + Math.min(9, Math.floor((t - SC[1]) * 1.2)), 270, 190, '700 110px Inter', '#fff', 'center');
+      txt(p, bot ? 'Bot activo ✓' : 'Mensajes nuevos', 270, 290, '600 36px Inter', bot ? '#4ade80' : '#8696a0', 'center');
+      const n = bot ? 0 : Math.min(9, Math.floor(prog(t, SC[1] + 1.6, 3) * 9));
+      if (!bot) { p.fillStyle = '#25d366'; p.beginPath(); p.arc(270, 520, 110, 0, 7); p.fill(); txt(p, String(n), 270, 525, '700 120px Inter', '#fff', 'center'); }
+      else { p.fillStyle = '#22c55e'; p.beginPath(); p.arc(270, 520, 110, 0, 7); p.fill(); txt(p, '✓', 270, 528, '700 130px Inter', '#fff', 'center'); } }
+    // Notificaciones flotantes
+    notes.forEach((nt, i) => {
+      const appear = back(prog(t, SC[1] + 2 + i * .6, .45)); const lost = prog(t, SC[2] + .2 + i * .1, .5); const ok = prog(t, SC[3] + .6 + i * .5, .3);
+      const gone = prog(t, SC[3] + 3.4, .5);
+      let vis = appear * (1 - gone); nt.m.visible = vis > .01;
+      const flyOff = lost * (1 - ok);
+      nt.m.position.set(.55 + flyOff * 1.6, 1.0 + i * .7 + Math.sin(t * 2 + i) * .04 + flyOff * .5, 3.0 - flyOff * 1.5);
+      nt.m.scale.setScalar(Math.max(.01, vis * .85 * (1 - .4 * flyOff))); nt.m.rotation.set(0, -.25, (i % 2 ? .04 : -.04));
+      const x = nt.ctx; x.clearRect(0, 0, 920, 248); rr(x, 0, 0, 920, 248, 50);
+      const state = ok > .5 ? 'ok' : lost > .3 ? 'lost' : 'new';
+      x.fillStyle = state === 'ok' ? '#22c55e' : state === 'lost' ? '#3a3a3a' : '#f2f2f2'; x.fill();
+      x.globalAlpha = state === 'lost' ? .7 : 1;
+      txt(x, MSG[i][0], 50, 80, '700 54px Inter', state === 'new' ? '#111' : '#fff');
+      txt(x, state === 'ok' ? '✓ Respondido' : state === 'lost' ? 'Sin respuesta' : MSG[i][1], 50, 170, '500 46px Inter', state === 'new' ? '#444' : '#fff');
+      x.globalAlpha = 1; nt.tex.needsUpdate = true;
+    });
+  }
+});
+</script></body></html>
