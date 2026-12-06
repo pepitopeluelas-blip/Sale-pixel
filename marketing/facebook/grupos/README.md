@@ -85,3 +85,45 @@ Antes de cotizar te hago un diagnóstico gratis y tú decides. 👉 safepixels.c
 ```
 
 **Orden sugerido para esta semana:** lunes 7 (tip) · miércoles 6 (diagnóstico) · viernes 8 (chatbot) · domingo 9 (precio). Contesta cada comentario en menos de 1 hora y pásalo a WhatsApp.
+
+---
+
+# Más imágenes (6/dic/2026)
+
+## 10 · ¿Laura o Sofía? (`10-laura-o-sofia.png`)
+```
+Pregunta seria para los que tienen negocio 👀
+Laura abre su tienda y espera a que alguien entre. Sofía, en la misma calle, vende por WhatsApp aunque ya haya cerrado.
+¿Tú eres Laura o Sofía? Los leo 👇
+```
+
+## 11 · Mito vs realidad (`11-mito-realidad.png`)
+```
+"Una página web es carísima" 🙄 ¿Seguro?
+Hoy tu negocio puede tener su página desde $1,999, hecha para celular y con botón directo a tu WhatsApp, lista en unos 7 días.
+¿Quieres saber cuánto te saldría la tuya? Pregúntame aquí o al 55 6780 7245
+```
+
+## 12 · Pierdes clientes (`12-pierdes-clientes.png`)
+```
+3 cosas que te están haciendo perder clientes (y casi nadie se da cuenta) 😬
+1. Contestar el WhatsApp horas después
+2. No salir en Google Maps
+3. No tener precios ni fotos a la vista
+¿Cuál te pasa a ti? Sin pena, comenta el número 👇
+```
+
+## 13 · Libreta vs punto de venta (`13-libreta-vs-pos.png`)
+```
+Levante la mano quien todavía hace el corte de caja en libreta 🙋📒
+Con un punto de venta cada venta da ticket, se descuenta del inventario y te avisa cuando algo se acaba. $5,999.
+¿Te lo muestro funcionando? Escríbeme 👉 55 6780 7245
+```
+
+## Frases cortas para comentar o abrir conversación
+- "¿Qué negocio de la zona les gustaría que ya tuviera página o pedidos por WhatsApp? 👀"
+- "Vecinos emprendedores 👋 ¿Su negocio ya sale en Google Maps? Si no, les digo cómo darlo de alta gratis."
+- "Si buscas tu negocio en Google y no sale, estás regalando clientes a la competencia. Comenta tu giro y te digo qué revisar."
+- "¿Les ha pasado que el cliente les escribe en la noche y en la mañana ya compró en otro lado? 😅"
+- "Hoy reviso gratis cómo se ve en internet el negocio de los primeros 5 que comenten 'YO'."
+- "Apoyemos lo local 🙌 Dejen el nombre de su negocio en los comentarios y yo los sigo."
