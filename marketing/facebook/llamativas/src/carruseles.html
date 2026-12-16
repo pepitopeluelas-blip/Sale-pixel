@@ -1,0 +1,89 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · carruseles de colores llamativos</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@600;700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+<style>
+/* Carruseles 1080x1350 (deslizables en Facebook). Cada diapositiva se elige con #id; se generan desde los datos de abajo. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden}
+.p{display:none;position:relative;width:1080px;height:1350px;overflow:hidden;padding:80px 70px;font-family:Inter;color:#111}
+.p.on{display:flex;flex-direction:column}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#0002 3px,transparent 3.5px);background-size:30px 30px;pointer-events:none}
+.burst{position:absolute;left:50%;top:45%;width:2600px;height:2600px;margin:-1300px;background:repeating-conic-gradient(var(--a) 0 7.5deg,var(--b) 7.5deg 15deg);opacity:.55}
+.brand{position:relative;display:flex;align-items:center;gap:14px;align-self:flex-start;padding:10px 26px 10px 14px;border-radius:50px;background:#111;color:#fff;font:700 28px "Space Grotesk";letter-spacing:.08em;border:5px solid #111;z-index:2}
+.brand i{width:54px;height:42px;background:url(../../../video/logo-safepixel.png) center/contain no-repeat}
+.st{-webkit-text-stroke:14px #111;paint-order:stroke fill;font-family:Fredoka;font-weight:700;letter-spacing:-.01em}
+.sh{text-shadow:0 10px 0 #111}
+.card{position:relative;background:#fff;border:7px solid #111;border-radius:36px;box-shadow:0 16px 0 #111;z-index:2}
+.foot{position:absolute;left:70px;right:70px;bottom:60px;display:flex;justify-content:space-between;align-items:center;z-index:3}
+.wa{display:inline-flex;align-items:center;gap:14px;padding:20px 38px;border-radius:60px;background:#25d366;color:#fff;font:900 40px Inter;border:6px solid #111;box-shadow:0 10px 0 #111}
+.wa svg{width:44px;height:44px;fill:#fff}
+.url{font:800 30px Inter;color:#111;background:#fff;border:5px solid #111;border-radius:40px;padding:12px 24px}
+.chip{display:inline-block;padding:10px 24px;border-radius:40px;border:5px solid #111;font:900 30px Inter;background:#fff}
+.emoji{font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif}
+.p.on{padding-bottom:190px}.p>.brand{margin-bottom:auto}.p.on::after{content:"";margin-top:auto}
+.num{position:absolute;top:84px;right:70px;z-index:3;font:900 30px Inter;background:#fff;border:5px solid #111;border-radius:40px;padding:8px 22px}
+.swipe{font:900 40px Inter;color:#111;background:#ffe600;border:6px solid #111;border-radius:60px;padding:18px 34px;box-shadow:0 10px 0 #111}
+.big{position:relative;z-index:2;font-size:300px;line-height:.9;margin-top:20px}
+.ico{position:relative;z-index:2;font-size:170px;line-height:1;margin-top:30px}
+.li{padding:16px 0;border-bottom:4px dashed #ddd;font:800 46px/1.25 Inter}.li:last-child{border:0}
+.price{display:inline-block;margin-top:24px;background:#fff;border:7px solid #111;border-radius:30px;padding:10px 34px;box-shadow:0 12px 0 #111;font:700 110px Fredoka;color:#e63946;position:relative;z-index:2}
+.myth{font:900 34px Inter;color:#fff;background:#e63946;border:5px solid #111;border-radius:30px;padding:8px 22px;display:inline-block}
+.true{font:900 34px Inter;color:#111;background:#2ee6a6;border:5px solid #111;border-radius:30px;padding:8px 22px;display:inline-block}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><symbol id="wa" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></symbol></svg>
+<div id="root"></div>
+<script>
+// [id, fondo, rayo1, rayo2, contenido html, pie]
+const WA = '<span class="wa"><svg><use href="#wa"/></svg>55 6780 7245</span>', URL = '<span class="url">safepixels.com.mx</span>', SW = '<span class="swipe">Desliza →</span>';
+const st = (s, c = '#fff', size = 80, extra = '') => `<div class="st sh" style="position:relative;z-index:2;color:${c};font-size:${size}px;line-height:1.04;${extra}">${s}</div>`;
+const card = (inner, extra = '') => `<div class="card" style="margin-top:36px;padding:22px 44px;${extra}">${inner}</div>`;
+const list = a => a.map(x => `<div class="li">${x}</div>`).join('');
+const svc = (ico, title, price, items, pre = '') => `<div class="ico emoji">${ico}</div>${st(title, '#fff', 92, 'margin-top:14px')}${pre ? st(pre, '#111', 46, '-webkit-text-stroke:0;text-shadow:none;margin-top:18px;font-family:Inter;font-weight:900') : ''}<div><span class="price">${price}</span></div>${card(list(items))}`;
+const C = {
+ // Carrusel 1: precios
+ precios: [
+  ['p1', '#ff2e88', '#ff2e88', '#ff5fa8', st('¿Cuánto cuesta', '#fff', 104, 'margin-top:60px') + st('digitalizar', '#ffe600', 150) + st('tu negocio?', '#fff', 104) + st('Precios reales, sin letras chiquitas <span class="emoji">👀</span>', '#fff', 54, 'margin-top:50px'), SW],
+  ['p2', '#00c2ff', '#00c2ff', '#33d1ff', svc('🌐', 'Página web (Landing)', '$1,999', ['✅ 1 página con secciones', '✅ Botón directo a WhatsApp', '✅ Diseño para celular', '✅ Entrega en 5–7 días']), SW],
+  ['p3', '#7b2cff', '#7b2cff', '#9450ff', svc('🏢', 'Web Corporativa', '$3,999', ['✅ Hasta 6 secciones', '✅ SEO básico + alta en Google', '✅ Mapa, galería y formulario', '✅ 1 año de hosting y dominio']), SW],
+  ['p4', '#ff7a00', '#ff7a00', '#ff9a33', svc('🌮', 'Menú Digital WhatsApp', '$1,499', ['✅ Menú con fotos y precios', '✅ Pedido directo a tu WhatsApp', '✅ Código QR para mesas', '✅ Tú cambias precios']), SW],
+  ['p5', '#2ee6a6', '#2ee6a6', '#5cf0bd', svc('🤖', 'Chatbot de WhatsApp', '$2,499', ['✅ Atención automática 24/7', '✅ Responde preguntas frecuentes', '✅ Toma pedidos y citas', '✅ Te pasa al cliente si hace falta']), SW],
+  ['p6', '#ffe600', '#ffe600', '#ffd000', svc('🧾', 'Punto de Venta', '$5,999', ['✅ Ventas, tickets y cortes de caja', '✅ Inventario con alertas', '✅ Usuarios y permisos', '✅ Reportes de ventas']), SW],
+  ['p7', '#14002e', '#1d0045', '#14002e', st('Y para que nunca<br>se caiga <span class="emoji">🛡️</span>', '#fff', 86, 'margin-top:50px') + card(list(['<b style="color:#7b2cff">Hosting Básico</b> · $799/año', '<b style="color:#7b2cff">Hosting Negocio</b> · $1,299/año<br><small style="font-size:30px;color:#667">con dominio .com.mx y 5 correos</small>', '<b style="color:#7b2cff">Mantenimiento</b> · $299/mes<br><small style="font-size:30px;color:#667">cambios de textos, fotos y seguridad</small>'])) + st('Cotización exacta <span style="color:#ffe600">sin costo</span>', '#fff', 62, 'margin-top:44px;text-align:center'), URL + WA],
+ ],
+ // Carrusel 2: qué necesita tu negocio según tu giro
+ giro: [
+  ['g1', '#7b2cff', '#7b2cff', '#9450ff', st('¿Qué necesita', '#fff', 110, 'margin-top:70px') + st('TU negocio?', '#2ee6a6', 150) + st('Busca tu giro <span class="emoji">👉</span>', '#fff', 70, 'margin-top:60px') + st('y guarda esta publicación', '#ffe600', 56, 'margin-top:16px'), SW],
+  ['g2', '#ff7a00', '#ff7a00', '#ff9a33', `<div class="ico emoji">🌮🍔☕</div>` + st('Taquería, cafetería<br>o restaurante', '#fff', 88, 'margin-top:20px') + card(`<div style="font:800 50px/1.3 Inter">Menú digital con fotos y precios: tu cliente pide <span style="color:#ff7a00">directo a tu WhatsApp</span> o escanea el QR en la mesa.</div>`) + `<div><span class="price">$1,499</span></div>`, SW],
+  ['g3', '#ffe600', '#ffe600', '#ffd000', `<div class="ico emoji">🛒🔧🏪</div>` + st('Abarrotes, tienda<br>o refaccionaria', '#fff', 88, 'margin-top:20px') + card(`<div style="font:800 50px/1.3 Inter">Punto de venta: cobras rápido, das ticket, haces tu corte y <span style="color:#e63946">te avisa cuando algo se acaba</span>.</div>`) + `<div><span class="price">$5,999</span></div>`, SW],
+  ['g4', '#2ee6a6', '#2ee6a6', '#5cf0bd', `<div class="ico emoji">💐💇‍♀️🦷</div>` + st('Florería, estética<br>o consultorio', '#fff', 88, 'margin-top:20px') + card(`<div style="font:800 50px/1.3 Inter">Chatbot de WhatsApp: contesta preguntas, <span style="color:#14a37f">toma pedidos y citas</span> las 24 horas.</div>`) + `<div><span class="price">$2,499</span></div>`, SW],
+  ['g5', '#00c2ff', '#00c2ff', '#33d1ff', `<div class="ico emoji">🔨🚗🎂</div>` + st('Plomero, taller<br>o repostería', '#fff', 88, 'margin-top:20px') + card(`<div style="font:800 50px/1.3 Inter">Página web con tus servicios, fotos y <span style="color:#008fc2">botón directo a tu WhatsApp</span>. Lista en 5–7 días.</div>`) + `<div><span class="price">$1,999</span></div>`, SW],
+  ['g6', '#ff2e88', '#ff2e88', '#ff5fa8', `<div class="ico emoji">🏢🏛️📈</div>` + st('Empresa, sindicato<br>o despacho', '#fff', 88, 'margin-top:20px') + card(`<div style="font:800 50px/1.3 Inter">Web corporativa: hasta 6 secciones, <span style="color:#ff2e88">alta en Google</span>, correos corporativos y 1 año de hosting.</div>`) + `<div><span class="price">$3,999</span></div>`, SW],
+  ['g7', '#14002e', '#1d0045', '#14002e', st('¿No viste<br>tu giro?', '#fff', 130, 'margin-top:70px') + st('Escríbenos y te decimos qué te conviene <span class="emoji">💬</span>', '#ffe600', 64, 'margin-top:40px') + st('Cotización sin costo', '#2ee6a6', 70, 'margin-top:60px'), URL + WA],
+ ],
+ // Carrusel 3: mitos
+ mitos: [
+  ['m1', '#e63946', '#e63946', '#ff5a64', st('5 MITOS', '#ffe600', 190, 'margin-top:70px') + st('que te hacen perder clientes por no tener página web', '#fff', 78, 'margin-top:20px') + st('(guárdala para después <span class="emoji">👀</span>)', '#fff', 50, 'margin-top:50px'), SW],
+  ...[['m2', '#00c2ff', '#33d1ff', '“Es carísimo”', 'Una página web arranca en <b>$1,999</b> y un menú digital en <b>$1,499</b>.', '💸'],
+      ['m3', '#7b2cff', '#9450ff', '“Con Facebook me basta”', 'Cuando alguien busca en Google <b>“cerca de mí”</b>, gana quien tiene página y sale en Maps.', '🔍'],
+      ['m4', '#ff7a00', '#ff9a33', '“Tarda meses”', 'Una landing page se entrega en <b>5 a 7 días</b>.', '⏱️'],
+      ['m5', '#2ee6a6', '#5cf0bd', '“No sé de tecnología”', 'Nosotros la diseñamos, la publicamos y te damos soporte. Con mantenimiento te cambiamos <b>textos y fotos</b>.', '🙋'],
+      ['m6', '#ffe600', '#ffd000', '“Nadie me va a encontrar”', 'La web corporativa incluye <b>SEO básico y alta en Google</b> para que te encuentren.', '📍']]
+   .map(([id, a, b, myth, truth, ico], i) => [id, a, a, b, `<div class="ico emoji" style="margin-top:20px">${ico}</div><div style="position:relative;z-index:2;margin-top:24px"><span class="myth">❌ MITO #${i + 1}</span></div>` + st(myth, '#fff', 100, 'margin-top:14px') + `<div style="position:relative;z-index:2;margin-top:40px"><span class="true">✅ REALIDAD</span></div>` + card(`<div style="font:700 46px/1.3 Inter">${truth}</div>`, 'margin-top:20px'), SW]),
+  ['m7', '#14002e', '#1d0045', '#14002e', st('¿Cuál mito<br>creías tú?', '#fff', 120, 'margin-top:70px') + st('Cuéntanos en los comentarios <span class="emoji">👇</span>', '#ffe600', 62, 'margin-top:40px') + st('y cotiza tu página sin costo', '#2ee6a6', 62, 'margin-top:50px'), URL + WA],
+ ],
+ // Carrusel 4: cómo trabajamos
+ pasos: [
+  ['s1', '#2ee6a6', '#2ee6a6', '#5cf0bd', st('De la idea', '#fff', 130, 'margin-top:80px') + st('a tu página web', '#7b2cff', 110) + st('en 4 pasos <span class="emoji">🚀</span>', '#fff', 110), SW],
+  ...[['s2', '#ff2e88', '#ff5fa8', '01', 'Platicamos', 'Nos cuentas de tu negocio y tus metas. Te damos una propuesta clara y sin letras chiquitas.', '☕'],
+      ['s3', '#00c2ff', '#33d1ff', '02', 'Diseñamos', 'Te mostramos el diseño antes de programar para que lo ajustes a tu gusto.', '🎨'],
+      ['s4', '#ff7a00', '#ff9a33', '03', 'Desarrollamos', 'Programamos, cargamos tu contenido y probamos en todos los dispositivos.', '💻'],
+      ['s5', '#7b2cff', '#9450ff', '04', 'Lanzamos y crecemos', 'Publicamos tu sitio, lo damos de alta en Google y te acompañamos con soporte.', '🚀']]
+   .map(([id, a, b, n, h, p, ico]) => [id, a, a, b, st(n, '#ffe600', 260, 'margin-top:30px') + `<div class="ico emoji" style="position:absolute;right:80px;top:200px">${ico}</div>` + st(h, '#fff', 110, 'margin-top:10px') + card(`<div style="font:700 50px/1.32 Inter">${p}</div>`, 'margin-top:44px'), SW]),
+  ['s6', '#14002e', '#1d0045', '#14002e', st('¿Empezamos', '#fff', 120, 'margin-top:80px') + st('con el paso 1?', '#2ee6a6', 120) + st('Platiquemos sin compromiso <span class="emoji">💬</span>', '#ffe600', 62, 'margin-top:60px'), URL + WA],
+ ],
+};
+const root = document.getElementById('root');
+Object.values(C).forEach(sl => sl.forEach(([id, bg, a, b, html, foot], i) => {
+  root.insertAdjacentHTML('beforeend', `<section class="p" id="${id}" style="background:${bg};--a:${a};--b:${b}"><div class="burst"></div><div class="dots"></div><div class="brand"><i></i>SAFE PIXEL</div><span class="num">${i + 1}/${sl.length}</span>${html}<div class="foot">${foot}</div></section>`); }));
+document.getElementById((location.hash || '#p1').slice(1)).classList.add('on');
+</script>
+</body></html>

@@ -39,3 +39,17 @@ Dos voces de ElevenLabs (Don Chuy: *Fausto*; Yola: *Yolanda*) y 5 estilos 3D: ca
 ## Cómo regenerar
 - Imágenes: `node marketing/video/herramientas/render_post.js $PWD/src/posts.html $PWD/post pov senales prefieres incluye chatbot etiqueta errores donchuy` (desde esta carpeta).
 - Video: `historias3d/estilos/panaderia.html` + `panaderia-timeline.js` (tiempos de cada palabra de las dos voces). Grabar con `herramientas/render.js` (43.69 s) y mezclar con `mezclar.sh`.
+
+## Serie 2 (diciembre 2026)
+
+Los textos para cada pieza y para la sección Información de la página están en `../DESCRIPCIONES-PAGINA.md`.
+
+- `post2-*.png`: 7 imágenes sueltas (florería, libreta vs. punto de venta, menú, tienda, mantenimiento, giro, Don Teo). Fuente: `src/posts2.html`.
+- `carruseles/c-*.png`: 4 carruseles (p = precios, g = giro, m = mitos, s = pasos). Fuente: `src/carruseles.html`.
+
+Para volver a generarlos:
+```bash
+node ../../video/herramientas/render_post.js $PWD/src/posts2.html $PWD/post2 floreria libreta menu tienda mantenimiento giro donteo
+node ../../video/herramientas/render_post.js $PWD/src/carruseles.html $PWD/carruseles/c p1 p2 p3 p4 p5 p6 p7 g1 g2 g3 g4 g5 g6 g7 m1 m2 m3 m4 m5 m6 m7 s1 s2 s3 s4 s5 s6
+```
+Videos 3D nuevos: `../../video/historias3d/estilos/floreria.html` y `abarrotes.html`. Comparten el motor `estilos/motor.js`.

@@ -1,0 +1,206 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Doña Rosa y Beto (5 estilos 3D)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Historia de ejemplo con dos voces (Doña Rosa: Lupita, Beto: ChepeTuber) y cinco estilos 3D. Servicio: Chatbot WhatsApp $2,499. 42 s */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111;font-family:Inter}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.brand{position:absolute;top:50px;left:40px;display:flex;align-items:center;gap:14px;padding:10px 24px 10px 14px;border-radius:50px;background:#0b0b0bcc;color:#fff;font:700 28px "Space Grotesk";letter-spacing:.08em;z-index:5}
+.brand i{width:54px;height:42px;background:url(../../logo-safepixel.png) center/contain no-repeat}
+.tag{position:absolute;top:62px;right:40px;padding:10px 18px;border-radius:30px;background:#ffffffd9;color:#333;font:700 20px Inter;letter-spacing:.12em;z-index:5}
+#who{position:absolute;left:0;right:0;top:1290px;text-align:center;z-index:6}
+#who span{display:inline-block;padding:10px 30px;border-radius:40px;font:700 40px Fredoka;color:#111;border:6px solid #111;box-shadow:0 8px 0 #111}
+#kara{position:absolute;left:36px;right:36px;top:1390px;text-align:center;font:700 100px/1.06 Fredoka;z-index:6}
+#kara span{color:#fff;-webkit-text-stroke:16px #111;paint-order:stroke fill;display:inline-block;margin:0 .13em}
+#wipe{position:absolute;inset:0;z-index:8;pointer-events:none}
+.end{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#ff2e88 0,#7b2cff 45%,#14002e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;opacity:0;z-index:7}
+.end .lo{width:230px;height:180px;background:url(../../logo-safepixel.png) center/contain no-repeat}
+.end .q{font:700 84px/1.04 Fredoka;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill}
+.end h2{font:700 66px/1.05 Fredoka;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill}.end h2 b{display:block;color:#ffe600;font-size:190px}
+.end .s{font:700 40px Inter;color:#fff;opacity:.92}
+.wa{display:inline-flex;align-items:center;gap:16px;padding:26px 50px;border-radius:70px;background:#25d366;color:#fff;font:800 52px Inter;box-shadow:0 12px 0 #128c4a;border:6px solid #111}
+.wa svg{width:56px;height:56px;fill:#fff}
+#kara span.on{transform:scale(1.1)}
+</style></head><body><div class="stage">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="brand"><i></i>SAFE PIXEL</div><div class="tag">HISTORIA DE EJEMPLO</div>
+<div id="who"></div><div id="kara"></div>
+<canvas id="wipe" width="1080" height="1920"></canvas>
+<div class="end" id="end"><div class="lo"></div><div class="q">¿Te escriben y no<br>alcanzas a contestar?</div><h2>Chatbot WhatsApp<b>$2,499</b></h2><div class="s">Contesta 24/7 · Manda tu menú · Toma pedidos</div>
+ <span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>55 6780 7245</span></div>
+</div>
+<script src="../three.min.js"></script><script src="../logo-data.js"></script><script src="floreria-timeline.js"></script><script src="motor.js"></script>
+<script>
+// Historia de ejemplo: Florería Doña Rosa (Lupita) y su sobrino Beto (ChepeTuber) · Chatbot de WhatsApp $2,499
+window.SPK = { R: ['DOÑA ROSA', '#ff6fb5'], B: ['BETO', '#3fd0ff'] }; window.END = 40.0;
+const ROSA = { skin: 0xd9a07a, shirt: 0xff5fa2, pants: 0x4b2e83, hair: 0x5b3a29, bun: true, lashes: true, earrings: true, lips: 0xc2185b, nose: 0xe39a72, glasses: true, apron: ['FLORERÍA', 'DOÑA ROSA'], apronColor: '#2e9e5b' };
+const BETO = { skin: 0xc68a5a, shirt: 0x1fb6ff, pants: 0x22304a, hair: 0x1a1a1a, cap: 0xff3b3b };
+const FC = [0xff2e63, 0xffd21f, 0xff6fb5, 0xff8c1a, 0xb26bff];
+function flower(K, col, p, x, y, z, s = 1) { const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); p.add(g);
+  K.add(new THREE.CylinderGeometry(.03, .03, 1, 6), 0x2e9e5b, 0, -.5, 0, g, false);
+  for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; K.add(new THREE.SphereGeometry(.13, 10, 8), col, Math.cos(a) * .14, Math.sin(a) * .14, 0, g, false); }
+  K.add(new THREE.SphereGeometry(.09, 10, 8), 0xffd21f, 0, 0, .06, g, false); return g; }
+function bouquet(K, p, x, y, z, s = 1) { const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); p.add(g);
+  const cone = K.add(new THREE.ConeGeometry(.38, 1, 16, 1, true), 0xfff1c9, 0, -.25, 0, g); cone.rotation.x = Math.PI; cone.material.side = THREE.DoubleSide;
+  [[0, .35], [.2, .3], [-.2, .3], [.1, .5], [-.1, .5], [0, .62], [.26, .45]].forEach(([dx, dy], i) => flower(K, FC[i % 5], g, dx, dy + .3, (i % 3 - 1) * .1, .9)); return g; }
+const BUB = { bg: '#dcf8c6', f: '700 58px Inter', h: 150, w: 640, r: 40 };
+
+// MUNDO A — Caricatura cálida: la florería
+function worldShop() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xffd6e5); const K = Object.assign(mk(scene, 'warm'), { scene }); const { add } = K;
+  scene.add(new THREE.HemisphereLight(0xfff4f8, 0x8a5a6a, .9)); const s = new THREE.DirectionalLight(0xffffff, .8); s.position.set(4, 9, 7); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); Object.assign(s.shadow.camera, { left: -9, right: 9, top: 9, bottom: -3 }); scene.add(s);
+  add(new THREE.PlaneGeometry(60, 30), 0xffd6e5, 0, 10, -2.4, scene, false);
+  for (let i = -6; i <= 6; i++) add(new THREE.BoxGeometry(.5, 30, .02), i % 2 ? 0xffbfd6 : 0xffd6e5, i, 10, -2.38, scene, false);
+  const fl = add(new THREE.PlaneGeometry(90, 90), 0x9c6b4a, 0, 0, 0, scene, false); fl.rotation.x = -Math.PI / 2;
+  add(new THREE.BoxGeometry(6.2, 1.5, 1.3), 0x2e9e5b, 0, .75, .8); add(new THREE.BoxGeometry(6.4, .14, 1.6), 0xfff1c9, 0, 1.55, .8);
+  const bqs = [-2.5, -1.3, 1.3, 2.5].map(x => bouquet(K, scene, x, 2.05, .8, .85));
+  for (let r = 0; r < 3; r++) { add(new THREE.BoxGeometry(5, .12, .6), 0x8b5a2b, -3.6, 2.4 + r * 1.1, -2.0); for (let k = 0; k < 7; k++) flower(K, FC[(k + r) % 5], scene, -5.7 + k * .7, 2.95 + r * 1.1, -1.9, .8); }
+  for (let k = 0; k < 4; k++) { add(new THREE.CylinderGeometry(.3, .25, .6, 16), 0x3fa9ff, 3 + k * .8, .3, -1.6); for (let j = 0; j < 3; j++) flower(K, FC[(k + j) % 5], scene, 3 + k * .8 + (j - 1) * .12, 1.2 + j * .1, -1.6, .9); }
+  const SIGN = ctex(1400, 420); STATIC.push(() => { const c = SIGN.c; c.clearRect(0, 0, SIGN.w, SIGN.h); rr(c, 10, 10, 1380, 400, 70); c.fillStyle = '#e91e63'; c.fill(); c.lineWidth = 18; c.strokeStyle = '#ffd21f'; c.stroke(); txt(c, '🌹 FLORERÍA DOÑA ROSA', 700, 215, '700 118px Fredoka', '#fff', 'center'); SIGN.t.needsUpdate = true; });
+  add(new THREE.PlaneGeometry(4.6, 1.38), new THREE.MeshStandardMaterial({ map: SIGN.t, roughness: .6 }), 0, 6.6, -2.3, scene, false);
+  const rosa = person(K, ROSA); rosa.g.position.set(-.6, 0, -.6); scene.add(rosa.g);
+  add(new THREE.BoxGeometry(.32, .55, .06), 0x111111, 0, -1.45, .25, rosa.armR); const scrn = add(new THREE.PlaneGeometry(.26, .46), new THREE.MeshBasicMaterial({ color: 0x9fe8ff }), 0, -1.45, .285, rosa.armR, false); scrn.rotation.x = 0;
+  const beto = person(K, BETO); beto.g.position.set(-2.0, 0, 2.7); beto.baseRotY = .75; scene.add(beto.g);
+  const cr = crowd(K); cr.forEach(p => bouquet(K, p.armR, 0, -1.6, .25, .7));
+  const conf = confetti(K)(36.3);
+  const qs = [['hola?? 👋', 1.4, -2.0, 5.2], ['¿precio? 💐', 2.0, 1.2, 5.5], ['¿abren hoy?', 2.6, -2.0, 6.2], ['¿cuánto el ramo?', 4.35, 1.0, 6.4], ['¿tienen rosas? 🌹', 5.3, -1.6, 7.2], ['¿hacen envíos?', 6.4, 1.0, 7.4], ['😡 ¡contesten!', 7.0, -.2, 8.1]]
+    .map(([q, at, x, y]) => ({ m: label(K, q, BUB), at, x, y }));
+  const ok = [['✅ Pedido: ramo de rosas', 31.6], ['✅ Pedido: girasoles', 32.3], ['✅ Pedido: arreglo XL', 33.0], ['✅ Envío confirmado', 33.7]].map(([q, at], i) => ({ m: label(K, q, Object.assign({}, BUB, { w: 760 })), at, i }));
+  const cnt = label(K, '💬 27', { bg: '#ff3b3b', col: '#fff', w: 300, h: 150, f: '700 76px Fredoka' });
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+  return { scene, cam, update(t) {
+    const A = t < 7.75; beto.g.visible = !A; cr.forEach(p => p.g.visible = !A);
+    qs.forEach(q => { if (!A) return q.m.visible = false; popIn(q.m, t, q.at, .3, .75); q.m.position.set(q.x, q.y + Math.sin(t * 5 + q.at) * .06, .3); q.m.rotation.z = Math.sin(t * 7 + q.at) * .05; });
+    ok.forEach(o => { if (A) return o.m.visible = false; popIn(o.m, t, o.at, .3, .62); o.m.position.set(-.9 + (o.i % 2) * 2.6, 7.3 - Math.floor(o.i / 2) * .75, 1.5); o.m.lookAt(cam.position); });
+    if (A) { cam.position.set(lerp(0, -.4, ease(t / 7)), lerp(4.6, 4.4, t / 7), lerp(15, 12.8, ease(t / 7))); cam.lookAt(-.3, 4.2, 0);
+      pose(rosa, t, { phone: 1, sad: .5, shock: t > 6.9 ? 1 : .3 * Math.abs(Math.sin(t * 2)) }, talking(t, 'R')); rosa.g.rotation.z = Math.sin(t * 30) * .01;
+      scrn.material.color.setHex((t * 6 | 0) % 2 ? 0x9fe8ff : 0xffffff); bqs.forEach(b => b.visible = true);
+      const k = popIn(cnt, t, 1.2, .3, .9); cnt.position.set(.9, 4.9, 1.2); cnt.material.map.needsUpdate = false; }
+    else { cnt.visible = false; const lt = t - 31.0; cam.position.set(lerp(9, 6.5, ease(lt / 3)), lerp(8.5, 7.6, ease(lt / 3)), lerp(17, 15.5, ease(lt / 3))); cam.lookAt(.3, 3.6, .6);
+      pose(rosa, t, { jump: t > 31.3 && t < 36 ? 1 : 0, wave: t > 31.3 ? 1 : 0, phone: 0 }, talking(t, 'R'));
+      pose(beto, t, { thumbs: t > 36.2 ? 1 : 0, look: -.3, point: t < 36.2 ? .4 : 0 }, talking(t, 'B'));
+      cr.forEach((p, i) => { const arrive = ease(prog(lt, 1.6 + i * .2, 1.1)); p.g.position.set(lerp(12 + i * 1.2, 1.2 + i * .95, arrive), 0, 2.5 + (i % 2)); p.g.rotation.y = lerp(-1.5, -2.6, arrive); pose(p, t + i, { wave: arrive * (i % 2), thumbs: (i + 1) % 2 * arrive }, false); }); }
+    conf(t);
+  } };
+}
+
+// MUNDO B — Plastilina: se van tres clientes
+function worldClay() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xd9f7ff); const K = Object.assign(mk(scene, 'clay'), { scene }); const { add } = K;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8b8ff, .9)); const s = new THREE.DirectionalLight(0xffffff, .7); s.position.set(5, 10, 6); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); Object.assign(s.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); scene.add(s);
+  add(new THREE.CylinderGeometry(7.5, 7.5, .8, 64), 0xb7f0c9, 0, -.4, 0); add(new THREE.BoxGeometry(15, .02, 2.2), 0xfff6d8, 0, .01, 1.5, scene, false);
+  // florería (rosa) y la competencia (azul)
+  add(new THREE.BoxGeometry(3, 2.4, 2.4), 0xff9ec4, -2.6, 1.2, -1.6); const r1 = add(new THREE.ConeGeometry(2.4, 1.4, 4), 0xff4f8b, -2.6, 3.1, -1.6); r1.rotation.y = Math.PI / 4; add(new THREE.BoxGeometry(.7, 1.1, .05), 0x8b5a2b, -2.6, .55, -.38, scene, false);
+  for (let k = 0; k < 5; k++) flower(K, FC[k], scene, -3.8 + k * .6, .6, -.25, .6);
+  add(new THREE.BoxGeometry(3, 2.4, 2.4), 0xa8d8ff, 3.6, 1.2, -2.4); const r2 = add(new THREE.ConeGeometry(2.4, 1.4, 4), 0x4d96ff, 3.6, 3.1, -2.4); r2.rotation.y = Math.PI / 4;
+  const SG = ctex(600, 200); STATIC.push(() => { const c = SG.c; c.clearRect(0, 0, 600, 200); rr(c, 6, 6, 588, 188, 40); c.fillStyle = '#e91e63'; c.fill(); txt(c, 'DOÑA ROSA', 300, 105, '700 86px Fredoka', '#fff', 'center'); SG.t.needsUpdate = true; });
+  add(new THREE.PlaneGeometry(2.2, .73), new THREE.MeshStandardMaterial({ map: SG.t, roughness: 1 }), -2.6, 1.9, -.38, scene, false);
+  const SG2 = ctex(600, 200); STATIC.push(() => { const c = SG2.c; c.clearRect(0, 0, 600, 200); rr(c, 6, 6, 588, 188, 40); c.fillStyle = '#1a73e8'; c.fill(); txt(c, 'LA OTRA', 300, 105, '700 86px Fredoka', '#fff', 'center'); SG2.t.needsUpdate = true; });
+  add(new THREE.PlaneGeometry(2.2, .73), new THREE.MeshStandardMaterial({ map: SG2.t, roughness: 1 }), 3.6, 1.9, -1.18, scene, false);
+  [[-6, 1], [6, 2], [0, -5.5], [-5, -3.5]].forEach(([x, z]) => { add(new THREE.CylinderGeometry(.15, .2, .8, 10), 0xa0522d, x, .4, z); add(new THREE.SphereGeometry(.7, 16, 12), 0x5fd38d, x, 1.2, z); });
+  const peeps = [0xff6b6b, 0xffd93d, 0x6bcb77].map((c, i) => { const g = new THREE.Group(); scene.add(g); add(new THREE.CylinderGeometry(.22, .26, .7, 16), c, 0, .45, 0, g); add(new THREE.SphereGeometry(.22, 16, 12), 0xf0c09a, 0, 1.0, 0, g); g.scale.setScalar(1.5);
+    const tag = label(K, '−1 cliente', { bg: '#ff3b3b', col: '#fff', w: 520, h: 150, f: '700 66px Fredoka' }); return { g, tag, i }; });
+  const top = label(K, '💬 27 sin contestar', { bg: '#fff', w: 900, h: 170, f: '700 72px Fredoka' });
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 100); const fr = 9; cam.left = -fr * W / H; cam.right = fr * W / H; cam.top = fr; cam.bottom = -fr; cam.updateProjectionMatrix();
+  return { scene, cam, update(t) {
+    const lt = t - 7.75; const ang = .35 + lt * .08; cam.position.set(Math.sin(ang) * 20, 15, Math.cos(ang) * 20); cam.lookAt(.4, 1.6, -.8); cam.zoom = lerp(1.0, 1.2, ease(lt / 4)); cam.updateProjectionMatrix();
+    popIn(top, lt, .3, .4, 1); top.position.set(-2.6, 5.2 + Math.sin(lt * 3) * .1, -1.6); top.quaternion.copy(cam.quaternion);
+    peeps.forEach(p => { const go = ease(prog(lt, 1.3 + p.i * .6, 1.4)); const x0 = -3.4 + p.i * .8, z0 = .8; p.g.position.set(lerp(x0, 3.0 + p.i * .5, go), Math.abs(Math.sin(lt * 9 + p.i)) * .12 * (go > 0 && go < 1), lerp(z0, 0.0 + p.i * .5, go)); p.g.rotation.y = go > 0 ? Math.PI / 2 : 0;
+      const k = popIn(p.tag, lt, 1.3 + p.i * .6, .35, .9); p.tag.position.copy(p.g.position).add(new THREE.Vector3(0, 2.6, 0)); p.tag.quaternion.copy(cam.quaternion); });
+  } };
+}
+
+// MUNDO C — Cómic pop: "no tengo ocho manos" y el precio
+function worldPop() {
+  const scene = new THREE.Scene(); const K = Object.assign(mk(scene, 'toon'), { scene }); const { add } = K;
+  const BG = ctex(1080, 1920); scene.background = BG.t;
+  scene.add(new THREE.AmbientLight(0xffffff, .55)); const s = new THREE.DirectionalLight(0xffffff, .9); s.position.set(3, 6, 8); scene.add(s);
+  const rosa = person(K, Object.assign({}, ROSA, { flat: true })); scene.add(rosa.g); outline(rosa.g, .06);
+  const extra = []; for (let i = 0; i < 6; i++) { const p = new THREE.Group(); p.position.set(0, 2.7, -.1); rosa.g.add(p); const sk = K.M(ROSA.skin);
+    add(new THREE.CylinderGeometry(.18, .16, 1.25, 12), sk, 0, -.62, 0, p); add(new THREE.SphereGeometry(.25, 12, 10), sk, 0, -1.3, 0, p); const f = i % 2 ? flower(K, FC[i % 5], p, 0, -1.5, .2, 1.3) : bouquet(K, p, 0, -1.55, .2, .7); extra.push(p); }
+  outline(rosa.g, .04);
+  const beto = person(K, Object.assign({}, BETO, { flat: true })); scene.add(beto.g); outline(beto.g, .06);
+  const t8 = label(K, '¿8 MANOS? 😵', { bg: '#fff', w: 760, h: 190, f: '700 96px Fredoka', col: '#e63946' });
+  const price = label(K, '$2,499', { bg: '#fff', w: 820, h: 300, f: '700 210px Fredoka', col: '#e63946', r: 60 });
+  const h24 = label(K, '24/7 ⏰', { bg: '#ffe600', w: 480, h: 190, f: '700 100px Fredoka' });
+  const bot = label(K, '🤖 Chatbot WhatsApp', { bg: '#25d366', col: '#fff', w: 860, h: 170, f: '700 72px Fredoka' });
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+  return { scene, cam, update(t) {
+    const A = t < 20; rays(BG.c, t, A ? '#ffe600' : '#2ee6a6', A ? '#ffb800' : '#14c98b'); BG.t.needsUpdate = true;
+    rosa.g.visible = A; beto.g.visible = !A; [t8].forEach(m => m.visible = A); [price, h24, bot].forEach(m => m.visible = !A);
+    if (A) { const lt = t - 11.85; pose(rosa, t, { shock: .4, sad: .3 }, talking(t, 'R'));
+      const k = ease(prog(t, 12.55, .5)); extra.forEach((p, i) => { p.visible = k > .02; p.rotation.z = (i < 3 ? -1 : 1) * (.7 + (i % 3) * .55) * k + Math.sin(t * 8 + i) * .25; p.rotation.x = Math.sin(t * 6 + i * 2) * .3; p.scale.setScalar(Math.max(.01, k)); });
+      popIn(t8, t, 12.6, .4, 1); t8.position.set(0, 7.6, .5); t8.rotation.z = Math.sin(t * 5) * .06;
+      cam.position.set(Math.sin(lt * .4) * 1.5, 4.2, 15.5 - lt * .5); cam.lookAt(0, 4.0, 0); }
+    else { const lt = t - 26.9; pose(beto, t, { point: t < 29.9 ? ease(prog(lt, .2, .3)) : 0, thumbs: t > 29.9 ? 1 : 0, look: .2 }, talking(t, 'B'));
+      beto.g.position.set(-1.3, 0, 0); beto.g.rotation.y = .4;
+      popIn(bot, lt, .1, .4, .95); bot.position.set(.6, 8.2, .3);
+      popIn(price, t, 27.55, .45, .85); price.position.set(.9, 6.4 + Math.sin(t * 3) * .1, .6); price.rotation.z = -.06 + Math.sin(t * 4) * .03;
+      popIn(h24, lt, .4, .4, 1); h24.position.set(1.9, 4.6, .8); h24.rotation.z = .1;
+      cam.position.set(0, 5.0, 17.5); cam.lookAt(0, 5.0, 0); }
+  } };
+}
+
+// MUNDO D — Holograma: el chatbot contesta, manda catálogo y toma pedidos
+function worldHolo() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x020814); scene.fog = new THREE.Fog(0x020814, 12, 40); const K = Object.assign(mk(scene, 'holo'), { scene }); const { add } = K;
+  const grid = new THREE.GridHelper(60, 60, 0x00e5ff, 0x0a3a66); scene.add(grid);
+  const beto = person(K, BETO); beto.g.position.set(-1.9, 0, 1.5); beto.baseRotY = .5; scene.add(beto.g);
+  const orb = []; for (let i = 0; i < 10; i++) { const f = flower(K, i % 2 ? 0x00e5ff : 0xff2e88, scene, 0, 0, 0, 1.6); f.userData = { a: i / 10 * Math.PI * 2, y: 1 + (i % 5) * 1.4 }; orb.push(f); }
+  const panel = new THREE.Group(); panel.position.set(1.1, 4.4, 0); panel.rotation.y = -.18; scene.add(panel);
+  const PG = ctex(800, 1300); add(new THREE.PlaneGeometry(3.6, 5.85), new THREE.MeshBasicMaterial({ map: PG.t, transparent: true, toneMapped: false, depthWrite: false }), 0, 0, 0, panel, false);
+  panel.add(new THREE.Mesh(new THREE.BoxGeometry(3.8, 6.05, .1), new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true })));
+  const MS = [['in', 'Hola, ¿tienen rosas? 🌹', 16.2], ['bot', '🤖 ¡Hola! Sí. Mira', 17.9], ['bot', 'nuestro catálogo 👇', 18.3], ['cat', '', 19.4], ['in', 'Quiero el ramo de rosas', 20.2], ['bot', '✅ ¡Pedido tomado!', 20.9]];
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+  return { scene, cam, update(t) {
+    const lt = t - 15.7; pose(beto, t, { point: ease(prog(lt, .3, .4)) }, talking(t, 'B'));
+    beto.g.traverse(o => { if (o.material && o.material.opacity !== undefined) o.material.opacity = .6 + .3 * Math.sin(t * 9 + o.id); });
+    cam.position.set(Math.sin(lt * .18) * 2 + .2, 4.5, 17.5 - lt * .3); cam.lookAt(.2, 4.5, 0);
+    orb.forEach((f, i) => { const u = f.userData, a = u.a + lt * .7; f.position.set(Math.cos(a) * 5.5, u.y + Math.sin(lt * 2 + i) * .2, Math.sin(a) * 5.5 - 1); f.rotation.y = a; });
+    const c = PG.c; c.clearRect(0, 0, 800, 1300); c.strokeStyle = '#00e5ff'; c.lineWidth = 4;
+    rr(c, 20, 20, 760, 100, 20); c.fillStyle = '#00e5ff22'; c.fill(); c.stroke(); txt(c, 'Florería Doña Rosa  · en línea', 50, 72, '700 38px Inter', '#bff8ff');
+    let y = 160; MS.forEach(([k, m, at]) => { const a = ease(prog(t, at, .3)); if (a <= 0) return; c.globalAlpha = a;
+      if (k === 'cat') { [0, 1, 2].forEach(j => { rr(c, 30 + j * 250, y, 230, 250, 20); c.fillStyle = '#ff2e8833'; c.fill(); c.strokeStyle = '#ff2e88'; c.stroke(); txt(c, ['🌹', '🌻', '💐'][j], 145 + j * 250, y + 90, '80px serif', '#fff', 'center'); txt(c, ['Rosas', 'Girasoles', 'Arreglo'][j], 145 + j * 250, y + 195, '700 32px Inter', '#fff', 'center'); }); c.strokeStyle = '#00e5ff'; y += 280; }
+      else { const me = k === 'in'; c.font = '700 40px Inter'; const w = Math.min(700, c.measureText(m).width + 60); const x = me ? 40 : 760 - w; rr(c, x, y, w, 100, 26); c.fillStyle = me ? '#ffffff22' : '#25d36655'; c.fill(); c.strokeStyle = me ? '#bff8ff' : '#25d366'; c.stroke(); txt(c, m, x + 30, y + 52, '700 40px Inter', '#fff'); c.strokeStyle = '#00e5ff'; y += 125; }
+      c.globalAlpha = 1; });
+    PG.t.needsUpdate = true; grid.position.z = (lt * 2) % 1;
+  } };
+}
+
+// MUNDO E — Neón nocturno: once de la noche, Rosa duerme y el bot contesta
+function worldNeon() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0420); scene.fog = new THREE.Fog(0x0a0420, 10, 40); const K = Object.assign(mk(scene, 'neon'), { scene }); const { add } = K;
+  scene.add(new THREE.HemisphereLight(0x6a4cff, 0x110022, .6));
+  const pink = new THREE.PointLight(0xff2e88, 2.2, 18); pink.position.set(-3, 4, 3); scene.add(pink); const cyan = new THREE.PointLight(0x00e5ff, 2, 18); cyan.position.set(4, 3, 2); scene.add(cyan);
+  const fl = add(new THREE.PlaneGeometry(90, 90), new THREE.MeshStandardMaterial({ color: 0x120a2a, roughness: .2, metalness: .6 }), 0, 0, 0, scene, false); fl.rotation.x = -Math.PI / 2;
+  for (let i = 0; i < 18; i++) { const h = 4 + (i * 37 % 9), x = -14 + i * 1.7, z = -6 - (i % 3) * 2.5;
+    add(new THREE.BoxGeometry(1.5, h, 1.5), new THREE.MeshStandardMaterial({ color: 0x1b1240, roughness: .7 }), x, h / 2, z, scene, false);
+    for (let r = 0; r < h - 1; r += 1.1) for (let c = -1; c <= 1; c += 2) if ((i * 7 + r * 3 + c) % 5 === 0) add(new THREE.PlaneGeometry(.3, .4), new THREE.MeshBasicMaterial({ color: 0xffc94d }), x + c * .35, r + 1, z + .76, scene, false); }
+  add(new THREE.SphereGeometry(1.2, 32, 20), new THREE.MeshBasicMaterial({ color: 0xfff3c4 }), -4.5, 10, -8, scene, false);
+  const N = ctex(900, 300); STATIC.push(() => { const c = N.c; c.clearRect(0, 0, 900, 300); c.shadowColor = '#ff2e88'; c.shadowBlur = 40; txt(c, '🕚 11:00 PM', 450, 150, '700 140px Fredoka', '#ffc2e0', 'center'); N.t.needsUpdate = true; });
+  add(new THREE.PlaneGeometry(3.6, 1.2), new THREE.MeshBasicMaterial({ map: N.t, transparent: true }), -1.2, 7.4, -3, scene, false);
+  const rosa = person(K, ROSA); scene.add(rosa.g); rosa.g.position.set(-1.3, 0, 0);
+  const zz = [0, 1, 2].map(i => label(K, 'Z', { bg: '#7b2cff', col: '#fff', w: 200, h: 200, f: '700 130px Fredoka', r: 100 }));
+  const PH = ctex(540, 1000);
+  const big = add(new THREE.PlaneGeometry(2.9, 5.37), new THREE.MeshBasicMaterial({ map: PH.t, toneMapped: false, transparent: true }), 0, 0, 0, scene, false);
+  const bigF = new THREE.Mesh(new THREE.PlaneGeometry(3.05, 5.52), new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: .5 })); scene.add(bigF);
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+  return { scene, cam, update(t) {
+    const lt = t - 21.7, sl = t > 23.9 ? 1 : 0; pose(rosa, t, { phone: sl ? 0 : 1, shock: sl ? 0 : .5, sleep: sl, sad: sl * .5 }, talking(t, 'R'));
+    cam.position.set(.1 + Math.sin(lt * .3) * .3, 4.2, 15.5 - lt * .25); cam.lookAt(.1, 4.0, 0);
+    const kb = back(prog(lt, .3, .6)); big.visible = bigF.visible = kb > .02; [big, bigF].forEach((m, i) => { m.scale.setScalar(Math.max(.01, kb) * .7); m.position.set(1.25, 4.0 + Math.sin(t * 2) * .08, .6 - i * .02); m.rotation.y = -.15; });
+    zz.forEach((z, i) => { const k = (t - 24.1 - i * .5); z.visible = k > 0; if (k > 0) { const ph = k % 1.5; z.position.set(-.5 + ph * .6, 6.2 + ph * 1.2, .5); z.scale.setScalar(.4 + ph * .3); z.material.opacity = 1 - ph / 1.5; } });
+    pink.intensity = 2 + Math.sin(t * 5) * .4;
+    const c = PH.c; c.fillStyle = '#0b141a'; c.fillRect(0, 0, 540, 1000); c.fillStyle = '#202c33'; c.fillRect(0, 0, 540, 110); txt(c, 'Florería Doña Rosa', 30, 58, '700 34px Inter', '#e9edef');
+    const b = (s, at, me, y, col) => { const k = back(prog(t, at, .3)); if (k <= 0) return; c.save(); c.translate(me ? 30 : 510, y); c.scale(k, k); c.font = '600 30px Inter'; const w = Math.min(470, c.measureText(s).width + 44); rr(c, me ? 0 : -w, 0, w, 96, 22); c.fillStyle = col; c.fill(); txt(c, s, me ? 22 : -w + 22, 48, '600 30px Inter', '#e9edef'); c.restore(); };
+    b('11:02 pm', 22.1, true, 150, '#202c33'); b('¿Hacen envíos mañana? 🌹', 22.3, true, 270, '#202c33');
+    b('🤖 ¡Sí! Aquí el catálogo', 24.3, false, 400, '#005c4b'); b('¿Qué arreglo te gusta? 💐', 24.8, false, 520, '#005c4b');
+    const k3 = back(prog(t, 25.3, .4)); if (k3 > 0) { c.save(); c.translate(270, 790); c.scale(k3, k3); rr(c, -220, -110, 440, 220, 40); c.fillStyle = '#25d366'; c.fill(); txt(c, '24/7', 0, -20, '700 110px Fredoka', '#0b141a', 'center'); txt(c, 'contesta solito', 0, 70, '700 34px Inter', '#0b141a', 'center'); c.restore(); }
+    PH.t.needsUpdate = true;
+  } };
+}
+
+const WS = worldShop(), WC = worldClay(), WP = worldPop(), WH = worldHolo(), WN = worldNeon();
+motorRun([[0, WS], [7.75, WC], [11.85, WP], [15.7, WH], [21.7, WN], [26.9, WP], [31.0, WS], [END, null]], WS);
+</script></body></html>
