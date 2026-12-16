@@ -35,24 +35,24 @@ Llamadas: 55 6780 7245 · WhatsApp (solo mensajes): 55 7401 7001.
 | 27 | Woodward Group | Edomex | comercializacion@woodwardgroup.com.mx | 2026-12-15 | — | rebotó |
 | 28 | iVoy | Edomex | contacto@ivoy.mx | 2026-12-15 | — | rebotó |
 | 29 | A3V Logistics Group | Querétaro | k.mercado@a3vlogistics.com | 2026-12-16 | — | enviado |
-| 30 | Corporativo SCM | Edomex | comercial.va@cscm.com.mx | 2026-12-16 | — | enviado |
+| 30 | Corporativo SCM | Edomex | comercial.va@cscm.com.mx | 2026-12-16 | — | rebotó |
 | 31 | FR Transferro Logistics | Querétaro | contacto@frtransferro.com.mx | 2026-12-16 | — | enviado |
 | 32 | Fryslan | Querétaro | oscar@fryslan.mx | 2026-12-16 | — | enviado |
 | 33 | Full Charge Puebla | Puebla | impulsologistico2021puebla@gmail.com | 2026-12-16 | — | enviado |
-| 34 | Fénix Marketing & Logistics | CDMX | s.magdaleno@fenixamt.com | 2026-12-16 | — | enviado |
-| 35 | Grúas y Soluciones Logísticas Salas | Querétaro | contacto@solucioneslogisticassalas.com | 2026-12-16 | — | enviado |
+| 34 | Fénix Marketing & Logistics | CDMX | s.magdaleno@fenixamt.com | 2026-12-16 | — | rebotó |
+| 35 | Grúas y Soluciones Logísticas Salas | Querétaro | contacto@solucioneslogisticassalas.com | 2026-12-16 | — | rebotó |
 | 36 | In Control Sistemas | Edomex | plopez@incontrolmx.com | 2026-12-16 | — | enviado |
 | 37 | Kristall Logistics | Puebla | info@kristall-logistics.com | 2026-12-16 | — | enviado |
 | 38 | Logística Dinorín | Querétaro | administracion@logisticadinorin.com | 2026-12-16 | — | enviado |
-| 39 | Moving-Pack | Puebla | contacto@moving-pack.com | 2026-12-16 | — | enviado |
-| 40 | Pak Mail | CDMX | contacto@pakmail.com.mx | 2026-12-16 | — | enviado |
+| 39 | Moving-Pack | Puebla | contacto@moving-pack.com | 2026-12-16 | — | rebotó |
+| 40 | Pak Mail | CDMX | contacto@pakmail.com.mx | 2026-12-16 | — | rebotó |
 | 41 | Pak2go / 2Go Logistics | Puebla | info@pak2go.com | 2026-12-16 | — | enviado |
-| 42 | Redpack | CDMX | entregascedimnorte@redpack.com.mx | 2026-12-16 | — | enviado |
+| 42 | Redpack | CDMX | entregascedimnorte@redpack.com.mx | 2026-12-16 | — | rebotó |
 | 43 | Rápidos Sotres | Puebla | cotizaciones@tsotres.com | 2026-12-16 | — | enviado |
 | 44 | Servicios Integrales y Desarrollo GMG (SID) | Querétaro | informes@sid.com.mx | 2026-12-16 | — | enviado |
 | 45 | Soluciones Logísticas 3PL | Querétaro | oaguilar@solucioneslogisticas3pl.com | 2026-12-16 | — | enviado |
-| 46 | Summa Logistik | Querétaro | pamela@summalogistik.com | 2026-12-16 | — | enviado |
+| 46 | Summa Logistik | Querétaro | pamela@summalogistik.com | 2026-12-16 | — | rebotó |
 | 47 | Transportes BJM | Querétaro | transportesbjm@hotmail.com | 2026-12-16 | — | enviado |
-| 48 | Transportes JIOSA | Puebla | jose.perez@jiosa.com.mx | 2026-12-16 | — | enviado |
-| 49 | Tu Envío Sale (Bajío) | Querétaro | supervisor_bajio@tuenviosale.com.mx | 2026-12-16 | — | enviado |
+| 48 | Transportes JIOSA | Puebla | jose.perez@jiosa.com.mx | 2026-12-16 | — | rebotó |
+| 49 | Tu Envío Sale (Bajío) | Querétaro | supervisor_bajio@tuenviosale.com.mx | 2026-12-16 | — | rebotó |
 | 50 | Warehouse and Storage Systems | Querétaro | warehouserdg@hotmail.com | 2026-12-16 | — | enviado |

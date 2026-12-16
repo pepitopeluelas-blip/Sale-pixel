@@ -92,7 +92,9 @@ def main():
                 print(c, 'seguimiento', e['empresa'], to, flush=True); json.dump(est, open(ef, 'w'), ensure_ascii=False, indent=1); time.sleep(8)
     elif cmd == 'rebotes':
         c, d = req(tok, '/folders/INBOX/messages?limit=25')
-        doms = {to.split('@')[1]: to for to in est}
+        GEN = {'gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'yahoo.com.mx', 'live.com', 'icloud.com', 'prodigy.net.mx'}
+        doms = {to.split('@')[1]: to for to in est if to.split('@')[1] not in GEN}
+        doms.update({to: to for to in est})
         for m in d.get('data', []):
             f = m['from']['address'].lower(); subj = m.get('subject') or ''
             if re.search(r'mailer-daemon|postmaster', f) or re.search(r'Undeliver|Delivery Status|Returned to Sender', subj, re.I):
@@ -101,8 +103,8 @@ def main():
                 for to in est:
                     if to in src.lower() and est[to]['estado'] == 'enviado':
                         est[to]['estado'] = 'rebotó'; print('REBOTE', est[to]['empresa'], to)
-            elif f.split('@')[-1] in doms and est[doms[f.split('@')[-1]]]['estado'] == 'enviado':
-                to = doms[f.split('@')[-1]]; est[to]['estado'] = 'respondió'; print('RESPUESTA', est[to]['empresa'], f, subj)
+            elif (doms.get(f) or doms.get(f.split('@')[-1])) and est[doms.get(f) or doms[f.split('@')[-1]]]['estado'] == 'enviado':
+                to = doms.get(f) or doms[f.split('@')[-1]]; est[to]['estado'] = 'respondió'; print('RESPUESTA', est[to]['empresa'], f, subj)
         json.dump(est, open(ef, 'w'), ensure_ascii=False, indent=1)
     elif cmd == 'tabla':
         t = '# Camionetas 1.5 t: empresas contactadas\n\nCorreos enviados desde contacto@safepixels.com.mx (remitente "Safe Pixel") con `enviar.py`.\nFuente: correos públicos de directorios (dirind.com) y sitios web de las empresas.\nLlamadas: 55 6780 7245 · WhatsApp (solo mensajes): 55 7401 7001.\n\n| # | Empresa | Zona | Correo | 1er correo | Seguimiento | Estado |\n|---|---|---|---|---|---|---|\n'
