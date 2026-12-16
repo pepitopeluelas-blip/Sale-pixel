@@ -27,13 +27,13 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#111;font-family
 <div class="brand"><i></i>SAFE PIXEL</div><div class="tag">HISTORIA DE EJEMPLO</div>
 <div id="who"></div><div id="kara"></div>
 <canvas id="wipe" width="1080" height="1920"></canvas>
-<div class="end" id="end"><div class="lo"></div><div class="q">¿Te escriben y no<br>alcanzas a contestar?</div><h2>Chatbot WhatsApp<b>$2,499</b></h2><div class="s">Contesta 24/7 · Manda tu menú · Toma pedidos</div>
+<div class="end" id="end"><div class="lo"></div><div class="q">¿Te escriben y no<br>alcanzas a contestar?</div><h2>Chatbot de WhatsApp<b style="font-size:130px;margin-top:10px">¡Cotiza ahora!</b></h2><div class="s">Contesta 24/7 · Manda tu menú · Toma pedidos</div>
  <span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>55 6780 7245</span></div>
 </div>
 <script src="../three.min.js"></script><script src="../logo-data.js"></script><script src="floreria-timeline.js"></script><script src="motor.js"></script>
 <script>
 // Historia de ejemplo: Florería Doña Rosa (Lupita) y su sobrino Beto (ChepeTuber) · Chatbot de WhatsApp $2,499
-window.SPK = { R: ['DOÑA ROSA', '#ff6fb5'], B: ['BETO', '#3fd0ff'] }; window.END = 40.0;
+window.SPK = { R: ['DOÑA ROSA', '#ff6fb5'], B: ['BETO', '#3fd0ff'] }; window.END = 36.8; window.CUT = [26.825, 3.2];
 const ROSA = { skin: 0xd9a07a, shirt: 0xff5fa2, pants: 0x4b2e83, hair: 0x5b3a29, bun: true, lashes: true, earrings: true, lips: 0xc2185b, nose: 0xe39a72, glasses: true, apron: ['FLORERÍA', 'DOÑA ROSA'], apronColor: '#2e9e5b' };
 const BETO = { skin: 0xc68a5a, shirt: 0x1fb6ff, pants: 0x22304a, hair: 0x1a1a1a, cap: 0xff3b3b };
 const FC = [0xff2e63, 0xffd21f, 0xff6fb5, 0xff8c1a, 0xb26bff];
@@ -202,5 +202,5 @@ function worldNeon() {
 }
 
 const WS = worldShop(), WC = worldClay(), WP = worldPop(), WH = worldHolo(), WN = worldNeon();
-motorRun([[0, WS], [7.75, WC], [11.85, WP], [15.7, WH], [21.7, WN], [26.9, WP], [31.0, WS], [END, null]], WS);
+motorRun([[0, WS], [7.75, WC], [11.85, WP], [15.7, WH], [21.7, WN], [31.0, WS], [VT(END), null]], WS);
 </script></body></html>

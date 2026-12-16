@@ -22,7 +22,9 @@ function karaoke(t) {
     who.innerHTML = i < 0 || hide ? '' : `<span style="background:${SPK[CH[i].s][1]}">${SPK[CH[i].s][0]}</span>`; lastC = key; }
   if (i >= 0 && !hide) [...kara.children].forEach((s, k) => { const on = t >= CH[i].w[k][1] && t < CH[i].w[k][2] + .06; s.classList.toggle('on', on); s.style.color = on ? SPK[CH[i].s][1] : ''; });
 }
-const talking = (t, s) => TL.some(l => l.s === s && l.w.some(w => t >= w[1] && t < w[2]));
+// window.CUT = [segundo, duración]: tramo recortado del audio; las escenas lo saltan (los mundos usan tiempo visual)
+let RT = 0; const VT = t => window.CUT && t >= CUT[0] ? t + CUT[1] : t;
+const talking = (t, s) => TL.some(l => l.s === s && l.w.some(w => RT >= w[1] && RT < w[2]));
 // ---------- Render ----------
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.outputEncoding = THREE.sRGBEncoding;
@@ -114,10 +116,10 @@ function motorRun(SCN, last) {
     wipeC.fillStyle = ['#ffd21f', '#ff2e88', '#2ee6a6', '#7b2cff', '#00e5ff', '#ff6b35', '#ffd21f'][i % 7]; wipeC.beginPath(); wipeC.arc(540, 960, k * 1300, 0, 7); wipeC.fill(); } } };
   window.seek = t => {
     if (!staticDone) { STATIC.forEach(f => f()); staticDone = document.fonts.check('700 40px Fredoka'); }
-    karaoke(t); wipe(t);
+    RT = t; karaoke(t); const rt = t; t = VT(t); wipe(t);
     let i = 0; while (i < SCN.length - 1 && t >= SCN[i + 1][0]) i++;
-    const w = SCN[i][1] || last; const tt = SCN[i][1] ? t : END - .05; w.update(tt); renderer.render(w.scene, w.cam);
-    const el = document.getElementById('end'); el.style.opacity = ease(prog(t, END, .45)); el.style.transform = `scale(${.92 + .08 * back(prog(t, END, .6))})`;
+    const w = SCN[i][1] || last; const tt = SCN[i][1] ? t : VT(END - .05); w.update(tt); renderer.render(w.scene, w.cam);
+    const el = document.getElementById('end'); el.style.opacity = ease(prog(rt, END, .45)); el.style.transform = `scale(${.92 + .08 * back(prog(rt, END, .6))})`;
   };
   const go = () => window.seek(0); if (logo.complete) go(); else logo.onload = go;
 }
