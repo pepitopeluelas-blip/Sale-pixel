@@ -1,41 +1,36 @@
 # Camionetas 1.5 t: empresas contactadas
 
-Correo de presentación enviado el 16-dic-2026 desde contacto@safepixels.com.mx (remitente "Safe Pixel").
-Asunto: *Proveedor de transporte: 4 camionetas 1.5 t caja seca con operador*.
-Fuente de los contactos: correos públicos del directorio dirind.com (logística y paquetería, Valle de México).
+Correos enviados desde contacto@safepixels.com.mx (remitente "Safe Pixel") con `enviar.py`.
+Fuente: correos públicos de directorios (dirind.com) y sitios web de las empresas.
+Llamadas: 55 6780 7245 · WhatsApp (solo mensajes): 55 7401 7001.
 
-| # | Empresa | Zona | Correo | Respuesta |
-|---|---|---|---|---|
-| 1 | Transportadora Nacional | Tultitlán | comercial@tnagloballogistics.com | — |
-| 2 | Gersa Logistics | Tultitlán | info@gersalogistics.com.mx | — |
-| 3 | One Paquetería | Tultitlán | info@onepaqueteria.com | — |
-| 4 | In Control Sistemas | Tultitlán | ventas@incontrolmx.com | — |
-| 5 | Woodward Group | Tultitlán | comercializacion@woodwardgroup.com.mx | — |
-| 6 | AW Logística | Tultepec | atencionaclientes@awlogistica.com | — |
-| 7 | ABC Logística | Tepotzotlán | comercial@abclogistica.mx | — |
-| 8 | Logam | Tepotzotlán | contacto@logammx.mx | — |
-| 9 | Corporativo SCM | Cuautitlán Izcalli | adquisiciones@cscm.com.mx | — |
-| 10 | Onest Logistics | Cuautitlán Izcalli | servicioalcliente@grupoonest.com | — |
-| 11 | PROVA | Cuautitlán Izcalli | ventas@prova-mexico.com | — |
-| 12 | Boxility | Tlalnepantla | servicios.integrales@boxlity.com | — |
-| 13 | Nodocorp | Tlalnepantla | yoteayudo@nodocorp.com | — |
-| 14 | Intermerk | Naucalpan | servicioalcliente@intermerk.com.mx | — |
-| 15 | Mensajería SIME | Ecatepec | jlramirez@mpsime.com | — |
-| 16 | Rabbit Mensajería | Nezahualcóyotl | ventas@rabbitmensajeria.com.mx | — |
-| 17 | Operadora Logística Río Valle | Azcapotzalco | daniel.riovalle@olr.com.mx | — |
-| 18 | iVoy | Azcapotzalco | contacto@ivoy.mx | — |
-| 19 | Redpack | Azcapotzalco | mex10@redpack.com.mx | — |
-| 20 | Logmart | Azcapotzalco | israel.alonso@logmart.com.mx | — |
-| 21 | GT Logistics | Azcapotzalco | info@corporaciongtl.com | — |
-| 22 | Fénix Marketing & Logistics | Azcapotzalco | informes@fenixamt.com | — |
-| 23 | Argo Distribución y Almacenaje | Iztapalapa | vgomez@argomex.com | — |
-| 24 | EM-PACK | Iztapalapa | servicioaclientes@empack.com.mx | — |
-| 25 | HI Logistic | Iztacalco | contacto@hi-logistic.com | — |
-| 26 | PQ Logistics | Álvaro Obregón | jortizmn@pqlogistics.com | — |
-| 27 | Pak Mail | Miguel Hidalgo | pakmailcorporativo@pakmail.com.mx | — |
-| 28 | Grupo Castores | León / CDMX | castores@castores.com.mx | — |
-
-## Seguimiento
-- Revisar respuestas en contacto@ (la revisión cada ~3 h las reporta).
-- Si en 5-7 días no hay respuesta, llamar a los teléfonos del directorio (prioridad: Tultitlán, Tepotzotlán, Cuautitlán).
-- Tener listos: tarjetas de circulación, pólizas, constancia de situación fiscal, licencias de operadores y fotos de las unidades.
+| # | Empresa | Zona | Correo | 1er correo | Seguimiento | Estado |
+|---|---|---|---|---|---|---|
+| 1 | ABC Logística | Edomex | comercial@abclogistica.mx | 2026-12-15 | — | enviado |
+| 2 | AW Logística | Edomex | atencionaclientes@awlogistica.com | 2026-12-15 | — | enviado |
+| 3 | Argo Distribución y Almacenaje | Edomex | vgomez@argomex.com | 2026-12-15 | — | enviado |
+| 4 | Boxility | Edomex | servicios.integrales@boxlity.com | 2026-12-15 | — | enviado |
+| 5 | Corporativo SCM | Edomex | adquisiciones@cscm.com.mx | 2026-12-15 | — | rebotó |
+| 6 | EM-PACK | Edomex | servicioaclientes@empack.com.mx | 2026-12-15 | — | enviado |
+| 7 | Fénix Marketing & Logistics | Edomex | informes@fenixamt.com | 2026-12-15 | — | rebotó |
+| 8 | GT Logistics | Edomex | info@corporaciongtl.com | 2026-12-15 | — | enviado |
+| 9 | Gersa Logistics | Edomex | info@gersalogistics.com.mx | 2026-12-15 | — | enviado |
+| 10 | Grupo Castores | Edomex | castores@castores.com.mx | 2026-12-15 | — | enviado |
+| 11 | HI Logistic | Edomex | contacto@hi-logistic.com | 2026-12-15 | — | enviado |
+| 12 | In Control Sistemas | Edomex | ventas@incontrolmx.com | 2026-12-15 | — | enviado |
+| 13 | Intermerk | Edomex | servicioalcliente@intermerk.com.mx | 2026-12-15 | — | rebotó |
+| 14 | Logam | Edomex | contacto@logammx.mx | 2026-12-15 | — | enviado |
+| 15 | Logmart | Edomex | israel.alonso@logmart.com.mx | 2026-12-15 | — | enviado |
+| 16 | Mensajería SIME | Edomex | jlramirez@mpsime.com | 2026-12-15 | — | rebotó |
+| 17 | Nodocorp | Edomex | yoteayudo@nodocorp.com | 2026-12-15 | — | enviado |
+| 18 | One Paquetería | Edomex | info@onepaqueteria.com | 2026-12-15 | — | enviado |
+| 19 | Onest Logistics | Edomex | servicioalcliente@grupoonest.com | 2026-12-15 | — | enviado |
+| 20 | Operadora Logística Río Valle | Edomex | daniel.riovalle@olr.com.mx | 2026-12-15 | — | enviado |
+| 21 | PQ Logistics | Edomex | jortizmn@pqlogistics.com | 2026-12-15 | — | enviado |
+| 22 | PROVA | Edomex | ventas@prova-mexico.com | 2026-12-15 | — | enviado |
+| 23 | Pak Mail | Edomex | pakmailcorporativo@pakmail.com.mx | 2026-12-15 | — | rebotó |
+| 24 | Rabbit Mensajería | Edomex | ventas@rabbitmensajeria.com.mx | 2026-12-15 | — | rebotó |
+| 25 | Redpack | Edomex | mex10@redpack.com.mx | 2026-12-15 | — | rebotó |
+| 26 | Transportadora Nacional | Edomex | comercial@tnagloballogistics.com | 2026-12-15 | — | enviado |
+| 27 | Woodward Group | Edomex | comercializacion@woodwardgroup.com.mx | 2026-12-15 | — | rebotó |
+| 28 | iVoy | Edomex | contacto@ivoy.mx | 2026-12-15 | — | enviado |
