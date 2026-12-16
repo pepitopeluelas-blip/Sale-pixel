@@ -59,6 +59,13 @@ def a_html(t):
     return '<div style="font-family:Arial,sans-serif;font-size:14px;color:#222">' + ''.join(out) + '</div>'
 
 def enviar(tok, to, asunto, texto):
+    for _ in range(3):
+        c = _enviar(tok, to, asunto, texto)
+        if c != 429: return c
+        time.sleep(90)
+    return c
+
+def _enviar(tok, to, asunto, texto):
     return req(tok, '/send', {'to': [to], 'subject': asunto, 'text': texto, 'html': a_html(texto), 'displayName': 'Safe Pixel'}, 'POST')[0]
 
 hoy = lambda: datetime.date.today().isoformat()
@@ -74,7 +81,7 @@ def main():
             z = f', incluyendo rutas hacia y desde {zona}' if zona and zona not in ('CDMX', 'Edomex') else ''
             c = enviar(tok, to, ASUNTO, PRIMERO.format(emp=emp, zona=z))
             est[to] = {'empresa': emp, 'zona': zona, 'enviado': hoy() if c in (200, 202, 204) else None, 'estado': 'enviado' if c in (200, 202, 204) else f'error {c}'}
-            print(c, emp, to, flush=True); json.dump(est, open(ef, 'w'), ensure_ascii=False, indent=1); time.sleep(4)
+            print(c, emp, to, flush=True); json.dump(est, open(ef, 'w'), ensure_ascii=False, indent=1); time.sleep(8)
     elif cmd == 'seguimiento':
         dias = int(sys.argv[4]) if len(sys.argv) > 4 else 1
         lim = (datetime.date.today() - datetime.timedelta(days=dias)).isoformat()
@@ -82,7 +89,7 @@ def main():
             if e['estado'] == 'enviado' and e.get('enviado') and e['enviado'] <= lim and not e.get('seguimiento'):
                 c = enviar(tok, to, 'Seguimiento: ' + ASUNTO, SEGUIMIENTO.format(emp=e['empresa']))
                 if c in (200, 202, 204): e['seguimiento'] = hoy()
-                print(c, 'seguimiento', e['empresa'], to, flush=True); json.dump(est, open(ef, 'w'), ensure_ascii=False, indent=1); time.sleep(4)
+                print(c, 'seguimiento', e['empresa'], to, flush=True); json.dump(est, open(ef, 'w'), ensure_ascii=False, indent=1); time.sleep(8)
     elif cmd == 'rebotes':
         c, d = req(tok, '/folders/INBOX/messages?limit=25')
         doms = {to.split('@')[1]: to for to in est}
