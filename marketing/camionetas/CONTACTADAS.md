@@ -34,25 +34,42 @@ Llamadas: 55 6780 7245 · WhatsApp (solo mensajes): 55 7401 7001.
 | 26 | Transportadora Nacional | Edomex | comercial@tnagloballogistics.com | 2026-12-15 | 2026-12-16 | enviado |
 | 27 | Woodward Group | Edomex | comercializacion@woodwardgroup.com.mx | 2026-12-15 | — | rebotó |
 | 28 | iVoy | Edomex | contacto@ivoy.mx | 2026-12-15 | — | rebotó |
-| 29 | A3V Logistics Group | Querétaro | k.mercado@a3vlogistics.com | 2026-12-16 | — | enviado |
+| 29 | A3V Logistics Group | Querétaro | k.mercado@a3vlogistics.com | 2026-12-16 | 2026-12-17 | enviado |
 | 30 | Corporativo SCM | Edomex | comercial.va@cscm.com.mx | 2026-12-16 | — | rebotó |
-| 31 | FR Transferro Logistics | Querétaro | contacto@frtransferro.com.mx | 2026-12-16 | — | enviado |
-| 32 | Fryslan | Querétaro | oscar@fryslan.mx | 2026-12-16 | — | enviado |
-| 33 | Full Charge Puebla | Puebla | impulsologistico2021puebla@gmail.com | 2026-12-16 | — | enviado |
+| 31 | FR Transferro Logistics | Querétaro | contacto@frtransferro.com.mx | 2026-12-16 | 2026-12-17 | enviado |
+| 32 | Fryslan | Querétaro | oscar@fryslan.mx | 2026-12-16 | 2026-12-17 | enviado |
+| 33 | Full Charge Puebla | Puebla | impulsologistico2021puebla@gmail.com | 2026-12-16 | 2026-12-17 | enviado |
 | 34 | Fénix Marketing & Logistics | CDMX | s.magdaleno@fenixamt.com | 2026-12-16 | — | rebotó |
 | 35 | Grúas y Soluciones Logísticas Salas | Querétaro | contacto@solucioneslogisticassalas.com | 2026-12-16 | — | rebotó |
-| 36 | In Control Sistemas | Edomex | plopez@incontrolmx.com | 2026-12-16 | — | enviado |
-| 37 | Kristall Logistics | Puebla | info@kristall-logistics.com | 2026-12-16 | — | enviado |
-| 38 | Logística Dinorín | Querétaro | administracion@logisticadinorin.com | 2026-12-16 | — | enviado |
+| 36 | In Control Sistemas | Edomex | plopez@incontrolmx.com | 2026-12-16 | — | rebotó |
+| 37 | Kristall Logistics | Puebla | info@kristall-logistics.com | 2026-12-16 | — | rebotó |
+| 38 | Logística Dinorín | Querétaro | administracion@logisticadinorin.com | 2026-12-16 | 2026-12-17 | enviado |
 | 39 | Moving-Pack | Puebla | contacto@moving-pack.com | 2026-12-16 | — | rebotó |
 | 40 | Pak Mail | CDMX | contacto@pakmail.com.mx | 2026-12-16 | — | rebotó |
-| 41 | Pak2go / 2Go Logistics | Puebla | info@pak2go.com | 2026-12-16 | — | enviado |
+| 41 | Pak2go / 2Go Logistics | Puebla | info@pak2go.com | 2026-12-16 | 2026-12-17 | enviado |
 | 42 | Redpack | CDMX | entregascedimnorte@redpack.com.mx | 2026-12-16 | — | rebotó |
-| 43 | Rápidos Sotres | Puebla | cotizaciones@tsotres.com | 2026-12-16 | — | enviado |
-| 44 | Servicios Integrales y Desarrollo GMG (SID) | Querétaro | informes@sid.com.mx | 2026-12-16 | — | enviado |
-| 45 | Soluciones Logísticas 3PL | Querétaro | oaguilar@solucioneslogisticas3pl.com | 2026-12-16 | — | enviado |
+| 43 | Rápidos Sotres | Puebla | cotizaciones@tsotres.com | 2026-12-16 | 2026-12-17 | enviado |
+| 44 | Servicios Integrales y Desarrollo GMG (SID) | Querétaro | informes@sid.com.mx | 2026-12-16 | 2026-12-17 | enviado |
+| 45 | Soluciones Logísticas 3PL | Querétaro | oaguilar@solucioneslogisticas3pl.com | 2026-12-16 | 2026-12-17 | enviado |
 | 46 | Summa Logistik | Querétaro | pamela@summalogistik.com | 2026-12-16 | — | rebotó |
-| 47 | Transportes BJM | Querétaro | transportesbjm@hotmail.com | 2026-12-16 | — | enviado |
+| 47 | Transportes BJM | Querétaro | transportesbjm@hotmail.com | 2026-12-16 | 2026-12-17 | enviado |
 | 48 | Transportes JIOSA | Puebla | jose.perez@jiosa.com.mx | 2026-12-16 | — | rebotó |
 | 49 | Tu Envío Sale (Bajío) | Querétaro | supervisor_bajio@tuenviosale.com.mx | 2026-12-16 | — | rebotó |
-| 50 | Warehouse and Storage Systems | Querétaro | warehouserdg@hotmail.com | 2026-12-16 | — | enviado |
+| 50 | Warehouse and Storage Systems | Querétaro | warehouserdg@hotmail.com | 2026-12-16 | 2026-12-17 | enviado |
+| 51 | Agencia México | CDMX | sergiomendoza@prodigy.net.mx | 2026-12-17 | — | enviado |
+| 52 | Corporativo UNNE | Hidalgo | geovanni.aguilar@unne.com.mx | 2026-12-17 | — | enviado |
+| 53 | Global Logistics | Edomex | contactanos@globalogistics.com.mx | 2026-12-17 | — | enviado |
+| 54 | JACS Solutions | Edomex | ventas@jacs.mx | 2026-12-17 | — | enviado |
+| 55 | Logística ARRI | Edomex | misael.dorantes@logisticaarri.com.mx | 2026-12-17 | — | enviado |
+| 56 | MG Express Mensajería y Paquetería | Bajío | info@expressmg.com.mx | 2026-12-17 | — | enviado |
+| 57 | Manaf Commerce | Toluca | atencion@manaf.com.mx | 2026-12-17 | — | enviado |
+| 58 | Marksman Logistics | Nuevo León | sales@heymarksman.com | 2026-12-17 | — | enviado |
+| 59 | Transporte de Carga Federal Tovec | CDMX | bdiaz@tovec.com | 2026-12-17 | — | enviado |
+| 60 | Transportes Costa a Costa | CDMX | contacto@costacosta.com.mx | 2026-12-17 | — | enviado |
+| 61 | Transportes Industriales del Bajío (TIBSA) | Bajío | jvelasco@tibsa.com.mx | 2026-12-17 | — | enviado |
+| 62 | Transportes Logísticos de Toluca | Toluca | contacto@logisticosdetoluca.com.mx | 2026-12-17 | — | enviado |
+| 63 | Transportes Palomares | Edomex | administracion@transportespalomares.com.mx | 2026-12-17 | — | enviado |
+| 64 | Transportes Tres M | Edomex | contacto@transportestresm.com | 2026-12-17 | — | enviado |
+| 65 | Transportes, Logística y Maquinaria AL | Hidalgo | altran.rentas@outlook.com | 2026-12-17 | — | enviado |
+| 66 | Villamed Logística | Bajío | info@logisticavillamed.com | 2026-12-17 | — | enviado |
+| 67 | Yetcargo | CDMX | contacto@yetcargo.com | 2026-12-17 | — | enviado |
