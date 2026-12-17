@@ -53,3 +53,19 @@ node ../../video/herramientas/render_post.js $PWD/src/posts2.html $PWD/post2 flo
 node ../../video/herramientas/render_post.js $PWD/src/carruseles.html $PWD/carruseles/c p1 p2 p3 p4 p5 p6 p7 g1 g2 g3 g4 g5 g6 g7 m1 m2 m3 m4 m5 m6 m7 s1 s2 s3 s4 s5 s6
 ```
 Videos 3D nuevos: `../../video/historias3d/estilos/floreria.html` y `abarrotes.html`. Comparten el motor `estilos/motor.js`.
+
+## Serie 3 (17-dic-2026) · sin precios · WhatsApp solo mensajes 55 7401 7001
+Fuente: `src/posts3.html`. Renderizar:
+```
+node ../../video/herramientas/render_post.js $PWD/src/posts3.html $PWD/post3 alerta reloj buscan noche bingo google corte proposito
+```
+| Archivo | Formato |
+|---|---|
+| `post3-alerta.png` | Gancho de la serie LA ALERTA (respaldos) |
+| `post3-reloj.png` | Teaser de la serie LA ALERTA (cap. 1) |
+| `post3-buscan.png` | Lista: lo que tu cliente busca antes de ir |
+| `post3-noche.png` | Chat a las 11 pm (chatbot) |
+| `post3-bingo.png` | Bingo para comentar |
+| `post3-google.png` | Antes/después en Google |
+| `post3-corte.png` | “¿Cuánto vendiste hoy?” (punto de venta) |
+| `post3-proposito.png` | Propósitos 2027 del negocio |
