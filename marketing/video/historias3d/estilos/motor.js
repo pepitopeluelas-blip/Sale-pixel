@@ -113,7 +113,7 @@ function crowd(K, n = 6) { const cols = [0x2e86de, 0x27ae60, 0xf39c12, 0x8e44ad,
 function motorRun(SCN, last) {
   const wipeC = document.getElementById('wipe').getContext('2d');
   const wipe = t => { wipeC.clearRect(0, 0, 1080, 1920); for (let i = 1; i < SCN.length - 1; i++) { const d = t - SCN[i][0]; if (d > -.22 && d < .22) { const k = 1 - Math.abs(d) / .22;
-    wipeC.fillStyle = ['#ffd21f', '#ff2e88', '#2ee6a6', '#7b2cff', '#00e5ff', '#ff6b35', '#ffd21f'][i % 7]; wipeC.beginPath(); wipeC.arc(540, 960, k * 1300, 0, 7); wipeC.fill(); } } };
+    wipeC.fillStyle = (window.WIPE || ['#ffd21f', '#ff2e88', '#2ee6a6', '#7b2cff', '#00e5ff', '#ff6b35', '#ffd21f'])[i % (window.WIPE || [0,0,0,0,0,0,0]).length]; wipeC.beginPath(); wipeC.arc(540, 960, k * 1300, 0, 7); wipeC.fill(); } } };
   window.seek = t => {
     if (!staticDone) { STATIC.forEach(f => f()); staticDone = document.fonts.check('700 40px Fredoka'); }
     RT = t; karaoke(t); const rt = t; t = VT(t); wipe(t);

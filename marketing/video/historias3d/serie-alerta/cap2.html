@@ -1,0 +1,47 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>La Alerta · Capítulo 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"></head><body><div class="stage">
+<!-- Serie de ficción "LA ALERTA" (Safe Pixel). Capítulo 2: Respalda lo que importa. Voces ElevenLabs eleven_v4: Dani=Lalo, Lupita=Candela, Don Chuy=Fausto, el chavo=Xaisus -->
+<canvas id="gl" width="1080" height="1920"></canvas><canvas id="fx" width="1080" height="1920"></canvas>
+<div class="brand"><i></i>SAFE PIXEL</div><div class="tag">SERIE DE FICCIÓN</div><div class="cap">LA ALERTA · CAP. 2</div>
+<div id="who"></div><div id="kara"></div>
+<canvas id="wipe" width="1080" height="1920"></canvas>
+<div class="end" id="end"><div class="px"></div><h1>LA ALERTA</h1><div class="ep">Capítulo 2 · Respalda lo que importa</div><div class="co">Continuará…</div>
+ <div class="s">¿Quién era ese chavo?</div><div class="lo"></div><div class="s">Páginas web · Chatbots · Punto de venta</div><span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>55 7401 7001</span></div>
+</div>
+<script src="../three.min.js"></script><script src="../logo-data.js"></script><script src="cap2-timeline.js"></script><script src="../estilos/motor.js"></script><script src="mundo.js"></script>
+<script>
+
+window.SPK = { D: ['DANI', '#ffd21f'], L: ['LUPITA', '#ff6fb5'], C: ['DON CHUY', '#ff9f43'], T: ['EL CHAVO', '#00e5ff'] };
+window.END = TT; window.WIPE = ['#000000', '#c1121f', '#00e5ff'];
+const SU = worldSuper(); const FX = fxLayer();
+SU.st.alert = -99; SU.st.dead = -99; SU.st.msg = 9.7; SU.st.clock = 45 * 60; SU.st.clockAt = 9.7;
+const S = SU, sh = (t, a) => a * (rnd(Math.floor(t * 30)) - .5);
+S.update = t => {
+  S.base(t);
+  const c = S.cam; let p, l;
+  if (t < 4.2) { const k = ease(t / 4.2); p = [lerp(7, 3.5, k), lerp(8, 5.5, k), lerp(16, 12, k)]; l = [-.5, 2.8, -1]; }
+  else if (t < 6.5) { p = [-7.2, 4.6, 8.5]; l = [-3.0, 3.1, -1.6]; }
+  else if (t < 9.7) { p = [3.6, 4.6, 7.6]; l = [1.5, 3.3, -1.4]; }
+  else if (t < 14.7) { const k = ease(prog(t, 9.7, 5)); p = [lerp(2.0, 2.3, k), lerp(2.6, 2.45, k), lerp(5.2, 4.3, k)]; l = [2.4, 2.3, .3]; }
+  else if (t < 23.6) { const k = ease(prog(t, 14.7, 8)); p = [lerp(2.6, 1.8, k), 4.5, lerp(12.8, 11.6, k)]; l = [-2.0, 3.0, 2.7]; }
+  else { const k = ease(prog(t, 23.6, 3)); p = [lerp(1.0, -2.2, k), lerp(4.5, 4.2, k), lerp(11, 6.6, k)]; l = [lerp(-1.6, -2.4, k), lerp(3, .1, k), lerp(2.8, 3.3, k)]; }
+  const a = t < 9.7 ? .1 : .04; c.position.set(p[0] + sh(t, a), p[1] + sh(t + 1, a), p[2]); c.lookAt(...l);
+  const lapOn = t >= 9.7 && t < 23.6; S.lap.visible = lapOn; S.lap.position.set(0.0, 1.42, .35); S.lap.rotation.y = -.35;
+  // Toño entra, le habla a Dani, Dani lo ignora, Toño se va
+  const tIn = ease(prog(t, 14.2, 1.2)), tOut = ease(prog(t, 21.4, 1.6));
+  S.tono.g.visible = t > 14 && t < 23.3; S.tono.g.position.set(lerp(-6.5, -2.9, tIn) - tOut * 5, 0, lerp(4.5, 3.2, tIn) + tOut * 2); S.tono.baseRotY = tOut > 0 ? -1.6 : .9;
+  pose(S.tono, t, { point: t > 14.8 && t < 18.4 ? .7 : 0, sad: t > 18.6 ? .8 : 0 }, talking(t, 'T'));
+  S.dani.baseRotY = t < 9.7 ? .35 : t > 18.4 && t < 20.6 ? -1.0 : t > 23.6 ? -.9 : .6;
+  pose(S.dani, t, { shock: t < 4 ? .6 : 0, point: t > 18.6 && t < 20.4 ? 1 : 0, scratch: t > 23.6 ? 1 : 0, sad: t > 23.6 ? .5 : 0 }, talking(t, 'D'));
+  S.lupita.g.position.x = t >= 9.7 && t < 14.7 ? 4.2 : 1.6; pose(S.lupita, t, { shock: t < 6.5 ? .8 : 0, point: t > 6.5 && t < 9.4 ? 1 : 0, look: .2 }, talking(t, 'L'));
+  pose(S.chuy, t, { shock: 1, point: t > 4.3 && t < 6.3 ? 1 : 0, look: .3 }, talking(t, 'C')); S.chuy.g.position.x = -2.2;
+  S.cr.forEach((q, i) => { const run = t < 9.7; q.g.position.x = -7 + i * 2.6 + (run ? Math.sin(t * 2.2 + i * 1.7) * 1.6 : 0); q.baseRotY = run ? Math.sin(t * 2 + i) * 1.5 : .2; pose(q, t + i, { shock: 1, wave: run && i % 2 ? 1 : 0 }, false); });
+  S.card.visible = t > 22.4; S.card.position.set(-2.4, .03, 3.3); S.card.scale.setScalar(1.7);
+  // luces: rojo hasta que aparece el mensaje; luego azul pixel
+  S.st.alert = 0; S.st.dead = t < 9.7 ? 0 : -99;
+  FX(t, t < 9.7 ? 1 : .45, (t < .6) || (t > 9.7 && t < 10.4) || (t > 23.6 && t < 24.1) ? 1 : 0);
+};
+motorRun([[0, SU], [END, null]], SU);
+
+</script></body></html>
