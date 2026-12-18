@@ -59,7 +59,7 @@ Llamadas: 55 6780 7245 · WhatsApp (solo mensajes): 55 7401 7001.
 | 51 | Agencia México | CDMX | sergiomendoza@prodigy.net.mx | 2026-12-17 | — | rebotó |
 | 52 | Corporativo UNNE | Hidalgo | geovanni.aguilar@unne.com.mx | 2026-12-17 | 2026-12-18 | enviado |
 | 53 | Global Logistics | Edomex | contactanos@globalogistics.com.mx | 2026-12-17 | 2026-12-18 | enviado |
-| 54 | JACS Solutions | Edomex | ventas@jacs.mx | 2026-12-17 | 2026-12-18 | enviado |
+| 54 | JACS Solutions | Edomex | ventas@jacs.mx | 2026-12-17 | 2026-12-18 | respondió |
 | 55 | Logística ARRI | Edomex | misael.dorantes@logisticaarri.com.mx | 2026-12-17 | — | rebotó |
 | 56 | MG Express Mensajería y Paquetería | Bajío | info@expressmg.com.mx | 2026-12-17 | 2026-12-18 | enviado |
 | 57 | Manaf Commerce | Toluca | atencion@manaf.com.mx | 2026-12-17 | 2026-12-18 | enviado |
@@ -76,15 +76,15 @@ Llamadas: 55 6780 7245 · WhatsApp (solo mensajes): 55 7401 7001.
 | 68 | AMT y Asociados | CDMX | asistente1@amtyasociados.com | 2026-12-18 | — | enviado |
 | 69 | Almacenadora Logística Empresarial (ALESA) | CDMX | contacto@alesa.com.mx | 2026-12-18 | — | enviado |
 | 70 | Autotransportes de Carga Tresguerras | Bajío | clientes@tresguerras.com.mx | 2026-12-18 | — | enviado |
-| 71 | Distribución y Servicios Logísticos (DISELO) | Hidalgo | julian.perezaubin@diselo.net | 2026-12-18 | — | enviado |
+| 71 | Distribución y Servicios Logísticos (DISELO) | Hidalgo | julian.perezaubin@diselo.net | 2026-12-18 | — | rebotó |
 | 72 | Fletes Mex | Edomex | mra@fletesmex.com.mx | 2026-12-18 | — | enviado |
 | 73 | Innovación Lógika en Transporte | Edomex | ventas@innovacionlogika.com | 2026-12-18 | — | enviado |
-| 74 | Kristal Logistics | Puebla | jblogistic@jblogistic.com | 2026-12-18 | — | enviado |
+| 74 | Kristal Logistics | Puebla | jblogistic@jblogistic.com | 2026-12-18 | — | rebotó |
 | 75 | Logística y Transporte Legaza | CDMX | comercial@legazalogistica.com | 2026-12-18 | — | enviado |
 | 76 | Omnicarga | Bajío | contacto.omnicarga@odm.com.mx | 2026-12-18 | — | enviado |
 | 77 | PYEM Mensajería y Paquetería | Edomex | contacto@pyem.com.mx | 2026-12-18 | — | enviado |
-| 78 | Paquetería Flecha Amarilla | Bajío | centerpaq01@flecha-amarilla.com | 2026-12-18 | — | enviado |
+| 78 | Paquetería Flecha Amarilla | Bajío | centerpaq01@flecha-amarilla.com | 2026-12-18 | — | rebotó |
 | 79 | Solin Packaging & Logistic (Haz tu Envío) | Querétaro | hola@haztuenvio.mx | 2026-12-18 | — | enviado |
 | 80 | TPM Ruiz Colín (última milla) | CDMX | contacto@storetpm.com | 2026-12-18 | — | enviado |
-| 81 | Transportes Costa a Costa | CDMX | ventas@schottgordillo.com.mx | 2026-12-18 | — | enviado |
-| 82 | Villamed Logística | Bajío | operaciones@logisticavillamed.com | 2026-12-18 | — | enviado |
+| 81 | Transportes Costa a Costa | CDMX | ventas@schottgordillo.com.mx | 2026-12-18 | — | rebotó |
+| 82 | Villamed Logística | Bajío | operaciones@logisticavillamed.com | 2026-12-18 | — | rebotó |

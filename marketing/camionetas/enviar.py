@@ -99,7 +99,7 @@ def main():
             f = m['from']['address'].lower(); subj = m.get('subject') or ''
             if re.search(r'mailer-daemon|postmaster', f) or re.search(r'Undeliver|Delivery Status|Returned to Sender', subj, re.I):
                 c2, src = req(tok, f"/folders/INBOX/messages/{m['uid']}/source")
-                src = src if isinstance(src, str) else json.dumps(src)
+                src = src.decode('utf-8', 'replace') if isinstance(src, bytes) else (src if isinstance(src, str) else json.dumps(src))
                 for to in est:
                     if to in src.lower() and est[to]['estado'] == 'enviado':
                         est[to]['estado'] = 'rebotó'; print('REBOTE', est[to]['empresa'], to)
