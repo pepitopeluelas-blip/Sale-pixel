@@ -1,0 +1,46 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111;font-family:Inter}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.brand{position:absolute;top:50px;left:40px;display:flex;align-items:center;gap:14px;padding:10px 24px 10px 14px;border-radius:50px;background:#0b0b0bcc;color:#fff;font:700 28px "Space Grotesk";letter-spacing:.08em;z-index:5}
+.brand i{width:54px;height:42px;background:url(../../logo-safepixel.png) center/contain no-repeat}
+#who{display:none}
+/* subtítulo arriba, palabra que suena resaltada en amarillo */
+#kara{position:absolute;left:50px;right:50px;top:250px;text-align:center;font:800 72px/1.25 Inter;z-index:6}
+#kara span{color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill;display:inline-block;margin:0 .1em;padding:0 .12em;border-radius:14px}
+#kara span.on{background:#ffd21f;color:#111!important;-webkit-text-stroke:0;box-shadow:0 6px 0 #111}
+#wipe{position:absolute;inset:0;z-index:8;pointer-events:none}
+/* remates */
+.punch{position:absolute;left:0;right:0;top:1470px;text-align:center;z-index:6;opacity:0}
+.punch span{display:inline-block;padding:18px 40px;border-radius:22px;font:900 66px/1.05 Inter;text-transform:uppercase;border:7px solid #111;box-shadow:0 12px 0 #111;letter-spacing:.01em}
+.punch small{display:block;font:800 36px Inter;text-transform:none;margin-top:6px}
+.y span{background:#ffd21f;color:#111}.r span{background:#e63946;color:#fff}.k span{background:#111;color:#fff;border-color:#ffd21f}
+/* tarjeta de lista */
+.card{position:absolute;left:150px;right:150px;top:1060px;background:#fff;border-radius:34px;border:7px solid #111;box-shadow:0 16px 0 #111;padding:34px 44px;z-index:6;opacity:0}
+.card h3{font:900 52px Inter;text-align:center;letter-spacing:.04em;margin-bottom:14px}
+.card .row{display:flex;justify-content:space-between;align-items:center;font:800 46px Inter;padding:12px 0;border-top:4px dashed #ddd;opacity:0}
+.card .row b{font:900 52px Inter}.card .x{color:#e63946}.card .ok{color:#1e9e5a}
+.card.brandc{background:#fff;top:1040px}.card.brandc h3{display:flex;align-items:center;justify-content:center;gap:18px;font-size:46px}
+.card.brandc h3 i{width:110px;height:84px;flex:none;background:url(../../logo-safepixel.png) center/contain no-repeat}
+/* reloj */
+.timer{position:absolute;left:0;right:0;top:1250px;text-align:center;z-index:6;opacity:0}
+.timer div{display:inline-block;background:#fff;border:7px solid #111;border-radius:30px;box-shadow:0 14px 0 #111;padding:20px 50px}
+.timer small{display:block;font:900 38px Inter;color:#e63946;letter-spacing:.04em}
+.timer b{display:block;font:900 130px/1.05 Inter;color:#111;font-variant-numeric:tabular-nums}
+/* chat */
+.chat{position:absolute;left:90px;right:90px;z-index:6;opacity:0}
+.chat div{display:inline-block;max-width:86%;font:700 52px/1.25 Inter;padding:22px 32px;border-radius:30px;border:6px solid #111;box-shadow:0 10px 0 #111}
+.chat small{display:block;font:600 28px Inter;opacity:.7;text-align:right;margin-top:4px}
+.chat.in{text-align:left}.chat.in div{background:#fff;color:#111}
+.chat.out{text-align:right}.chat.out div{background:#dcf8c6;color:#111;text-align:left}
+/* cierre: sígueme */
+.end{position:absolute;inset:0;background:linear-gradient(#0000 0,#000a 40%,#000d 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:46px;text-align:center;opacity:0;z-index:7}
+.end h2{font:900 120px/1 Inter;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill}.end h2 b{display:block;color:#ffd21f}
+.prof{width:900px;background:#18191a;border-radius:36px;border:3px solid #3a3b3c;padding:36px 40px;text-align:left;color:#e4e6eb}
+.prof .top{display:flex;align-items:center;gap:26px}
+.prof .av{width:150px;height:150px;border-radius:50%;background:#fff url(../../logo-safepixel.png) center/76% no-repeat;border:5px solid #ffd21f;flex:none}
+.prof .nm{font:800 54px Inter;color:#fff}.prof .nm em{display:inline-block;width:42px;height:42px;border-radius:50%;background:#1877f2;color:#fff;font:900 30px/42px Inter;text-align:center;font-style:normal;margin-left:10px;vertical-align:middle}
+.prof .bio{font:600 32px/1.35 Inter;color:#b0b3b8;margin-top:8px}
+.prof .bt{display:flex;gap:20px;margin-top:30px}
+.prof .bt span{flex:1;text-align:center;font:800 34px Inter;white-space:nowrap;padding:22px 0;border-radius:20px;background:#3a3b3c;color:#fff}
+.prof .bt .fol{background:#1877f2}.prof .bt .wa{background:#25d366}

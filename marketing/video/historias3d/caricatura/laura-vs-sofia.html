@@ -1,0 +1,203 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Pantalla dividida: Laura vs Sofía</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@700&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Formato pantalla dividida: dos tiendas de ropa en la misma calle, arriba Laura y abajo Sofía. 30 s */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111;font-family:Inter}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.brand{position:absolute;top:40px;left:40px;display:flex;align-items:center;gap:14px;padding:10px 24px 10px 14px;border-radius:50px;background:#0b0b0bcc;color:#fff;font:700 28px "Space Grotesk";letter-spacing:.08em;z-index:5}
+.brand i{width:54px;height:42px;background:url(../../logo-safepixel.png) center/contain no-repeat}
+.tag{position:absolute;top:52px;right:40px;padding:10px 18px;border-radius:30px;background:#ffffffcc;color:#333;font:700 20px Inter;letter-spacing:.12em;z-index:5}
+.lbl{position:absolute;left:40px;display:flex;align-items:center;gap:16px;z-index:4}
+.lbl b{font:700 64px Fredoka;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill}
+.lbl span{padding:10px 22px;border-radius:30px;font:700 34px Inter;color:#fff}
+.mid{position:absolute;left:0;right:0;top:930px;height:60px;background:#111;z-index:3;display:flex;justify-content:center;align-items:center}
+.mid i{width:130px;height:130px;border-radius:50%;background:#ffd21f;border:8px solid #111;display:grid;place-items:center;font:700 60px Fredoka;color:#111;font-style:normal}
+#kara{position:absolute;left:30px;right:30px;top:1700px;text-align:center;font:700 92px/1.05 Fredoka;z-index:6}
+#kara span{color:#fff;-webkit-text-stroke:15px #111;paint-order:stroke fill;display:inline-block;margin:0 .12em}
+#kara span.on{color:#ffd21f;transform:scale(1.08)}
+.end{position:absolute;inset:0;background:#0b0b0b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;opacity:0;z-index:5}
+.end .q{font:700 96px/1.05 Fredoka;color:#fff}.end .q em{font-style:normal;color:#9a9a9a}.end .q b{color:#ff7eb3}
+.end h2{font:700 64px/1.05 Fredoka;color:#fff}.end h2 b{display:block;color:#ffd21f;font-size:150px}
+.end .lo{width:200px;height:156px;background:url(../../logo-safepixel.png) center/contain no-repeat}
+.wa{display:inline-flex;align-items:center;gap:16px;padding:24px 46px;border-radius:70px;background:#25d366;color:#fff;font:700 50px Inter;box-shadow:0 12px 0 #128c4a}
+.wa svg{width:54px;height:54px;fill:#fff}
+</style></head><body><div class="stage">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="brand"><i></i>SAFE PIXEL</div><div class="tag">HISTORIA DE EJEMPLO</div>
+<div class="lbl" style="top:130px"><b>LAURA</b><span id="cL" style="background:#8d8d8d">Ventas hoy: 1</span></div>
+<div class="lbl" style="top:1020px"><b>SOFÍA</b><span id="cS" style="background:#e84c8b">Ventas hoy: 3</span></div>
+<div class="mid"><i>VS</i></div>
+<div id="kara"></div>
+<div class="end" id="end"><div class="lo"></div><div class="q">¿Eres <em>Laura</em><br>o <b>Sofía</b>?</div><h2>Tu página con catálogo<b>$1,999</b></h2>
+  <span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>55 6780 7245</span></div>
+</div>
+<script src="../three.min.js"></script><script src="../logo-data.js"></script>
+<script>
+const SC = [0, 3.8, 7.6, 11.1, 16.5, 20.2], T = 30;
+const FR = [[.4, 3.39, 'Laura y Sofía tienen una tienda de ropa en la misma calle.'], [3.83, 5.02, 'Venden casi lo mismo…'], [5.52, 7.17, 'pero a Sofía le va mucho mejor.'],
+  [7.72, 8.33, '¿La diferencia?'], [8.9, 10.65, 'Laura solo espera a que alguien entre.'], [11.15, 13.27, 'Sofía tiene su página web con catálogo,'],
+  [13.6, 16.06, 'y le compran por WhatsApp aunque la tienda esté cerrada.'], [16.63, 17.56, 'Mientras Laura espera,'], [17.84, 19.69, 'Sofía ya está empacando pedidos.'],
+  [20.32, 21.62, '¿Tú eres Laura o Sofía?'], [22.24, 25.37, 'Tu página con catálogo desde $1,999|30 pesos.'], [25.76, 27.6, 'Cotiza gratis con Safe Pixel.']];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, d = .5) => clamp((t - a) / d), lerp = (a, b, k) => a + (b - a) * k;
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function txt(c, s, x, y, f, col, al = 'left') { c.font = f; c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(s, x, y); }
+function ctex(w, h) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return { cv, c: cv.getContext('2d'), t, w, h }; }
+const M = (col, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: col, roughness: .8, metalness: 0 }, o));
+// subtítulos
+const CH = []; FR.forEach(([a, b, s]) => { const w = s.split(' ').map(x => { const [t, p] = x.split('|'); return { t, p: p ? +p : t.length + 2 }; }); const tot = w.reduce((k, x) => k + x.p, 0); let c = a;
+  w.forEach(x => { x.a = c; c += (b - a) * x.p / tot; x.b = c; }); for (let i = 0; i < w.length; i += 3) { const g = w.slice(i, i + 3); if (g.length === 1 && i) { CH[CH.length - 1].w.push(g[0]); CH[CH.length - 1].b = g[0].b; continue; } CH.push({ a: g[0].a, b: g[g.length - 1].b, w: g }); } });
+let last = -1; function karaoke(t) { const k = document.getElementById('kara'); const i = CH.findIndex((c, j) => t >= c.a - .05 && t < (CH[j + 1] ? Math.min(CH[j + 1].a - .05, c.b + .5) : c.b + .6));
+  if (i !== last) { k.innerHTML = i < 0 ? '' : CH[i].w.map(x => `<span>${x.t}</span>`).join(''); last = i; } if (i >= 0) [...k.children].forEach((s, n) => s.classList.toggle('on', t >= CH[i].w[n].a && t < CH[i].w[n].b + .05)); }
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false); renderer.outputEncoding = THREE.sRGBEncoding; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setScissorTest(true); renderer.autoClear = false;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x222222);
+const hemi = new THREE.HemisphereLight(0xfff4e6, 0x8a7a6a, .75); scene.add(hemi);
+const add = (geo, mat, x, y, z, p = scene, sh = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = sh; m.receiveShadow = true; p.add(m); return m; };
+function luz(x) { const l = new THREE.DirectionalLight(0xffffff, .75); l.position.set(x + 4, 9, 7); l.target.position.set(x, 2, 0); l.castShadow = true; l.shadow.mapSize.set(1024, 1024);
+  Object.assign(l.shadow.camera, { left: -6, right: 6, top: 7, bottom: -2 }); scene.add(l); scene.add(l.target); return l; }
+
+    function guy(o) {
+      const g = new THREE.Group(); scene.add(g);
+      const skin = M(o.skin), shirt = M(o.shirt), pants = M(o.pants), blk = M(0x161616), wht = M(0xffffff);
+      add(new THREE.CylinderGeometry(.26, .24, 1.3, 20), pants, -.32, .65, 0, g); add(new THREE.CylinderGeometry(.26, .24, 1.3, 20), pants, .32, .65, 0, g);
+      add(new THREE.CylinderGeometry(.72, .85, 1.7, 32), shirt, 0, 2.05, 0, g);
+      add(new THREE.SphereGeometry(.72, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), shirt, 0, 2.9, 0, g);
+      let apronDraw = () => {};
+      if (o.apron) { const A = ctex(800, 520); const c = A.c;
+        apronDraw = () => { c.fillStyle = o.apronColor || '#151515'; c.fillRect(0, 0, 800, 520); txt(c, o.apron[0], 400, 120, '700 82px Fredoka', '#fff', 'center'); txt(c, o.apron[1], 400, 215, '700 82px Fredoka', '#fff', 'center'); A.t.needsUpdate = true; };
+        add(new THREE.CylinderGeometry(.74, .87, 1.45, 32, 1, true, -1.05, 2.1), new THREE.MeshStandardMaterial({ map: A.t, roughness: .8, side: THREE.DoubleSide }), 0, 2.0, 0, g); }
+      const arm = s => { const p = new THREE.Group(); p.position.set(s * .8, 2.72, 0); g.add(p);
+        add(new THREE.SphereGeometry(.24, 16, 12), shirt, 0, 0, 0, p); add(new THREE.CylinderGeometry(.2, .18, 1.25, 16), o.sleeves ? shirt : skin, 0, -.62, 0, p);
+        add(new THREE.SphereGeometry(.27, 16, 12), o.glove ? M(o.glove) : skin, 0, -1.3, 0, p); p.rotation.z = s * .18; return p; };
+      const armL = arm(-1), armR = arm(1);
+      const head = new THREE.Group(); head.position.set(0, 3.6, 0); g.add(head);
+      add(new THREE.CylinderGeometry(.25, .3, .3, 16), skin, 0, -.55, 0, head);
+      add(new THREE.SphereGeometry(.82, 40, 28), skin, 0, 0, 0, head).scale.set(1, 1.03, .95);
+      add(new THREE.SphereGeometry(.17, 16, 12), skin, -.8, 0, 0, head); add(new THREE.SphereGeometry(.17, 16, 12), skin, .8, 0, 0, head);
+      const eyes = new THREE.Group(); head.add(eyes);
+      [-1, 1].forEach(s => { add(new THREE.SphereGeometry(.2, 24, 16), wht, s * .27, .16, .66, eyes, false).scale.set(1, 1.15, .55); add(new THREE.SphereGeometry(.095, 16, 12), blk, s * .27, .13, .77, eyes, false); });
+      if (o.glasses) [-1, 1].forEach(s => { const r = add(new THREE.TorusGeometry(.24, .03, 8, 24), M(o.glasses), s * .27, .15, .78, head, false); });
+      const brows = [-1, 1].map(s => { const b = add(new THREE.BoxGeometry(.34, .09, .08), M(o.browColor || 0x161616), s * .27, .47, .7, head, false); b.userData.s = s; return b; });
+      add(new THREE.SphereGeometry(.16, 20, 14), M(o.nose || 0xe0855a), 0, -.03, .8, head);
+      [-1, 1].forEach(s => add(new THREE.SphereGeometry(.17, 16, 12), M(0xf39b9b), s * .5, -.14, .6, head, false).scale.set(1, .7, .3));
+      if (o.mustache) [-1, 1].forEach(s => { const m = add(new THREE.SphereGeometry(.2, 20, 14), M(o.mustache), s * .19, -.24, .74, head, false); m.scale.set(1.35, .55, .6); m.rotation.z = s * .35; });
+      const mouth = add(new THREE.TorusGeometry(o.lips ? .13 : .15, o.lips ? .038 : .035, 8, 20, Math.PI), o.lips ? M(o.lips) : blk, 0, -.42, .73, head, false);
+      if (o.lashes) [-1, 1].forEach(s => { for (let k = 0; k < 3; k++) { const l = add(new THREE.BoxGeometry(.03, .12, .03), blk, s * (.2 + k * .08), .38, .7, head, false); l.rotation.z = s * (-.5 + k * .35); } });
+      if (o.earrings) [-1, 1].forEach(s => add(new THREE.SphereGeometry(.07, 12, 8), M(0xf5c542, { metalness: .6, roughness: .3 }), s * .82, -.2, .05, head, false));
+      if (o.hat === 'taquero') { add(new THREE.CylinderGeometry(.62, .58, .55, 32), wht, 0, .78, -.05, head); add(new THREE.TorusGeometry(.6, .06, 8, 32), M(0xd63031), 0, .55, -.05, head).rotation.x = Math.PI / 2; }
+      if (o.hat === 'gorra') { add(new THREE.SphereGeometry(.86, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), M(o.hatColor), 0, .18, 0, head); const v = add(new THREE.CylinderGeometry(.55, .55, .06, 32, 1, false, -1.2, 2.4), M(o.hatColor), 0, .2, .45, head); }
+      if (o.hair) { add(new THREE.SphereGeometry(.88, 32, 20), M(o.hair), 0, .12, -.16, head);
+        if (o.bun) add(new THREE.SphereGeometry(.42, 16, 12), M(o.hair), 0, .85, -.35, head);
+        if (o.ponytail) { const p = add(new THREE.SphereGeometry(.3, 16, 12), M(o.hair), 0, .1, -.95, head); p.scale.set(1, 1.6, 1); }
+        if (o.bangs) { const b = add(new THREE.SphereGeometry(.84, 32, 16, 0, Math.PI * 2, 0, .9), M(o.hair), 0, .1, .05, head); b.rotation.x = -.25; } }
+      if (o.gray) { add(new THREE.SphereGeometry(.3, 16, 12), M(o.gray), -.72, .25, -.2, head); add(new THREE.SphereGeometry(.3, 16, 12), M(o.gray), .72, .25, -.2, head); }
+      return { g, head, armL, armR, eyes, brows, mouth, apronDraw };
+    }
+    function pose(p, t, k) {
+      const { sad = 0, sleep = 0, wave = 0, thumbs = 0, point = 0, look = 0, stress = 0 } = k;
+      const happy = 1 - Math.max(sad, sleep);
+      p.g.position.y = (p.baseY || 0) + Math.sin(t * 2.2) * .03 * (1 - sleep) - sleep * .25;
+      p.g.rotation.y = (p.baseRotY || 0) + Math.sin(t * .6) * .06;
+      p.head.rotation.set(sleep * .25 + Math.sin(t * 1.3) * .03 + stress * Math.sin(t * 14) * .04, Math.sin(t * .9) * .15 * (1 - sleep) + look * .35, sleep * .3 + Math.sin(t * 1.1) * .03);
+      p.eyes.scale.y = lerp((t % 3.2) < .12 ? .1 : 1, .1, sleep);
+      p.brows.forEach(b => { b.rotation.z = -b.userData.s * Math.max(sad, stress) * .4 + b.userData.s * happy * .06; b.position.y = .5; });
+      const down = Math.max(sad, stress) > .5; p.mouth.rotation.z = down ? 0 : Math.PI; p.mouth.position.y = down ? -.47 : -.42;
+      p.armR.rotation.z = lerp(.18, 2.55 + Math.sin(t * 9) * .3, ease(wave)) + thumbs * 2.0; p.armR.rotation.x = thumbs * -.6;
+      p.armL.rotation.z = -.18 - point * 1.4 - stress * Math.abs(Math.sin(t * 7)) * .8; p.armL.rotation.x = -point * .9 - sad * .4;
+    }
+
+
+
+// ---------- Tiendas ----------
+function tienda(x, o) {
+  const g = new THREE.Group(); g.position.x = x; scene.add(g);
+  const wall = M(o.wall); add(new THREE.PlaneGeometry(14, 10), wall, 0, 5, -2.2, g, false);
+  const fl = add(new THREE.PlaneGeometry(14, 14), M(o.floor), 0, 0, 2, g, false); fl.rotation.x = -Math.PI / 2;
+  add(new THREE.BoxGeometry(4.6, 1.5, 1.2), M(o.front), .6, .75, .7, g); add(new THREE.BoxGeometry(4.9, .14, 1.5), M(0xffffff), .6, 1.57, .7, g);
+  const S = ctex(1000, 300); { const c = S.c; rr(c, 8, 8, 984, 284, 50); c.fillStyle = o.signColor; c.fill(); c.lineWidth = 14; c.strokeStyle = '#fff'; c.stroke(); }
+  const sign = add(new THREE.PlaneGeometry(2.8, .84), new THREE.MeshStandardMaterial({ map: S.t }), .4, 5.15, -2.15, g, false);
+  // perchero con ropa
+  const rk = new THREE.Group(); rk.position.set(-2.6, 0, -.6); g.add(rk);
+  add(new THREE.CylinderGeometry(.04, .04, 3.4, 8), M(0x777777, { metalness: .6 }), -1, 1.7, 0, rk); add(new THREE.CylinderGeometry(.04, .04, 3.4, 8), M(0x777777, { metalness: .6 }), 1, 1.7, 0, rk);
+  const bar = add(new THREE.CylinderGeometry(.035, .035, 2.1, 8), M(0x777777, { metalness: .6 }), 0, 3.3, 0, rk); bar.rotation.z = Math.PI / 2;
+  o.clothes.forEach((c, i) => { const sh = add(new THREE.BoxGeometry(.32, .9, .5), M(c), -.8 + i * .4, 2.75, 0, rk); add(new THREE.BoxGeometry(.5, .2, .5), M(c), -.8 + i * .4, 3.15, 0, rk); });
+  sign.visible = false;
+  return { g, S, sign, wall };
+}
+const L = tienda(-20, { wall: 0xe7dfd6, floor: 0xb9ada0, front: 0xa0958a, signColor: '#8d8d8d', clothes: [0x9e9e9e, 0x8d6e63, 0x607d8b, 0xbdbdbd, 0x795548] });
+const Sf = tienda(20, { wall: 0xf8d7e3, floor: 0xd9b8c4, front: 0xe84c8b, signColor: '#e84c8b', clothes: [0xff7eb3, 0xffd21f, 0x4fc3f7, 0x81c784, 0xba68c8] });
+const sol = new THREE.DirectionalLight(0xffffff, .55); sol.position.set(3, 9, 7); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); Object.assign(sol.shadow.camera, { left: -30, right: 30, top: 8, bottom: -3 }); scene.add(sol);
+function signTxt(T, s, col) { const c = T.S.c; c.clearRect(0, 0, 1000, 300); rr(c, 8, 8, 984, 284, 50); c.fillStyle = col; c.fill(); c.lineWidth = 14; c.strokeStyle = '#fff'; c.stroke(); txt(c, s, 500, 155, '700 118px Fredoka', '#fff', 'center'); T.S.t.needsUpdate = true; }
+
+const laura = guy({ skin: 0xe8b08a, shirt: 0x9e9e9e, pants: 0x424242, sleeves: true, hair: 0x6d4c41, bangs: true, lips: 0xb0606f, lashes: true, nose: 0xd4916a });
+laura.g.position.set(-20 + .6, 0, -.6);
+const sofia = guy({ skin: 0xd99a6c, shirt: 0xe84c8b, pants: 0x2c3e66, sleeves: true, hair: 0x1d1d1d, ponytail: true, lips: 0xd6336c, lashes: true, earrings: true, nose: 0xc9805a });
+sofia.g.position.set(20 + .6, 0, -.6);
+// Laura: reloj y bola de pelusa
+const clk = new THREE.Group(); clk.position.set(-20 + 2.9, 4.4, -2.1); scene.add(clk);
+add(new THREE.CircleGeometry(.5, 40), M(0xffffff), 0, 0, 0, clk, false); add(new THREE.TorusGeometry(.5, .06, 10, 40), M(0x555555), 0, 0, .02, clk);
+const mh = new THREE.Group(); clk.add(mh); mh.position.z = .04; add(new THREE.BoxGeometry(.04, .38, .02), M(0x111111), 0, .17, 0, mh, false);
+const fluff = add(new THREE.IcosahedronGeometry(.25, 1), M(0xc8b79a, { roughness: 1, flatShading: true }), -20 + 3, .25, 1.6);
+// Sofía: monitor, celular y cajas
+const mon = new THREE.Group(); mon.position.set(20 + 2.1, 1.64, .45); mon.rotation.y = -.35; scene.add(mon);
+add(new THREE.BoxGeometry(1.6, 1.05, .08), M(0x222222), 0, .9, 0, mon); add(new THREE.BoxGeometry(.6, .04, .35), M(0x333333), 0, .02, 0, mon); add(new THREE.BoxGeometry(.1, .35, .06), M(0x333333), 0, .2, -.05, mon);
+const SCR = ctex(960, 600); add(new THREE.PlaneGeometry(1.5, .94), new THREE.MeshBasicMaterial({ map: SCR.t, toneMapped: false }), 0, .9, .045, mon, false);
+const ph = new THREE.Group(); ph.position.set(20 + .9, 1.66, 1.05); ph.rotation.x = -.45; scene.add(ph);
+add(new THREE.BoxGeometry(.45, .85, .05), M(0x1a1a1a), 0, .42, 0, ph); const PH = ctex(300, 560); add(new THREE.PlaneGeometry(.4, .78), new THREE.MeshBasicMaterial({ map: PH.t, toneMapped: false }), 0, .42, .03, ph, false);
+const boxes = []; for (let i = 0; i < 5; i++) { const b = add(new THREE.BoxGeometry(.55, .38, .45), M(0xc8a06a), 20 - 1.0 + (i % 3) * .6, 1.83 + Math.floor(i / 3) * .4, .9); const tape = add(new THREE.BoxGeometry(.56, .06, .46), M(0xe84c8b), 0, .05, 0, b, false); boxes.push(b); }
+// burbujas de pedidos (Sofía)
+const ORD = ['¿Tienes la blusa rosa en M?', '¡Quiero el vestido azul!', 'Me llevo 2 playeras 🙌'];
+const bubs = ORD.map(() => { const B = ctex(680, 230); const m = add(new THREE.PlaneGeometry(1.75, .6), new THREE.MeshBasicMaterial({ map: B.t, transparent: true, toneMapped: false }), 0, 0, 0, scene, false); m.visible = false; return { B, m }; });
+function bub(o, a, b, bg, fg) { const c = o.B.c; c.clearRect(0, 0, 680, 230); c.fillStyle = bg; rr(c, 8, 8, 664, 180, 44); c.fill(); c.beginPath(); c.moveTo(560, 186); c.lineTo(600, 226); c.lineTo(510, 186); c.fill();
+  c.lineWidth = 7; c.strokeStyle = '#111'; rr(c, 8, 8, 664, 180, 44); c.stroke(); txt(c, a, 40, 62, '700 38px Fredoka', fg); txt(c, b, 40, 132, '600 40px Fredoka', fg); o.B.t.needsUpdate = true; }
+const zz = (() => { const Z = ctex(300, 160); txt(Z.c, '¿Y los clientes?', 150, 80, '700 40px Fredoka', '#555', 'center'); const m = add(new THREE.PlaneGeometry(1.6, .85), new THREE.MeshBasicMaterial({ map: Z.t, transparent: true, toneMapped: false }), -20 - .9, 4.4, .5, scene, false); return m; })();
+
+const camL = new THREE.PerspectiveCamera(34, 1080 / 930, .1, 100), camS = new THREE.PerspectiveCamera(34, 1080 / 930, .1, 100);
+const logo = new Image(); logo.src = window.LOGO_SP;
+const NIGHT = new THREE.Color(0x2f3350);
+
+window.seek = t => {
+  karaoke(t); signTxt(L, 'Boutique Laura', '#8d8d8d'); signTxt(Sf, 'Boutique Sofía', '#e84c8b');
+  // contadores de ventas
+  const vl = t < SC[2] ? 1 : 2, vs = Math.round(lerp(3, 27, ease(prog(t, SC[1], 16))));
+  document.getElementById('cL').textContent = 'Ventas hoy: ' + vl; document.getElementById('cS').textContent = 'Ventas hoy: ' + vs;
+  // Laura: aburrida, mira la puerta
+  const bored = ease(prog(t, SC[1] + 1, .6));
+  pose(laura, t, { sad: bored * .9, look: -.4 * bored });
+  laura.armL.rotation.z = -.18 - bored * 2.3; laura.armL.rotation.x = -bored * .9; laura.head.rotation.z += bored * .18;
+  mh.rotation.z = -t * 1.2; fluff.position.x = -20 + 3 - ((t * .35) % 7); fluff.rotation.z = t * 2;
+  zz.visible = t > SC[2] && t < SC[5]; zz.position.y = 4.4 + Math.sin(t * 2) * .05;
+  // Sofía: feliz, atiende pedidos; de noche (tienda cerrada) el celular sigue vendiendo
+  const night = ease(prog(t, SC[3] + 1.6, .6)) * (1 - ease(prog(t, SC[4] + .2, .5)));
+  Sf.wall.color.set(0xf8d7e3).lerp(NIGHT, night * .8);
+  pose(sofia, t, { wave: t < 3.4 ? 1 - prog(t, 2.9, .5) : 0, thumbs: ease(prog(t, SC[1] + .8, .4)) * (1 - ease(prog(t, SC[2] + .3, .4))), sleep: night * .9, look: t > SC[4] ? .3 : 0 });
+  sofia.g.visible = true;
+  if (t > SC[4]) { sofia.armR.rotation.z = 1.2 + Math.sin(t * 8) * .3; sofia.armL.rotation.z = -1.2 - Math.sin(t * 8) * .3; }
+  boxes.forEach((b, i) => { const k = back(prog(t, SC[4] + .3 + i * .45, .35)); b.visible = k > .02; b.scale.setScalar(Math.max(.01, k)); });
+  bubs.forEach((o, i) => { const k = back(prog(t, SC[3] + 2.0 + i * 1.0, .35)) * (1 - prog(t, SC[4] + .4, .3)); o.m.visible = k > .02; o.m.scale.setScalar(Math.max(.01, k) * .85);
+    o.m.position.set(20 + 1.7 - (i % 2) * .15, 3.0 + i * .62, 1.5); bub(o, 'Clienta · 11:' + (10 + i * 7) + ' p. m.', ORD[i], '#d9fdd3', '#111'); });
+  { const c = PH.c; c.fillStyle = '#111b21'; c.fillRect(0, 0, 300, 560); const n = t > SC[3] + 2 ? Math.min(3, Math.floor((t - SC[3] - 2) / 1.0) + 1) : 0; txt(c, 'WhatsApp', 150, 70, '700 38px Inter', '#e9edef', 'center');
+    c.fillStyle = n ? '#25d366' : '#2a3942'; c.beginPath(); c.arc(150, 290, 95, 0, 7); c.fill(); txt(c, String(n), 150, 296, '700 120px Inter', '#fff', 'center'); PH.t.needsUpdate = true;
+    ph.rotation.z = (t > SC[3] + 2 && t < SC[4]) ? Math.sin(t * 70) * .03 : 0; }
+  { const c = SCR.c; c.fillStyle = '#fff5f8'; c.fillRect(0, 0, 960, 600); c.fillStyle = '#e84c8b'; c.fillRect(0, 0, 960, 90); txt(c, 'Boutique Sofía · Catálogo', 30, 46, '700 40px Fredoka', '#fff');
+    [['Blusa rosa', '$249', '#ff7eb3'], ['Vestido azul', '$399', '#4fc3f7'], ['Playera', '$149', '#ffd21f']].forEach((p, i) => { rr(c, 30 + i * 305, 120, 285, 360, 22); c.fillStyle = '#fff'; c.fill();
+      c.fillStyle = p[2]; rr(c, 60 + i * 305, 145, 225, 190, 16); c.fill(); txt(c, p[0], 172 + i * 305, 380, '700 34px Fredoka', '#222', 'center'); txt(c, p[1], 172 + i * 305, 430, '700 38px Inter', '#e84c8b', 'center'); });
+    rr(c, 260, 505, 440, 74, 37); c.fillStyle = '#25d366'; c.fill(); txt(c, 'Pedir por WhatsApp', 480, 543, '700 34px Inter', '#fff', 'center'); SCR.t.needsUpdate = true; }
+  // cámaras
+  const s = Math.sin(t * .4);
+  camL.position.set(-20 + .4 + s * .6, 3.2, 11.8 - ease(prog(t, SC[2], 2)) * 1.0); camL.lookAt(-20 + .3, 2.55, 0);
+  const zoom = ease(prog(t, SC[3], 1.5)) * (1 - ease(prog(t, SC[4], 1)));
+  camS.position.set(20 + .8 + s * .6 + zoom * .9, 3.2, 11.6 - zoom * 1.6); camS.lookAt(20 + .5 + zoom * .9, 2.45, 0);
+  renderer.setClearColor(0x111111); renderer.clear();
+  renderer.setViewport(0, 990, 1080, 930); renderer.setScissor(0, 990, 1080, 930); renderer.render(scene, camL);
+  renderer.setViewport(0, 0, 1080, 930); renderer.setScissor(0, 0, 1080, 930); renderer.render(scene, camS);
+  const e = ease(prog(t, SC[5] + .1, .6)); const el = document.getElementById('end'); el.style.opacity = e; el.style.transform = `scale(${.94 + .06 * e})`;
+};
+const go = () => window.seek(0); if (logo.complete) go(); else logo.onload = go;
+</script></body></html>

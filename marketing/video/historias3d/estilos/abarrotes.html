@@ -1,0 +1,213 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Don Teo y Sofi (5 estilos 3D)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Historia de ejemplo con dos voces (Don Teo: Teodoro, Sofi: Renata) y cinco estilos 3D. Servicio: Punto de venta desde $5,999. 38 s */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111;font-family:Inter}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.brand{position:absolute;top:50px;left:40px;display:flex;align-items:center;gap:14px;padding:10px 24px 10px 14px;border-radius:50px;background:#0b0b0bcc;color:#fff;font:700 28px "Space Grotesk";letter-spacing:.08em;z-index:5}
+.brand i{width:54px;height:42px;background:url(../../logo-safepixel.png) center/contain no-repeat}
+.tag{position:absolute;top:62px;right:40px;padding:10px 18px;border-radius:30px;background:#ffffffd9;color:#333;font:700 20px Inter;letter-spacing:.12em;z-index:5}
+#who{position:absolute;left:0;right:0;top:1290px;text-align:center;z-index:6}
+#who span{display:inline-block;padding:10px 30px;border-radius:40px;font:700 40px Fredoka;color:#111;border:6px solid #111;box-shadow:0 8px 0 #111}
+#kara{position:absolute;left:36px;right:36px;top:1390px;text-align:center;font:700 100px/1.06 Fredoka;z-index:6}
+#kara span{color:#fff;-webkit-text-stroke:16px #111;paint-order:stroke fill;display:inline-block;margin:0 .13em}
+#wipe{position:absolute;inset:0;z-index:8;pointer-events:none}
+.end{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#ff2e88 0,#7b2cff 45%,#14002e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;opacity:0;z-index:7}
+.end .lo{width:230px;height:180px;background:url(../../logo-safepixel.png) center/contain no-repeat}
+.end .q{font:700 84px/1.04 Fredoka;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill}
+.end h2{font:700 66px/1.05 Fredoka;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill}.end h2 b{display:block;color:#ffe600;font-size:190px}
+.end .s{font:700 40px Inter;color:#fff;opacity:.92}
+.wa{display:inline-flex;align-items:center;gap:16px;padding:26px 50px;border-radius:70px;background:#25d366;color:#fff;font:800 52px Inter;box-shadow:0 12px 0 #128c4a;border:6px solid #111}
+.wa svg{width:56px;height:56px;fill:#fff}
+#kara span.on{transform:scale(1.1)}
+</style></head><body><div class="stage">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="brand"><i></i>SAFE PIXEL</div><div class="tag">HISTORIA DE EJEMPLO</div>
+<div id="who"></div><div id="kara"></div>
+<canvas id="wipe" width="1080" height="1920"></canvas>
+<div class="end" id="end"><div class="lo"></div><div class="q">¿Sigues con<br>la libreta?</div><h2>Punto de venta<b style="font-size:130px;margin-top:10px">¡Cotiza ahora!</b></h2><div class="s">Cobra · Tickets · Corte de caja · Inventario</div>
+ <span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>55 6780 7245</span></div>
+</div>
+<script src="../three.min.js"></script><script src="../logo-data.js"></script><script src="abarrotes-timeline.js"></script><script src="motor.js"></script>
+<script>
+// Historia de ejemplo: Abarrotes Don Teo (Teodoro) y su hija Sofi (Renata) · Punto de venta desde $5,999
+window.SPK = { T: ['DON TEO', '#ffd21f'], D: ['SOFI', '#c18bff'] }; window.END = 32.87; window.CUT = [23.58, 2.88];
+const TEO = { skin: 0xc68a5a, shirt: 0xffffff, pants: 0x3a3a52, mustache: 0xdddddd, gray: 0xcfcfcf, glasses: true, sleeves: true, apron: ['ABARROTES', 'DON TEO'], apronColor: '#1e8449' };
+const SOFI = { skin: 0xe0a882, shirt: 0x9b59ff, pants: 0x1f3a93, hair: 0x1a0f0a, ponytail: true, lashes: true, earrings: true, lips: 0xc2185b, nose: 0xe39a72 };
+const PC = [0xe74c3c, 0xf39c12, 0x27ae60, 0x2e86de, 0x8e44ad, 0xf1c40f];
+function soda(K, p, x, y, z, col, s = 1) { const g = new THREE.Group(); g.position.set(x, y, z); g.scale.setScalar(s); p.add(g);
+  K.add(new THREE.CylinderGeometry(.13, .13, .5, 12), col, 0, .25, 0, g, false); K.add(new THREE.CylinderGeometry(.05, .1, .2, 10), col, 0, .6, 0, g, false); K.add(new THREE.CylinderGeometry(.06, .06, .05, 10), 0xffffff, 0, .72, 0, g, false);
+  K.add(new THREE.CylinderGeometry(.135, .135, .16, 12), 0xffffff, 0, .28, 0, g, false); return g; }
+function goods(K, p, x, y, z, i) { return i % 2 ? K.add(new THREE.BoxGeometry(.4, .55, .3), PC[i % 6], x, y + .28, z, p, false) : K.add(new THREE.CylinderGeometry(.15, .15, .4, 12), PC[i % 6], x, y + .2, z, p, false); }
+function notebook(K, p) { const T = ctex(600, 440); STATIC.push(() => { const c = T.c; c.fillStyle = '#fffbe6'; c.fillRect(0, 0, 600, 440); c.strokeStyle = '#9ec5ff'; c.lineWidth = 3; for (let y = 60; y < 440; y += 42) { c.beginPath(); c.moveTo(0, y); c.lineTo(600, y); c.stroke(); }
+    c.strokeStyle = '#ff6b6b'; c.beginPath(); c.moveTo(70, 0); c.lineTo(70, 440); c.stroke();
+    ['Doña Mary  $ ?? ', 'Don Pepe  fiado', 'Lupe  ¿pagó?', 'refrescos ???', '~~~~~~~~'].forEach((s, i) => { txt(c, s, 90, 40 + i * 84, '700 44px "Comic Sans MS", Fredoka', ['#1a3c8f', '#c0392b', '#1a3c8f', '#c0392b', '#555'][i]); });
+    c.strokeStyle = '#c0392b'; c.lineWidth = 6; c.beginPath(); c.moveTo(380, 60); c.lineTo(560, 120); c.moveTo(380, 120); c.lineTo(560, 60); c.stroke(); T.t.needsUpdate = true; });
+  const g = new THREE.Group(); p.add(g); K.add(new THREE.BoxGeometry(1.62, 1.2, .06), 0x2b4a8f, 0, 0, -.04, g, false);
+  const pg = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.1), new THREE.MeshBasicMaterial({ map: T.t, toneMapped: false })); pg.userData.noOut = true; g.add(pg); return g; }
+const Q = { bg: '#fff', f: '700 60px Fredoka', h: 150, w: 600, r: 40 };
+
+// MUNDO A — Caricatura cálida: la tienda de abarrotes
+function worldShop() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xfff1b8); const K = Object.assign(mk(scene, 'warm'), { scene }); const { add } = K;
+  scene.add(new THREE.HemisphereLight(0xfffbe6, 0x8a6a4a, .9)); const s = new THREE.DirectionalLight(0xffffff, .8); s.position.set(4, 9, 7); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); Object.assign(s.shadow.camera, { left: -9, right: 9, top: 9, bottom: -3 }); scene.add(s);
+  add(new THREE.PlaneGeometry(60, 30), 0xfff1b8, 0, 10, -2.4, scene, false);
+  for (let i = -6; i <= 6; i++) add(new THREE.BoxGeometry(.5, 30, .02), i % 2 ? 0xffe27a : 0xfff1b8, i, 10, -2.38, scene, false);
+  const fl = add(new THREE.PlaneGeometry(90, 90), 0x8d6e63, 0, 0, 0, scene, false); fl.rotation.x = -Math.PI / 2;
+  add(new THREE.BoxGeometry(6.2, 1.5, 1.3), 0x1e8449, 0, .75, .8); add(new THREE.BoxGeometry(6.4, .14, 1.6), 0xfff6d8, 0, 1.55, .8);
+  for (let k = 0; k < 6; k++) goods(K, scene, -2.7 + k * .45, 1.62, .9, k);
+  const reg = add(new THREE.BoxGeometry(1, .6, .7), 0x555566, 2.2, 1.92, .8); add(new THREE.BoxGeometry(.8, .35, .05), 0x9fe8ff, 2.2, 2.25, .55, scene, false);
+  for (let r = 0; r < 3; r++) { add(new THREE.BoxGeometry(5, .12, .6), 0x8b5a2b, -3.6, 2.4 + r * 1.1, -2.0); for (let k = 0; k < 9; k++) goods(K, scene, -5.8 + k * .55, 2.46 + r * 1.1, -1.95, k + r); }
+  add(new THREE.BoxGeometry(2, 3.4, 1), 0xdfe6e9, 3.8, 1.7, -1.7); add(new THREE.PlaneGeometry(1.7, 3), new THREE.MeshStandardMaterial({ color: 0xbfefff, transparent: true, opacity: .35 }), 3.8, 1.8, -1.18, scene, false);
+  const sod = []; for (let r = 0; r < 3; r++) for (let k = 0; k < 4; k++) sod.push(soda(K, scene, 3.2 + k * .4, .5 + r * 1.0, -1.5, PC[(k + r) % 3], .9));
+  const SIGN = ctex(1400, 420); STATIC.push(() => { const c = SIGN.c; c.clearRect(0, 0, SIGN.w, SIGN.h); rr(c, 10, 10, 1380, 400, 70); c.fillStyle = '#1e8449'; c.fill(); c.lineWidth = 18; c.strokeStyle = '#ffd21f'; c.stroke(); txt(c, '🛒 ABARROTES DON TEO', 700, 215, '700 120px Fredoka', '#fff', 'center'); SIGN.t.needsUpdate = true; });
+  add(new THREE.PlaneGeometry(4.6, 1.38), new THREE.MeshStandardMaterial({ map: SIGN.t, roughness: .6 }), 0, 6.6, -2.3, scene, false);
+  const teo = person(K, TEO); teo.g.position.set(-.6, 0, -.6); scene.add(teo.g);
+  const nb = notebook(K, scene);
+  const sofi = person(K, SOFI); sofi.g.position.set(-2.0, 0, 2.7); sofi.baseRotY = .75; scene.add(sofi.g);
+  const cr = crowd(K);
+  const conf = confetti(K)(31.8);
+  const qs = [['¿?', 1.0, -1.9, 5.5, 260], ['¿Quién me debe? 🤔', 1.6, .8, 5.9, 700], ['Doña Mary: ¿pagó?', 2.6, -1.4, 6.8, 700], ['$ ???', 4.2, 1.1, 7.0, 360], ['📒😵', 5.2, -.2, 7.6, 300]]
+    .map(([q, at, x, y, w]) => ({ m: label(K, q, Object.assign({}, Q, { w })), at, x, y }));
+  const ok = [['✅ Venta cobrada', 28.0], ['🧾 Ticket impreso', 28.6], ['📦 Inventario al día', 29.2], ['📊 Corte listo', 29.8]].map(([q, at], i) => ({ m: label(K, q, Object.assign({}, Q, { w: 720, bg: '#dcf8c6', f: '700 58px Inter' })), at, i }));
+  const TK = ctex(400, 900); STATIC.push(() => { const c = TK.c; c.fillStyle = '#fff'; c.fillRect(0, 0, 400, 900); txt(c, 'CORTE DEL DÍA', 200, 70, '700 46px Inter', '#111', 'center'); c.fillStyle = '#111'; c.fillRect(30, 110, 340, 4);
+    ['Ventas ✔', 'Efectivo ✔', 'Tarjeta ✔', 'Tickets ✔', 'Inventario ✔'].forEach((s, i) => txt(c, s, 40, 180 + i * 90, '700 40px Inter', '#222')); c.fillRect(30, 640, 340, 4); txt(c, '¡Cuadra! 🎉', 200, 720, '700 52px Fredoka', '#1e8449', 'center'); TK.t.needsUpdate = true; });
+  const tick = add(new THREE.PlaneGeometry(1.2, 2.7), new THREE.MeshBasicMaterial({ map: TK.t, toneMapped: false, side: THREE.DoubleSide }), 0, 0, 0, scene, false);
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+  return { scene, cam, update(t) {
+    const A = t < 6.75; sofi.g.visible = !A; cr.forEach(p => p.g.visible = !A); nb.visible = A;
+    qs.forEach(q => { if (!A) return q.m.visible = false; popIn(q.m, t, q.at, .3, .75); q.m.position.set(q.x, q.y + Math.sin(t * 5 + q.at) * .06, .3); q.m.rotation.z = Math.sin(t * 6 + q.at) * .06; });
+    ok.forEach(o => { if (A) return o.m.visible = false; popIn(o.m, t, o.at, .3, .62); o.m.position.set(-.9 + (o.i % 2) * 2.6, 7.3 - Math.floor(o.i / 2) * .75, 1.5); o.m.lookAt(cam.position); });
+    if (A) { tick.visible = false; cam.position.set(lerp(0, -.4, ease(t / 6)), lerp(4.6, 4.4, t / 6), lerp(15, 12.8, ease(t / 6))); cam.lookAt(-.3, 4.2, 0);
+      pose(teo, t, { phone: 1, scratch: t > 4.4 ? 1 : 0, sad: .4 }, talking(t, 'T'));
+      nb.position.set(-.6 + Math.sin(t * 2) * .05, 2.55, .55); nb.rotation.set(-.5, 0, Math.sin(t * 1.5) * .08); if (t > 4.4) nb.position.set(-.85, 2.45, .55); }
+    else { const lt = t - 27.5; cam.position.set(lerp(9, 6.5, ease(lt / 3)), lerp(8.5, 7.6, ease(lt / 3)), lerp(17, 15.5, ease(lt / 3))); cam.lookAt(.3, 3.6, .6);
+      pose(teo, t, { jump: t > 27.8 && t < 31.6 ? 1 : 0, proud: t > 27.8 ? 1 : 0 }, talking(t, 'T'));
+      const k = ease(prog(lt, .5, 1.2)); tick.visible = k > .01; tick.scale.set(1, Math.max(.01, k), 1); tick.position.set(.85, 5.6 - 1.35 * k, .3); tick.rotation.z = -.15 + Math.sin(t * 4) * .04;
+      pose(sofi, t, { thumbs: t > 31.7 ? 1 : 0, look: -.3, point: t < 31.7 ? .4 : 0 }, talking(t, 'D'));
+      cr.forEach((p, i) => { const arrive = ease(prog(lt, 1.2 + i * .2, 1.1)); p.g.position.set(lerp(12 + i * 1.2, 1.2 + i * .95, arrive), 0, 2.5 + (i % 2)); p.g.rotation.y = lerp(-1.5, -2.6, arrive); pose(p, t + i, { wave: arrive * (i % 2), thumbs: (i + 1) % 2 * arrive }, false); }); }
+    conf(t);
+  } };
+}
+
+// MUNDO B — Plastilina: la libreta se moja, se pierde y no avisa
+function worldClay() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xe6f0ff); const K = Object.assign(mk(scene, 'clay'), { scene }); const { add } = K;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8b8ff, .9)); const s = new THREE.DirectionalLight(0xffffff, .7); s.position.set(5, 10, 6); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); Object.assign(s.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); scene.add(s);
+  add(new THREE.CylinderGeometry(7.5, 7.5, .8, 64), 0xffe7a8, 0, -.4, 0);
+  add(new THREE.BoxGeometry(4.2, 2.6, 2.6), 0x7ed6a5, -2.6, 1.3, -2.6); const rf = add(new THREE.ConeGeometry(3.2, 1.4, 4), 0x1e8449, -2.6, 3.3, -2.6); rf.rotation.y = Math.PI / 4;
+  const SG = ctex(600, 200); STATIC.push(() => { const c = SG.c; c.clearRect(0, 0, 600, 200); rr(c, 6, 6, 588, 188, 40); c.fillStyle = '#1e8449'; c.fill(); txt(c, 'DON TEO', 300, 105, '700 90px Fredoka', '#fff', 'center'); SG.t.needsUpdate = true; });
+  add(new THREE.PlaneGeometry(2.2, .73), new THREE.MeshStandardMaterial({ map: SG.t, roughness: 1 }), -2.6, 2.0, -1.28, scene, false);
+  // repisa con productos que se acaban
+  add(new THREE.BoxGeometry(3.6, .15, .9), 0x8b5a2b, 2.6, 1.2, -2.6); add(new THREE.BoxGeometry(3.6, .15, .9), 0x8b5a2b, 2.6, 2.3, -2.6);
+  const items = []; for (let r = 0; r < 2; r++) for (let k = 0; k < 6; k++) items.push(goods(K, scene, 1.2 + k * .55, 1.28 + r * 1.1, -2.6, k + r));
+  const nb = notebook(K, scene); nb.scale.setScalar(2.2);
+  const cloud = new THREE.Group(); scene.add(cloud); [[-.6, 0], [0, .25], [.6, 0], [0, -.1]].forEach(([x, y]) => add(new THREE.SphereGeometry(.7, 16, 12), 0xb0bec5, x, y, 0, cloud));
+  const drops = []; for (let i = 0; i < 24; i++) { const d = add(new THREE.SphereGeometry(.07, 8, 6), new THREE.MeshStandardMaterial({ color: 0x3fa9ff }), 0, 0, 0, scene, false); d.userData = { x: (Math.random() - .5) * 2, z: (Math.random() - .5) * .8, o: Math.random() }; drops.push(d); }
+  const L1 = label(K, '💧 ¡Se moja!', Q), L2 = label(K, '💨 ¡Se pierde!', Q), L3 = label(K, '🤷 ¿Qué falta?', Object.assign({}, Q, { w: 640 }));
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 100); const fr = 8.5; cam.left = -fr * W / H; cam.right = fr * W / H; cam.top = fr; cam.bottom = -fr; cam.updateProjectionMatrix();
+  return { scene, cam, update(t) {
+    const lt = t - 6.75; const ang = .25 + lt * .06; cam.position.set(Math.sin(ang) * 20, 14, Math.cos(ang) * 20); cam.lookAt(.3, 2.4, -1.2); cam.zoom = 1.05; cam.updateProjectionMatrix();
+    const fly = ease(prog(lt, 2.5, 1.0)); nb.position.set(-.4 + fly * 6, 1.2 + fly * 7, 1.6 - fly * 3); nb.rotation.set(-1.1 + fly * 6, fly * 4, fly * 3); nb.visible = fly < .98;
+    const rain = lt > .9 && lt < 2.6; cloud.visible = rain; cloud.position.set(-.4, 4.4, 1.6);
+    drops.forEach(d => { const u = d.userData; d.visible = rain; const ph = ((lt * 1.6 + u.o) % 1); d.position.set(-.4 + u.x, 4.0 - ph * 2.7, 1.6 + u.z); });
+    nb.children[1].material.color.setHex(lt > 1.4 ? 0x9fc3ff : 0xffffff);
+    popIn(L1, lt, 1.0, .35, 2.2); L1.position.set(-1.5, 6.4, 2); L1.quaternion.copy(cam.quaternion); L1.visible = L1.visible && lt < 2.6;
+    popIn(L2, lt, 2.5, .35, 2.2); L2.position.set(1.0, 7.4, 1); L2.quaternion.copy(cam.quaternion); L2.visible = L2.visible && lt < 3.4;
+    items.forEach((m, i) => { m.visible = lt < 3.4 + i * .12; });
+    popIn(L3, lt, 3.5, .35, 2.2); L3.position.set(1.8, 5.2, -1); L3.quaternion.copy(cam.quaternion);
+  } };
+}
+
+// MUNDO C — Cómic pop: "siempre lo he hecho así" y el precio
+function worldPop() {
+  const scene = new THREE.Scene(); const K = Object.assign(mk(scene, 'toon'), { scene }); const { add } = K;
+  const BG = ctex(1080, 1920); scene.background = BG.t;
+  scene.add(new THREE.AmbientLight(0xffffff, .55)); const s = new THREE.DirectionalLight(0xffffff, .9); s.position.set(3, 6, 8); scene.add(s);
+  const teo = person(K, Object.assign({}, TEO, { flat: true })); scene.add(teo.g); outline(teo.g, .06);
+  const sofi = person(K, Object.assign({}, SOFI, { flat: true })); scene.add(sofi.g); outline(sofi.g, .06);
+  const tg = label(K, '📒 ¡ASÍ LO HAGO!', { bg: '#fff', w: 860, h: 190, f: '700 92px Fredoka', col: '#1a3c8f' });
+  const nb = notebook(K, scene); nb.scale.setScalar(1.4);
+  const desde = label(K, 'Desde', { bg: '#ffe600', w: 380, h: 150, f: '700 80px Fredoka' });
+  const price = label(K, '$5,999', { bg: '#fff', w: 820, h: 300, f: '700 210px Fredoka', col: '#e63946', r: 60 });
+  const pos = label(K, '🧾 Punto de venta', { bg: '#1e8449', col: '#fff', w: 820, h: 170, f: '700 74px Fredoka' });
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+  return { scene, cam, update(t) {
+    const A = t < 20; rays(BG.c, t, A ? '#ffe600' : '#2ee6a6', A ? '#ffb800' : '#14c98b'); BG.t.needsUpdate = true;
+    teo.g.visible = tg.visible = nb.visible = A; sofi.g.visible = !A; [desde, price, pos].forEach(m => m.visible = !A);
+    if (A) { const lt = t - 12.15; pose(teo, t, { cross: ease(prog(lt, .1, .3)), proud: 0, look: Math.sin(t * 2) * .15 }, talking(t, 'T'));
+      popIn(tg, lt, .25, .4, .95); tg.position.set(0, 7.7, .5); tg.rotation.z = Math.sin(t * 5) * .05;
+      const k = popIn(nb, lt, .5, .4, 1.4); nb.position.set(1.5, 5.6 + Math.sin(t * 3) * .1, .8); nb.rotation.set(0, -.3, .2);
+      cam.position.set(Math.sin(lt * .5) * 1.2, 4.2, 15 - lt * .6); cam.lookAt(0, 4.3, 0); }
+    else { const lt = t - 23.5; pose(sofi, t, { point: t < 26.3 ? ease(prog(lt, .1, .3)) : 0, thumbs: t > 26.3 ? 1 : 0, look: .2 }, talking(t, 'D'));
+      sofi.g.position.set(-1.3, 0, 0); sofi.g.rotation.y = .4;
+      popIn(pos, lt, .05, .4, .95); pos.position.set(.6, 8.2, .3);
+      popIn(desde, t, 23.6, .35, .9); desde.position.set(.2, 7.25, .7); desde.rotation.z = -.08;
+      popIn(price, t, 23.9, .45, .85); price.position.set(.9, 6.1 + Math.sin(t * 3) * .1, .6); price.rotation.z = -.06 + Math.sin(t * 4) * .03;
+      cam.position.set(0, 5.0, 17.5); cam.lookAt(0, 5.0, 0); }
+  } };
+}
+
+// MUNDO D — Holograma: el punto de venta cobra, da ticket y hace el corte
+function worldHolo() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x020814); scene.fog = new THREE.Fog(0x020814, 12, 40); const K = Object.assign(mk(scene, 'holo'), { scene }); const { add } = K;
+  const grid = new THREE.GridHelper(60, 60, 0x00e5ff, 0x0a3a66); scene.add(grid);
+  const sofi = person(K, SOFI); sofi.g.position.set(-1.9, 0, 1.5); sofi.baseRotY = .5; scene.add(sofi.g);
+  const orb = []; for (let i = 0; i < 12; i++) { const m = i % 2 ? soda(K, scene, 0, 0, 0, 0x00e5ff, 1.6) : goods(K, scene, 0, 0, 0, i); if (!(i % 2)) m.material = new THREE.MeshBasicMaterial({ color: 0xff2e88, wireframe: true }); m.userData = { a: i / 12 * Math.PI * 2, y: 1 + (i % 5) * 1.4 }; orb.push(m); }
+  const panel = new THREE.Group(); panel.position.set(1.0, 4.6, 0); panel.rotation.y = -.18; scene.add(panel);
+  const PG = ctex(800, 1100); add(new THREE.PlaneGeometry(3.6, 4.95), new THREE.MeshBasicMaterial({ map: PG.t, transparent: true, toneMapped: false, depthWrite: false }), 0, 0, 0, panel, false);
+  panel.add(new THREE.Mesh(new THREE.BoxGeometry(3.8, 5.15, .1), new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true })));
+  const TK = ctex(360, 620); const tick = add(new THREE.PlaneGeometry(1.1, 1.9), new THREE.MeshBasicMaterial({ map: TK.t, toneMapped: false, transparent: true }), 0, 0, 0, scene, false);
+  STATIC.push(() => { const c = TK.c; c.fillStyle = '#f5fbff'; c.fillRect(0, 0, 360, 620); txt(c, 'TICKET', 180, 60, '700 50px Inter', '#111', 'center'); c.fillStyle = '#111'; c.fillRect(20, 100, 320, 3);
+    [['Refresco 600', '$18'], ['Pan de caja', '$45'], ['Leche 1 L', '$28']].forEach(([a, b], i) => { txt(c, a, 24, 160 + i * 70, '700 32px Inter', '#222'); txt(c, b, 336, 160 + i * 70, '700 32px Inter', '#222', 'right'); });
+    c.fillRect(20, 380, 320, 3); txt(c, 'TOTAL', 24, 440, '800 40px Inter', '#111'); txt(c, '$91', 336, 440, '800 40px Inter', '#111', 'right'); txt(c, '¡Gracias! 🛒', 180, 540, '700 40px Fredoka', '#1e8449', 'center'); TK.t.needsUpdate = true; });
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+  return { scene, cam, update(t) {
+    const lt = t - 14.35; pose(sofi, t, { point: ease(prog(lt, .3, .4)) }, talking(t, 'D'));
+    sofi.g.traverse(o => { if (o.material && o.material.opacity !== undefined) o.material.opacity = .6 + .3 * Math.sin(t * 9 + o.id); });
+    cam.position.set(Math.sin(lt * .18) * 2 + .2, 4.6, 17.5 - lt * .3); cam.lookAt(.2, 4.6, 0);
+    orb.forEach((m, i) => { const u = m.userData, a = u.a + lt * .6; m.position.set(Math.cos(a) * 5.5, u.y + Math.sin(lt * 2 + i) * .2, Math.sin(a) * 5.5 - 1); m.rotation.y = a; });
+    const c = PG.c; c.clearRect(0, 0, 800, 1100); c.strokeStyle = '#00e5ff'; c.lineWidth = 4;
+    rr(c, 20, 20, 760, 100, 20); c.fillStyle = '#00e5ff22'; c.fill(); c.stroke(); txt(c, 'Punto de venta · Don Teo', 50, 72, '700 40px Inter', '#bff8ff');
+    [['Refresco 600 ml', '$18', 14.6], ['Pan de caja', '$45', 14.9], ['Leche 1 L', '$28', 15.2]].forEach(([a, b, at], i) => { const k = ease(prog(t, at, .3)); if (k <= 0) return; c.globalAlpha = k; rr(c, 20, 150 + i * 110, 760, 90, 18); c.fillStyle = '#00e5ff18'; c.fill(); c.stroke(); txt(c, a, 50, 195 + i * 110, '700 40px Inter', '#fff'); txt(c, b, 750, 195 + i * 110, '700 40px Inter', '#ffe600', 'right'); c.globalAlpha = 1; });
+    const paid = t > 16.6; const kb = prog(t, 15.5, .3); if (kb > 0) { c.globalAlpha = kb; const pulse = paid ? 1 : 1 + Math.sin(t * 12) * .03; c.save(); c.translate(400, 560); c.scale(pulse, pulse); rr(c, -300, -60, 600, 120, 60); c.fillStyle = paid ? '#25d366' : '#ff2e88'; c.fill(); txt(c, paid ? '✅ COBRADO' : 'COBRAR  $91', 0, 4, '800 54px Inter', '#fff', 'center'); c.restore(); c.globalAlpha = 1; }
+    const kc = ease(prog(t, 18.0, .4)); if (kc > 0) { c.globalAlpha = kc; rr(c, 20, 700, 760, 360, 26); c.fillStyle = '#ffe60022'; c.fill(); c.strokeStyle = '#ffe600'; c.stroke(); txt(c, '📊 Corte de caja', 400, 770, '700 52px Fredoka', '#ffe600', 'center');
+      ['Ventas del día ✔', 'Efectivo y tarjeta ✔', 'Todo cuadra ✔'].forEach((s, i) => txt(c, s, 400, 850 + i * 66, '700 40px Inter', '#fff', 'center')); c.globalAlpha = 1; }
+    PG.t.needsUpdate = true;
+    const kt = ease(prog(t, 17.0, .7)); tick.visible = kt > .01; tick.position.set(2.25, 4.0 - kt * .8, 1.2); tick.scale.set(1, Math.max(.01, kt), 1); tick.rotation.z = -.1;
+    grid.position.z = (lt * 2) % 1;
+  } };
+}
+
+// MUNDO E — Neón nocturno: el refri se vacía y el sistema avisa
+function worldNeon() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0420); scene.fog = new THREE.Fog(0x0a0420, 10, 40); const K = Object.assign(mk(scene, 'neon'), { scene }); const { add } = K;
+  scene.add(new THREE.HemisphereLight(0x6a4cff, 0x110022, .6));
+  const pink = new THREE.PointLight(0xff2e88, 2.2, 18); pink.position.set(-3, 4, 3); scene.add(pink); const cyan = new THREE.PointLight(0x00e5ff, 2.4, 14); cyan.position.set(2.5, 3, 2); scene.add(cyan);
+  const fl = add(new THREE.PlaneGeometry(90, 90), new THREE.MeshStandardMaterial({ color: 0x120a2a, roughness: .2, metalness: .6 }), 0, 0, 0, scene, false); fl.rotation.x = -Math.PI / 2;
+  add(new THREE.PlaneGeometry(60, 30), new THREE.MeshStandardMaterial({ color: 0x1b1240 }), 0, 10, -3, scene, false);
+  const N = ctex(900, 300); STATIC.push(() => { const c = N.c; c.clearRect(0, 0, 900, 300); c.shadowColor = '#ff2e88'; c.shadowBlur = 40; txt(c, 'ABIERTO', 450, 150, '700 160px Fredoka', '#ffc2e0', 'center'); N.t.needsUpdate = true; });
+  add(new THREE.PlaneGeometry(3.4, 1.13), new THREE.MeshBasicMaterial({ map: N.t, transparent: true }), -1.4, 8.4, -2.9, scene, false);
+  // refri con refrescos
+  const fr = new THREE.Group(); fr.position.set(1.6, 0, -1.2); scene.add(fr); add(new THREE.BoxGeometry(2.6, 4.4, 1.2), 0x2a2a44, 0, 2.2, 0, fr); add(new THREE.PlaneGeometry(2.2, 3.8), new THREE.MeshBasicMaterial({ color: 0x0a5a7a, transparent: true, opacity: .5 }), 0, 2.3, .61, fr, false);
+  const sods = []; for (let r = 0; r < 3; r++) for (let k = 0; k < 5; k++) sods.push(soda(K, fr, -.8 + k * .4, .7 + r * 1.2, .2, PC[(k + r) % 3], 1));
+  const teo = person(K, TEO); scene.add(teo.g); teo.g.position.set(-1.15, 0, 1); teo.baseRotY = .45;
+  const AL = ctex(700, 520); const alert = add(new THREE.PlaneGeometry(3.2, 2.38), new THREE.MeshBasicMaterial({ map: AL.t, toneMapped: false, transparent: true }), 0, 0, 0, scene, false);
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+  return { scene, cam, update(t) {
+    const lt = t - 19.3; pose(teo, t, { shock: t < 21.4 ? ease(prog(lt, .4, .3)) : 0, point: t > 21.6 ? .8 : 0, look: t > 21.6 ? .4 : .3 }, talking(t, 'T'));
+    cam.position.set(Math.sin(lt * .3) * .5, 4.3, 15 - lt * .3); cam.lookAt(0, 4.0, 0);
+    sods.forEach((s, i) => s.visible = t < 19.8 + i * .09 || i % 5 === 0 && i < 10 && t < 21.0 + i * .02);
+    cyan.intensity = 2.4 + Math.sin(t * 6) * .3;
+    const k = back(prog(t, 21.6, .45)); alert.visible = k > .02; alert.scale.setScalar(Math.max(.01, k) * .8); alert.position.set(.8, 6.0 + Math.sin(t * 3) * .08, 1.4);
+    const c = AL.c, fl2 = (t * 3 | 0) % 2; c.clearRect(0, 0, 700, 520); rr(c, 10, 10, 680, 500, 40); c.fillStyle = fl2 ? '#ffe600' : '#ffd000'; c.fill(); c.lineWidth = 14; c.strokeStyle = '#111'; c.stroke();
+    txt(c, '⚠️ Inventario bajo', 350, 110, '700 66px Fredoka', '#111', 'center'); txt(c, 'Refresco 600 ml', 350, 230, '700 54px Inter', '#111', 'center');
+    rr(c, 150, 290, 400, 110, 55); c.fillStyle = '#e63946'; c.fill(); txt(c, 'Quedan 3', 350, 347, '800 58px Inter', '#fff', 'center'); txt(c, 'Pide antes de que se acabe', 350, 450, '700 36px Inter', '#333', 'center'); AL.t.needsUpdate = true;
+  } };
+}
+
+const WS = worldShop(), WC = worldClay(), WP = worldPop(), WH = worldHolo(), WN = worldNeon();
+motorRun([[0, WS], [6.75, WC], [12.15, WP], [14.35, WH], [19.3, WN], [27.5, WS], [VT(END), null]], WS);
+</script></body></html>

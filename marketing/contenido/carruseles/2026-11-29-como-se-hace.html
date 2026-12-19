@@ -1,0 +1,248 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono&family=Inter:ital,wght@0,500;0,600;1,600&display=swap" rel="stylesheet">
+<style>
+  /* Carruseles educativos 1080x1350 (4:5). Cada diapositiva se elige con #id (w1..w7 web, c1..c7 chatbot). */
+  html,body{margin:0;width:1080px;height:1350px;background:#070707;color:#f2f2f2;font-family:Inter}
+  .s{position:relative;width:1080px;height:1350px;overflow:hidden;padding:100px 90px 90px;box-sizing:border-box;
+     background:radial-gradient(ellipse at 50% 35%,#1f1f1f,#070707 65%);display:none;flex-direction:column}
+  .s.on{display:flex}
+  .grid{position:absolute;inset:0;opacity:.16;pointer-events:none;
+     background-image:linear-gradient(#ffffff22 2px,transparent 2px),linear-gradient(90deg,#ffffff22 2px,transparent 2px);background-size:90px 90px}
+  .top{display:flex;justify-content:space-between;align-items:center;position:relative}
+  .mono{font:400 26px "Space Mono";letter-spacing:.14em;color:#8c8c8c;text-transform:uppercase}
+  .brand{font:700 32px "Space Grotesk";display:flex;gap:12px;align-items:center}
+  .brand i{width:64px;height:50px;background:url(../../video/logo-safepixel.png) center/contain no-repeat}
+  .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:48px;position:relative}
+  h1{font:700 112px/1.0 "Space Grotesk";letter-spacing:-.045em;margin:0;color:#9a9a9a}
+  h1 b{color:#fff} h1 em{font-family:Inter;font-style:italic;font-weight:600;color:#fff}
+  h2{font:700 84px/1.02 "Space Grotesk";letter-spacing:-.04em;margin:0;color:#fff}
+  h2 span{color:#8c8c8c}
+  .step{font:700 30px "Space Mono";letter-spacing:.12em;color:#070707;background:#f2f2f2;padding:10px 22px;border-radius:12px;align-self:flex-start}
+  p.lead{font:500 40px/1.35 Inter;color:#cfcfcf;margin:0}
+  p.lead b{color:#fff}
+  .list div{display:flex;gap:26px;align-items:flex-start;padding:24px 0;border-bottom:2px solid #262626;font:600 40px/1.25 "Space Grotesk"}
+  .list div i{flex:none;width:46px;height:46px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;font:700 24px "Space Mono";font-style:normal;margin-top:2px}
+  .list small{display:block;font:500 28px/1.35 Inter;color:#9a9a9a;margin-top:6px}
+  .foot{position:relative;display:flex;justify-content:space-between;align-items:center;font:400 26px "Space Mono";color:#7d7d7d;letter-spacing:.1em}
+  .dots{display:flex;gap:10px}.dots u{width:14px;height:14px;border-radius:50%;background:#3a3a3a}.dots u.on{background:#fff;width:40px;border-radius:8px}
+  .swipe{color:#fff}
+  .cta{position:relative;display:flex;justify-content:space-between;align-items:center;padding:34px 44px;border-radius:30px;background:#f2f2f2;color:#070707}
+  .cta b{font:700 40px "Space Grotesk"} .cta span{font:600 34px Inter}
+  .logo{width:300px;height:236px;background:url(../../video/logo-safepixel.png) center/contain no-repeat}
+  .price{font:700 200px/1 "Space Grotesk";letter-spacing:-.06em;color:#fff}
+  .price small{font-size:52px;color:#7d7d7d;letter-spacing:0}
+  .chips{display:flex;flex-wrap:wrap;gap:16px}
+  .chips span{padding:16px 28px;border:2px solid #333;border-radius:50px;font-size:32px;color:#d4d4d4}
+  /* Ilustraciones */
+  .url{display:flex;align-items:center;gap:18px;background:#f2f2f2;color:#111;border-radius:60px;padding:26px 40px;font:600 44px Inter}
+  .url i{width:26px;height:26px;border-radius:50%;background:#16a34a;flex:none}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .card{border:2px solid #333;border-radius:28px;padding:34px;background:#111}
+  .card b{display:block;font:700 44px "Space Grotesk";margin-bottom:10px}
+  .card span{font:500 29px/1.35 Inter;color:#a8a8a8}
+  .code{background:#0d0d0d;border:2px solid #2a2a2a;border-radius:24px;padding:34px 38px;font:400 30px/1.55 "Space Mono";color:#bdbdbd}
+  .code .k{color:#fff;font-weight:700}.code .c{color:#6f6f6f}.code .r{color:#ff6b8a}
+  .mock{display:flex;gap:34px;align-items:flex-end;justify-content:center}
+  .ph{width:250px;height:440px;border-radius:40px;border:6px solid #3a3a3a;background:#f2f2f2;padding:18px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
+  .pc{width:520px;height:330px;border-radius:20px;border:6px solid #3a3a3a;background:#f2f2f2;padding:18px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
+  .ph u,.pc u{display:block;border-radius:10px;background:#cfcfcf}
+  .ph u.h,.pc u.h{background:#111;height:60px}.ph u.b{background:#25d366;height:44px;width:70%}.pc u.b{background:#25d366;height:40px;width:36%}
+  .ph u.t,.pc u.t{height:18px}.ph u.i,.pc u.i{flex:1;background:#dcdcdc}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .checks span{display:flex;gap:16px;align-items:center;padding:24px 28px;border:2px solid #333;border-radius:22px;font:600 34px "Space Grotesk"}
+  .checks span:before{content:"✓";font:700 34px Inter;color:#070707;background:#fff;border-radius:50%;width:46px;height:46px;display:grid;place-items:center;flex:none}
+  /* Chat */
+  .chat{background:#efeae2;border-radius:30px;padding:30px;display:flex;flex-direction:column;gap:14px;color:#111b21}
+  .chat .m{max-width:78%;padding:18px 24px;border-radius:22px;background:#fff;font:500 32px/1.3 Inter;box-shadow:0 2px 2px #0000001a}
+  .chat .u{align-self:flex-end;background:#d9fdd3}
+  .chat .x{align-self:center;background:#fff3c4;font:600 26px Inter}
+  .chat ol{margin:8px 0 0 34px;padding:0}
+  .flow{display:flex;flex-direction:column;align-items:center;gap:0}
+  .node{border:3px solid #fff;border-radius:24px;padding:22px 34px;font:700 38px "Space Grotesk";background:#111;text-align:center}
+  .node.w{background:#f2f2f2;color:#070707}
+  .ar{width:4px;height:44px;background:#666}
+  .row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%}
+  .row .node{font-size:28px;padding:22px 10px}
+  .bar{height:4px;background:#666;width:76%}
+  .legs{display:grid;grid-template-columns:repeat(4,1fr);width:100%;justify-items:center}.legs i{width:4px;height:36px;background:#666}
+</style></head>
+<body>
+
+<!-- ===================== CARRUSEL 1 · CÓMO SE HACE UNA PÁGINA WEB ===================== -->
+<section class="s" id="w1"><div class="grid"></div>
+  <div class="top"><span class="mono">// Detrás de cámaras</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <h1>Así se <em>hace</em> <b>una página web</b></h1>
+    <p class="lead">Te contamos, paso a paso y sin palabras raras, cómo creamos la página de un negocio.</p>
+    <div class="mock"><div class="pc"><u class="h"></u><u class="t" style="width:70%"></u><u class="t" style="width:45%"></u><u class="b"></u><u class="i"></u></div><div class="ph"><u class="h"></u><u class="t"></u><u class="t" style="width:60%"></u><u class="b"></u><u class="i"></u></div></div>
+  </div>
+  <div class="foot"><div class="dots"><u class="on"></u><u></u><u></u><u></u><u></u><u></u><u></u></div><span class="swipe">DESLIZA →</span></div>
+</section>
+
+<section class="s" id="w2"><div class="grid"></div>
+  <div class="top"><span class="mono">// Paso 1</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <span class="step">PASO 1</span>
+    <h2>Platicamos de <span>tu negocio</span></h2>
+    <div class="list">
+      <div><i>1</i><span>¿Qué vendes y a quién?<small>Para que la página le hable a tus clientes.</small></span></div>
+      <div><i>2</i><span>¿Qué quieres que hagan?<small>Escribirte por WhatsApp, llamarte, cotizar o comprar.</small></span></div>
+      <div><i>3</i><span>Juntamos tu material<small>Logo, fotos, servicios, precios, horarios y ubicación.</small></span></div>
+    </div>
+  </div>
+  <div class="foot"><div class="dots"><u></u><u class="on"></u><u></u><u></u><u></u><u></u><u></u></div><span class="swipe">DESLIZA →</span></div>
+</section>
+
+<section class="s" id="w3"><div class="grid"></div>
+  <div class="top"><span class="mono">// Paso 2</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <span class="step">PASO 2</span>
+    <h2>Dominio <span>y</span> hosting</h2>
+    <div class="url"><i></i>tunegocio.com.mx</div>
+    <div class="duo">
+      <div class="card"><b>Dominio</b><span>Es la dirección de tu página: lo que la gente escribe para encontrarte.</span></div>
+      <div class="card"><b>Hosting</b><span>Es el lugar en internet donde vive tu página, encendido las 24 horas.</span></div>
+    </div>
+    <p class="lead">Con tu dominio también puedes tener <b>correo profesional</b>: contacto@tunegocio.com.mx</p>
+  </div>
+  <div class="foot"><div class="dots"><u></u><u></u><u class="on"></u><u></u><u></u><u></u><u></u></div><span class="swipe">DESLIZA →</span></div>
+</section>
+
+<section class="s" id="w4"><div class="grid"></div>
+  <div class="top"><span class="mono">// Paso 3</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <span class="step">PASO 3</span>
+    <h2>Diseñamos <span>primero para el celular</span></h2>
+    <div class="mock"><div class="ph"><u class="h"></u><u class="t"></u><u class="t" style="width:60%"></u><u class="b"></u><u class="i"></u></div><div class="ph" style="opacity:.55"><u class="i"></u><u class="t"></u><u class="t" style="width:70%"></u><u class="i"></u></div></div>
+    <p class="lead">Usamos los colores de tu marca y <b>te mostramos el diseño antes de programar</b>, para que lo ajustes a tu gusto.</p>
+  </div>
+  <div class="foot"><div class="dots"><u></u><u></u><u></u><u class="on"></u><u></u><u></u><u></u></div><span class="swipe">DESLIZA →</span></div>
+</section>
+
+<section class="s" id="w5"><div class="grid"></div>
+  <div class="top"><span class="mono">// Paso 4</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <span class="step">PASO 4</span>
+    <h2>La programamos</h2>
+    <div class="code"><span class="c">&lt;!-- HTML: la estructura --&gt;</span><br><span class="k">&lt;h1&gt;</span>Taquería La Esquina<span class="k">&lt;/h1&gt;</span><br><span class="c">/* CSS: colores y diseño */</span><br><span class="k">h1</span> { color: <span class="r">#e11d48</span>; }<br><span class="c">// JavaScript: movimiento</span><br><span class="k">boton</span>.onclick = abrirWhatsApp;</div>
+    <div class="list">
+      <div><i>✓</i><span>Botón directo a tu WhatsApp</span></div>
+      <div><i>✓</i><span>Formulario que te llega al correo</span></div>
+    </div>
+  </div>
+  <div class="foot"><div class="dots"><u></u><u></u><u></u><u></u><u class="on"></u><u></u><u></u></div><span class="swipe">DESLIZA →</span></div>
+</section>
+
+<section class="s" id="w6"><div class="grid"></div>
+  <div class="top"><span class="mono">// Paso 5</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <span class="step">PASO 5</span>
+    <h2>Probamos <span>y la publicamos</span></h2>
+    <div class="checks"><span>En celular</span><span>En computadora</span><span>Que cargue rápido</span><span>Formularios</span><span>Alta en Google</span><span>Google Maps</span></div>
+    <p class="lead">Y después de publicarla, <b>te seguimos dando soporte</b>.</p>
+  </div>
+  <div class="foot"><div class="dots"><u></u><u></u><u></u><u></u><u></u><u class="on"></u><u></u></div><span class="swipe">DESLIZA →</span></div>
+</section>
+
+<section class="s" id="w7"><div class="grid"></div>
+  <div class="top"><span class="mono">// ¿Hacemos la tuya?</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body" style="align-items:center;text-align:center">
+    <div class="logo"></div>
+    <h2>Tu página web <span>desde</span></h2>
+    <div class="price">$1,999<small> MXN</small></div>
+    <div class="chips" style="justify-content:center"><span>Diseño para celular</span><span>Botón de WhatsApp</span><span>Formulario</span></div>
+  </div>
+  <div class="cta"><b>Cotiza gratis</b><span>WhatsApp 55 6780 7245</span></div>
+</section>
+
+<!-- ===================== CARRUSEL 2 · CÓMO SE HACE UN CHATBOT ===================== -->
+<section class="s" id="c1"><div class="grid"></div>
+  <div class="top"><span class="mono">// Detrás de cámaras</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <h1>Así se <em>hace</em> <b>un chatbot de WhatsApp</b></h1>
+    <p class="lead">El asistente que contesta a tus clientes aunque estés ocupado o dormido. Te contamos cómo lo armamos.</p>
+    <div class="chat"><div class="m u">Hola, ¿a qué hora abren?</div><div class="m">¡Hola! Abrimos de 9:00 a. m. a 8:00 p. m. ¿Te ayudo con algo más?</div></div>
+  </div>
+  <div class="foot"><div class="dots"><u class="on"></u><u></u><u></u><u></u><u></u><u></u><u></u></div><span class="swipe">DESLIZA →</span></div>
+</section>
+
+<section class="s" id="c2"><div class="grid"></div>
+  <div class="top"><span class="mono">// Paso 1</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <span class="step">PASO 1</span>
+    <h2>Anotamos lo que <span>más te preguntan</span></h2>
+    <div class="checks"><span>Horarios</span><span>Precios</span><span>Ubicación</span><span>Pedidos</span><span>Citas</span><span>Envíos</span></div>
+    <p class="lead">Si tu WhatsApp contesta lo mismo muchas veces al día, <b>eso lo puede responder el bot</b>.</p>
+  </div>
+  <div class="foot"><div class="dots"><u></u><u class="on"></u><u></u><u></u><u></u><u></u><u></u></div><span class="swipe">DESLIZA →</span></div>
+</section>
+
+<section class="s" id="c3"><div class="grid"></div>
+  <div class="top"><span class="mono">// Paso 2</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <span class="step">PASO 2</span>
+    <h2>Diseñamos <span>el camino de la plática</span></h2>
+    <div class="flow">
+      <div class="node w">El cliente escribe "Hola"</div><div class="ar"></div>
+      <div class="node">Menú de opciones</div><div class="ar"></div>
+      <div class="bar"></div><div class="legs"><i></i><i></i><i></i><i></i></div>
+      <div class="row"><div class="node">1 · Pedir</div><div class="node">2 · Precios</div><div class="node">3 · Ubicación</div><div class="node w">4 · Persona</div></div>
+    </div>
+  </div>
+  <div class="foot"><div class="dots"><u></u><u></u><u class="on"></u><u></u><u></u><u></u><u></u></div><span class="swipe">DESLIZA →</span></div>
+</section>
+
+<section class="s" id="c4"><div class="grid"></div>
+  <div class="top"><span class="mono">// Paso 3</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <span class="step">PASO 3</span>
+    <h2>Le cargamos <span>tu información</span></h2>
+    <div class="list">
+      <div><i>✓</i><span>Tu menú, servicios y precios</span></div>
+      <div><i>✓</i><span>Horarios, dirección y formas de pago</span></div>
+      <div><i>✓</i><span>Respuestas con el tono de tu negocio<small>Formal, amigable o como tú le hables a tus clientes.</small></span></div>
+    </div>
+  </div>
+  <div class="foot"><div class="dots"><u></u><u></u><u></u><u class="on"></u><u></u><u></u><u></u></div><span class="swipe">DESLIZA →</span></div>
+</section>
+
+<section class="s" id="c5"><div class="grid"></div>
+  <div class="top"><span class="mono">// Paso 4</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <span class="step">PASO 4</span>
+    <h2>Lo conectamos <span>a tu WhatsApp</span></h2>
+    <p class="lead">Lo configuramos en el número de tu negocio para que conteste automáticamente.</p>
+    <div class="card"><b>Dato importante</b><span>Si tu negocio necesita la API oficial de WhatsApp Business, Meta cobra aparte por conversación. Te lo explicamos antes de empezar, sin sorpresas.</span></div>
+  </div>
+  <div class="foot"><div class="dots"><u></u><u></u><u></u><u></u><u class="on"></u><u></u><u></u></div><span class="swipe">DESLIZA →</span></div>
+</section>
+
+<section class="s" id="c6"><div class="grid"></div>
+  <div class="top"><span class="mono">// Paso 5</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body">
+    <span class="step">PASO 5</span>
+    <h2>Probamos <span>y lo activamos</span></h2>
+    <div class="chat">
+      <div class="m u">¿Hacen pedidos para una fiesta?</div>
+      <div class="m">Claro, te comunico con una persona del equipo.</div>
+      <div class="m x">Una persona del negocio se unió al chat</div>
+    </div>
+    <p class="lead">Cuando el cliente pide algo especial, <b>el bot te pasa la conversación a ti</b>.</p>
+  </div>
+  <div class="foot"><div class="dots"><u></u><u></u><u></u><u></u><u></u><u class="on"></u><u></u></div><span class="swipe">DESLIZA →</span></div>
+</section>
+
+<section class="s" id="c7"><div class="grid"></div>
+  <div class="top"><span class="mono">// ¿Hacemos el tuyo?</span><span class="brand"><i></i>Safe Pixel</span></div>
+  <div class="body" style="align-items:center;text-align:center">
+    <div class="logo"></div>
+    <h2>Chatbot de WhatsApp <span>desde</span></h2>
+    <div class="price">$2,499<small> MXN</small></div>
+    <div class="chips" style="justify-content:center"><span>Contesta 24/7</span><span>Toma pedidos y citas</span><span>Te pasa al cliente</span></div>
+  </div>
+  <div class="cta"><b>Cotiza gratis</b><span>WhatsApp 55 6780 7245</span></div>
+</section>
+
+<script>document.getElementById(location.hash.slice(1)||'w1').classList.add('on')</script>
+</body></html>
