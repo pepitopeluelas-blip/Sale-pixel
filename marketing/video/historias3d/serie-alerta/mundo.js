@@ -71,6 +71,7 @@ function worldSuper() {
   const cam = new THREE.PerspectiveCamera(35, W / H, .1, 120);
   const st = { alert: -1, dead: -1, msg: -1, clock: 47 * 60, clockAt: 0 };
   function screens(t) {
+    if (st.custom) { st.custom(RG.c, LP.c, t); RG.t.needsUpdate = true; LP.t.needsUpdate = true; return; }
     let c = RG.c; const dead = st.dead >= 0 && t >= st.dead, msg = st.msg >= 0 && t >= st.msg;
     if (msg) { c.fillStyle = '#000'; c.fillRect(0, 0, 640, 400); drawPixel(c, 320, 120, 80, t); txt(c, 'RESPALDA LO', 320, 250, '700 56px Inter', '#00e5ff', 'center'); txt(c, 'QUE IMPORTA', 320, 320, '700 56px Inter', '#00e5ff', 'center'); }
     else if (dead) { c.fillStyle = '#050505'; c.fillRect(0, 0, 640, 400); for (let i = 0; i < 14; i++) { const r = rnd(Math.floor(t * 14) + i); c.fillStyle = r > .7 ? '#00e5ff55' : '#ffffff18'; c.fillRect(0, r * 400, 640, 4 + r * 18); } if (Math.floor(t * 3) % 2) txt(c, 'SIN SISTEMA', 320, 200, '700 60px Inter', '#ff3b3b', 'center'); }
@@ -125,4 +126,32 @@ function fxLayer() {
       c.fillStyle = `rgba(0,0,0,${.12 * k})`; for (let y = 0; y < 1920; y += 6) c.fillRect(0, y, 1080, 2); }
     if (g > 0) for (let i = 0; i < 7; i++) { const r = rnd(Math.floor(t * 16) + i * 13); if (r < g * .8) { c.fillStyle = i % 2 ? 'rgba(0,229,255,.28)' : 'rgba(255,46,136,.25)'; c.fillRect(0, rnd(i + Math.floor(t * 16)) * 1920, 1080, 20 + r * 90); } }
   };
+}
+
+// MUNDO: estacionamiento del súper, de noche (cap. 3)
+function worldParking() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a1026); scene.fog = new THREE.Fog(0x0a1026, 20, 55);
+  const K = Object.assign(mk(scene, 'warm'), { scene }); const { add } = K;
+  scene.add(new THREE.HemisphereLight(0x8fa6ff, 0x1a1420, .55));
+  const moon = new THREE.DirectionalLight(0xaabbff, .45); moon.position.set(-6, 12, 10); moon.castShadow = true; moon.shadow.mapSize.set(2048, 2048); Object.assign(moon.shadow.camera, { left: -14, right: 14, top: 12, bottom: -6 }); scene.add(moon);
+  const red = new THREE.PointLight(0xff1a1a, 1.5, 30); red.position.set(0, 7, -4); scene.add(red);
+  const ground = add(new THREE.PlaneGeometry(90, 90), 0x2e2e36, 0, 0, 0, scene, false); ground.rotation.x = -Math.PI / 2;
+  for (let i = -5; i <= 5; i++) { const l = add(new THREE.BoxGeometry(.14, .02, 4.2), new THREE.MeshBasicMaterial({ color: 0xf2f2f2 }), i * 3.2, .02, 5.5, scene, false); }
+  // fachada del súper con letrero encendido
+  add(new THREE.BoxGeometry(26, 9, 1), 0x6f6a80, 0, 4.5, -7);
+  add(new THREE.BoxGeometry(5, 3.6, .2), 0x0b1a2a, 0, 1.8, -6.45, scene, false);
+  const SG = ctex(1600, 360); STATIC.push(() => { const c = SG.c; c.clearRect(0, 0, 1600, 360); rr(c, 10, 10, 1580, 340, 60); c.fillStyle = '#c1121f'; c.fill(); c.lineWidth = 16; c.strokeStyle = '#ffd21f'; c.stroke(); txt(c, '🛒 SÚPER LA ESQUINA', 800, 185, '700 150px Fredoka', '#fff', 'center'); SG.t.needsUpdate = true; });
+  add(new THREE.PlaneGeometry(8, 1.8), new THREE.MeshStandardMaterial({ map: SG.t, emissive: 0xffffff, emissiveMap: SG.t, emissiveIntensity: .7 }), 0, 6.8, -6.45, scene, false);
+  // coches
+  const cols = [0x2e86de, 0xf1c40f, 0x8e44ad, 0x27ae60];
+  [[-7, 6], [-3.6, 5.2], [6.4, 5.6], [9.8, 6.1]].forEach(([x, z], i) => { const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
+    add(new THREE.BoxGeometry(2.2, 1.1, 4.2), cols[i], 0, .85, 0, g); add(new THREE.BoxGeometry(1.9, .8, 2.2), 0x9fb4c8, 0, 1.8, -.2, g);
+    [[-1, 1.4], [1, 1.4], [-1, -1.4], [1, -1.4]].forEach(([a, b]) => { const w = add(new THREE.CylinderGeometry(.42, .42, .3, 14), 0x111111, a, .42, b, g); w.rotation.z = Math.PI / 2; }); });
+  // postes de luz
+  [-12, 12].forEach(x => { add(new THREE.CylinderGeometry(.1, .12, 8, 8), 0x333333, x, 4, 2, scene, false); add(new THREE.SphereGeometry(.3, 12, 8), new THREE.MeshBasicMaterial({ color: 0xfff1c1 }), x, 8, 2, scene, false);
+    const l = new THREE.PointLight(0xffc27a, 1.4, 22); l.position.set(x, 7.6, 2.5); scene.add(l); });
+  const dani = person(K, DANI); scene.add(dani.g); const tono = person(K, TONO); tono.g.scale.setScalar(.92); scene.add(tono.g);
+  const tph = phoneIn(K, tono);
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 120);
+  return { scene, cam, K, dani, tono, tph, red, update(t) { red.intensity = 1.2 + Math.sin(t * 6) * .8; this.u && this.u(t); } };
 }
