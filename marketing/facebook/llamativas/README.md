@@ -69,3 +69,19 @@ node ../../video/herramientas/render_post.js $PWD/src/posts3.html $PWD/post3 ale
 | `post3-google.png` | Antes/después en Google |
 | `post3-corte.png` | “¿Cuánto vendiste hoy?” (punto de venta) |
 | `post3-proposito.png` | Propósitos 2027 del negocio |
+
+## Serie 4 (19-dic-2026) · sin precios · WhatsApp solo mensajes 55 7401 7001
+Fuente: `src/posts4.html`. Renderizar:
+```
+node ../../video/herramientas/render_post.js $PWD/src/posts4.html $PWD/post4 banco inbox redes olvidado regalo cobras odia mito
+```
+| Archivo | Formato |
+|---|---|
+| `post4-banco.png` | “El banco más peligroso de México” (va con el reel del fiado) |
+| `post4-inbox.png` | “Precio por inbox™” (va con el reel del chatbot) |
+| `post4-redes.png` | Anuncio del nuevo servicio de manejo de redes |
+| `post4-olvidado.png` | Antes/después: Facebook abandonado vs activo |
+| `post4-regalo.png` | Regalo de fin de año para tu negocio |
+| `post4-cobras.png` | Encuesta A/B/C para comentar |
+| `post4-odia.png` | 5 cosas que tu cliente odia |
+| `post4-mito.png` | Mito vs realidad |
