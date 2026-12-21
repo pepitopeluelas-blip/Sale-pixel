@@ -73,38 +73,56 @@ Llamadas: 55 6780 7245 · WhatsApp (solo mensajes): 55 7401 7001.
 | 65 | Transportes, Logística y Maquinaria AL | Hidalgo | altran.rentas@outlook.com | 2026-12-17 | 2026-12-18 | enviado |
 | 66 | Villamed Logística | Bajío | info@logisticavillamed.com | 2026-12-17 | — | rebotó |
 | 67 | Yetcargo | CDMX | contacto@yetcargo.com | 2026-12-17 | 2026-12-18 | enviado |
-| 68 | AMT y Asociados | CDMX | asistente1@amtyasociados.com | 2026-12-18 | — | enviado |
-| 69 | Alimentos Procesados Yosi | Edomex | ventas@gelatinasyosi.com | 2026-12-18 | — | enviado |
-| 70 | Almacenadora Logística Empresarial (ALESA) | CDMX | contacto@alesa.com.mx | 2026-12-18 | — | enviado |
-| 71 | Autotransportes de Carga Tresguerras | Bajío | clientes@tresguerras.com.mx | 2026-12-18 | — | enviado |
-| 72 | Botanas Esnafer | Edomex | contacto@botanasesnafer.com.mx | 2026-12-18 | — | enviado |
-| 73 | Botanas Julimoy | CDMX | escalera.m@julimoy.com.mx | 2026-12-18 | — | enviado |
-| 74 | Cacahuates Nishikawa | CDMX | ventas@cacahuatesnishikawa.com | 2026-12-18 | — | enviado |
-| 75 | Calahua Jugos | Toluca | contacto@calahua.com.mx | 2026-12-18 | — | enviado |
-| 76 | Central Harinera (Grupo Trimex) | Edomex | ventas@gtrimex.com.mx | 2026-12-18 | — | enviado |
-| 77 | Chocolates y Dulces Leo | Edomex | ventas@dulcesychocolatesleo.com | 2026-12-18 | — | enviado |
-| 78 | Con Alimentos | Edomex | contacto@con-alimentos.com.mx | 2026-12-18 | — | enviado |
-| 79 | Conservas La Torre | Edomex | info@latorre.mx | 2026-12-18 | — | enviado |
+| 68 | AMT y Asociados | CDMX | asistente1@amtyasociados.com | 2026-12-18 | 2026-12-21 | enviado |
+| 69 | Alimentos Procesados Yosi | Edomex | ventas@gelatinasyosi.com | 2026-12-18 | 2026-12-21 | enviado |
+| 70 | Almacenadora Logística Empresarial (ALESA) | CDMX | contacto@alesa.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 71 | Autotransportes de Carga Tresguerras | Bajío | clientes@tresguerras.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 72 | Botanas Esnafer | Edomex | contacto@botanasesnafer.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 73 | Botanas Julimoy | CDMX | escalera.m@julimoy.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 74 | Cacahuates Nishikawa | CDMX | ventas@cacahuatesnishikawa.com | 2026-12-18 | 2026-12-21 | enviado |
+| 75 | Calahua Jugos | Toluca | contacto@calahua.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 76 | Central Harinera (Grupo Trimex) | Edomex | ventas@gtrimex.com.mx | 2026-12-18 | — | rebotó |
+| 77 | Chocolates y Dulces Leo | Edomex | ventas@dulcesychocolatesleo.com | 2026-12-18 | 2026-12-21 | enviado |
+| 78 | Con Alimentos | Edomex | contacto@con-alimentos.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 79 | Conservas La Torre | Edomex | info@latorre.mx | 2026-12-18 | — | rebotó |
 | 80 | Distribución y Servicios Logísticos (DISELO) | Hidalgo | julian.perezaubin@diselo.net | 2026-12-18 | — | rebotó |
-| 81 | Dulces y Chocolates Bremen | CDMX | ventas@bremen.com.mx | 2026-12-18 | — | enviado |
-| 82 | Embotelladora Mexicana (AGA) | Edomex | rosa.zarco@agamexico.com.mx | 2026-12-18 | — | enviado |
-| 83 | Empacadoras de Semillas Zaragoza | Edomex | info@semillaszaragoza.com | 2026-12-18 | — | enviado |
-| 84 | Fletes Mex | Edomex | mra@fletesmex.com.mx | 2026-12-18 | — | enviado |
-| 85 | Fábrica de Dulces Gómez | CDMX | contacto@dulcesgomez.com | 2026-12-18 | — | enviado |
-| 86 | Grupo Medesa | Edomex | contacto@grupomedesa.com | 2026-12-18 | — | enviado |
-| 87 | Grupo Rosetta | CDMX | contacto@grupo-rosetta.com.mx | 2026-12-18 | — | enviado |
-| 88 | Harinas de Ómalli | Edomex | gerente.ventas@omalli.mx | 2026-12-18 | — | enviado |
-| 89 | Innovación Lógika en Transporte | Edomex | ventas@innovacionlogika.com | 2026-12-18 | — | enviado |
+| 81 | Dulces y Chocolates Bremen | CDMX | ventas@bremen.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 82 | Embotelladora Mexicana (AGA) | Edomex | rosa.zarco@agamexico.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 83 | Empacadoras de Semillas Zaragoza | Edomex | info@semillaszaragoza.com | 2026-12-18 | 2026-12-21 | enviado |
+| 84 | Fletes Mex | Edomex | mra@fletesmex.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 85 | Fábrica de Dulces Gómez | CDMX | contacto@dulcesgomez.com | 2026-12-18 | 2026-12-21 | enviado |
+| 86 | Grupo Medesa | Edomex | contacto@grupomedesa.com | 2026-12-18 | 2026-12-21 | enviado |
+| 87 | Grupo Rosetta | CDMX | contacto@grupo-rosetta.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 88 | Harinas de Ómalli | Edomex | gerente.ventas@omalli.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 89 | Innovación Lógika en Transporte | Edomex | ventas@innovacionlogika.com | 2026-12-18 | 2026-12-21 | enviado |
 | 90 | Kristal Logistics | Puebla | jblogistic@jblogistic.com | 2026-12-18 | — | rebotó |
-| 91 | Logística y Transporte Legaza | CDMX | comercial@legazalogistica.com | 2026-12-18 | — | enviado |
-| 92 | Omnicarga | Bajío | contacto.omnicarga@odm.com.mx | 2026-12-18 | — | enviado |
-| 93 | Operadora Comercial La Morelense | CDMX | contacto@lamorelense.com | 2026-12-18 | — | enviado |
-| 94 | PYEM Mensajería y Paquetería | Edomex | contacto@pyem.com.mx | 2026-12-18 | — | enviado |
+| 91 | Logística y Transporte Legaza | CDMX | comercial@legazalogistica.com | 2026-12-18 | 2026-12-21 | enviado |
+| 92 | Omnicarga | Bajío | contacto.omnicarga@odm.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 93 | Operadora Comercial La Morelense | CDMX | contacto@lamorelense.com | 2026-12-18 | 2026-12-21 | enviado |
+| 94 | PYEM Mensajería y Paquetería | Edomex | contacto@pyem.com.mx | 2026-12-18 | 2026-12-21 | enviado |
 | 95 | Paquetería Flecha Amarilla | Bajío | centerpaq01@flecha-amarilla.com | 2026-12-18 | — | rebotó |
-| 96 | Pastas La Aurora | CDMX | contacto@pastaslaaurora.com | 2026-12-18 | — | enviado |
-| 97 | Procal Productos de Calidad | CDMX | ventas@procal.mx | 2026-12-18 | — | enviado |
-| 98 | Sabormex | CDMX | contacto@sabormex.com.mx | 2026-12-18 | — | enviado |
-| 99 | Solin Packaging & Logistic (Haz tu Envío) | Querétaro | hola@haztuenvio.mx | 2026-12-18 | — | enviado |
-| 100 | TPM Ruiz Colín (última milla) | CDMX | contacto@storetpm.com | 2026-12-18 | — | enviado |
+| 96 | Pastas La Aurora | CDMX | contacto@pastaslaaurora.com | 2026-12-18 | — | rebotó |
+| 97 | Procal Productos de Calidad | CDMX | ventas@procal.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 98 | Sabormex | CDMX | contacto@sabormex.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 99 | Solin Packaging & Logistic (Haz tu Envío) | Querétaro | hola@haztuenvio.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 100 | TPM Ruiz Colín (última milla) | CDMX | contacto@storetpm.com | 2026-12-18 | — | rebotó |
 | 101 | Transportes Costa a Costa | CDMX | ventas@schottgordillo.com.mx | 2026-12-18 | — | rebotó |
 | 102 | Villamed Logística | Bajío | operaciones@logisticavillamed.com | 2026-12-18 | — | rebotó |
+| 103 | Auto Transportes Internacionales (ATI) | Edomex | ventas@ati.com.mx | 2026-12-21 | — | enviado |
+| 104 | Autolíneas JR (JR Paquetería) | Jalisco | ventas@jrpaqueteria.mx | 2026-12-21 | — | enviado |
+| 105 | En-trega | Jalisco | ventas@en-trega.com | 2026-12-21 | — | rebotó |
+| 106 | En-trega | Jalisco | callcenter@en-trega.com | 2026-12-21 | — | enviado |
+| 107 | Expressway Global Logistics | Jalisco | contacto@ew-gl.com | 2026-12-21 | — | enviado |
+| 108 | GNK Logística | Edomex | gnklogistica@gnklogistica.com.mx | 2026-12-21 | — | rebotó |
+| 109 | GNK Logística | Edomex | gnklss@gnkl.mx | 2026-12-21 | — | enviado |
+| 110 | Integra Servicios Industriales | San Luis Potosí | ventas@integraindustrial.mx | 2026-12-21 | — | enviado |
+| 111 | Mubit Operaciones | Jalisco | ventas@mubit.co | 2026-12-21 | — | enviado |
+| 112 | Repartos Rápidos (Grupo AMPM) | Edomex | contacto@grupoampm.com | 2026-12-21 | — | enviado |
+| 113 | SPA A Logistics | Jalisco | ventas@spaa.com.mx | 2026-12-21 | — | enviado |
+| 114 | TFT Logística | Edomex | tftswit@tftlogistica.com | 2026-12-21 | — | enviado |
+| 115 | Transportes Potosinos | Jalisco | call_center@potosinos.com.mx | 2026-12-21 | — | enviado |
+| 116 | Transportes, Logística y Maquinaria AL | Hidalgo | ventas@altranmexico.com | 2026-12-21 | — | enviado |
+| 117 | Transportistas Unidos Mexicanos (TUM) | Edomex | ventas@tum.com.mx | 2026-12-21 | — | enviado |
+| 118 | Vencedor Paquetería & Mensajería | San Luis Potosí | contacto@grupovencedor.com | 2026-12-21 | — | rebotó |
+| 119 | Vencedor Paquetería & Mensajería | San Luis Potosí | ksarambula@grupovencedor.com | 2026-12-21 | — | rebotó |
+| 120 | XPL Servicios | Querétaro | ventas@xpl.mx | 2026-12-21 | — | enviado |
