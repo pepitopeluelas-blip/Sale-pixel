@@ -26,3 +26,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-seri
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
 .chip{padding:14px 30px;border-radius:50px;border:6px solid #111;background:#fff;font:900 40px Inter;color:#111}
 .logo{display:inline-block;width:330px;height:258px;background:url(../logo-safepixel.png) center/contain no-repeat}
+/* Gancho: la primera escena se ve completa desde el primer cuadro (nada de pantalla vacía) */
+.scene.hook{animation-name:sceneHook}
+@keyframes sceneHook{0%,92%{opacity:1}100%{opacity:0}}
+.hk{animation:punch .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes punch{from{transform:scale(1.14)}to{transform:none}}
+.sticker{display:inline-block;padding:18px 44px;border:8px solid #111;border-radius:30px;box-shadow:0 12px 0 #111;font:700 84px/1.1 Fredoka;color:#111;transform:rotate(-3deg)}
+/* Elementos con tiempo absoluto (sincronizados con la voz): --t */
+.at{opacity:0;animation:pop .5s cubic-bezier(.3,1.6,.5,1) var(--t) both}
+.atu{opacity:0;animation:up .55s cubic-bezier(.16,.84,.24,1) var(--t) both}

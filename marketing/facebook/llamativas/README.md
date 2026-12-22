@@ -91,7 +91,7 @@ Fuente: `src/posts5.html`. Renderizar:
 ```
 node ../../video/herramientas/render_post.js $PWD/src/posts5.html $PWD/post5 santa tipos semaforo adivina publicamos quehaces descansa enero
 ```
-Reels que van con esta serie (1080×1920, música sin voz): `marketing/video/reels-serie5/` → `santa.mp4`, `tipos.mp4` y `semaforo.mp4`. Súbelos con la misma descripción de su imagen.
+Reels que van con esta serie (1080×1920, con gancho viral y voz de ElevenLabs): `marketing/video/reels-serie5/` → `santa.mp4`, `tipos.mp4` y `semaforo.mp4`. Sus descripciones, con el gancho en la primera línea, están en `marketing/video/reels-serie5/README.md`.
 
 | Archivo | Formato | Cuándo |
 |---|---|---|
