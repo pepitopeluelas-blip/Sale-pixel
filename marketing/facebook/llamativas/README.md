@@ -85,3 +85,84 @@ node ../../video/herramientas/render_post.js $PWD/src/posts4.html $PWD/post4 ban
 | `post4-cobras.png` | Encuesta A/B/C para comentar |
 | `post4-odia.png` | 5 cosas que tu cliente odia |
 | `post4-mito.png` | Mito vs realidad |
+
+## Serie 5 (22-dic-2026) · sin precios · WhatsApp solo mensajes 55 7401 7001
+Fuente: `src/posts5.html`. Renderizar:
+```
+node ../../video/herramientas/render_post.js $PWD/src/posts5.html $PWD/post5 santa tipos semaforo adivina publicamos quehaces descansa enero
+```
+Reels que van con esta serie (1080×1920, música sin voz): `marketing/video/reels-serie5/` → `santa.mp4`, `tipos.mp4` y `semaforo.mp4`. Súbelos con la misma descripción de su imagen.
+
+| Archivo | Formato | Cuándo |
+|---|---|---|
+| `post5-santa.png` | Carta a Santa del negocio (va con el reel `santa.mp4`) | Antes del 24 |
+| `post5-tipos.png` | Meme: tipos de cliente en WhatsApp (va con el reel `tipos.mp4`) | Cualquier día |
+| `post5-semaforo.png` | Semáforo digital para comentar (va con el reel `semaforo.mp4`) | Cualquier día |
+| `post5-adivina.png` | Juego: adivina el negocio con emojis | Cualquier día |
+| `post5-publicamos.png` | Servicio de manejo de redes | Cualquier día |
+| `post5-quehaces.png` | ¿Tú qué haces? A/B para comentar | Cualquier día |
+| `post5-descansa.png` | Tú descansas el 25, tu página no | 24 o 25 de diciembre |
+| `post5-enero.png` | Tu primer cliente de 2027 te busca en Google | 30-dic al 2-ene |
+
+### Descripciones (copiar y pegar)
+
+**post5-santa.png / santa.mp4**
+> Querido Santa 🎅: este año mi negocio se portó bien y para 2027 quiere aparecer en Google, que alguien conteste el WhatsApp, dejar la libreta y que alguien le haga las publicaciones.
+> Santa no puede… nosotros sí 😉
+> 💬 WhatsApp (solo mensajes): 55 7401 7001 · 📞 Llamadas: 55 6780 7245 · safepixels.com.mx
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #Navidad #Propósitos2027 #PáginasWeb #ChatbotWhatsApp #PuntoDeVenta
+
+**post5-tipos.png / tipos.mp4**
+> ¿Cuál te toca más? 😂👇
+> El «¿precio?», el del audio de 4 minutos, el de las 2 de la mañana o el «mañana paso».
+> Un chatbot de WhatsApp les contesta a todos al instante con tu catálogo y tu horario, aunque estés dormido 🤖
+> 💬 WhatsApp (solo mensajes): 55 7401 7001
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #ChatbotWhatsApp #WhatsAppBusiness #AtenciónAClientes #Emprendedores
+
+**post5-semaforo.png / semaforo.mp4**
+> 🚦 ¿En qué color está tu negocio?
+> 🔴 No apareces en Google y nadie sabe tu horario
+> 🟡 Tienes Facebook… pero no publicas desde hace mucho
+> 🟢 Página, WhatsApp y redes trabajando por ti
+> Comenta tu color y te decimos cómo llegar al verde 👇
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #MarketingDigital #PáginasWeb #RedesSociales
+
+**post5-adivina.png**
+> 🤔 Adivina el negocio con emojis:
+> 1️⃣ 🌮🔥🌶️  2️⃣ ✂️💈🧔  3️⃣ 🎂🧁🎉  4️⃣ 🔧🚗🛞
+> Comenta tus respuestas… ¡y el emoji de TU negocio! Te decimos qué le conviene 👇
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #Juego #Comenta #Emprendedores
+
+**post5-publicamos.png**
+> Tú atiendes tu negocio. Nosotros tus redes 📲
+> Diseñamos tus publicaciones, hacemos reels con tu negocio, escribimos los textos con hashtags y dejamos todo programado.
+> Pregunta por el manejo de redes: 💬 55 7401 7001
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #ManejoDeRedes #CommunityManager #MarketingDigital #RedesSociales
+
+**post5-quehaces.png**
+> 11:47 p.m. 🌙 «¿Hacen pedidos para mañana?»
+> ¿Tú qué haces?
+> 🅰️ Le contestas mañana… si te acuerdas
+> 🅱️ Tu chatbot le contesta y toma el pedido
+> Comenta A o B 👇
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #ChatbotWhatsApp #Pedidos #WhatsAppBusiness
+
+**post5-descansa.png**
+> Tú descansas el 25 😴. Tu página no.
+> Muestra tu horario y ubicación, enseña tus productos, recibe mensajes y aparece cuando te buscan… las 24 horas.
+> ¡Feliz Navidad de parte de Safe Pixel! 🎄
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #Navidad #PáginasWeb #FelizNavidad
+
+**post5-enero.png**
+> Tu primer cliente de 2027 te va a buscar en Google 🔎
+> ¿Vas a aparecer? Hagamos tu página web para que te encuentren desde el primer día del año 🎆
+> 💬 WhatsApp (solo mensajes): 55 7401 7001 · safepixels.com.mx
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #AñoNuevo #Propósitos2027 #PáginasWeb #Google

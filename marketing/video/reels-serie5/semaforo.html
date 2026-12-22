@@ -1,0 +1,30 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@600;700;800;900&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="reels5.css"><title>Reel · Semáforo digital</title><style>
+.sem{width:300px;background:#222;border:9px solid #111;border-radius:70px;padding:36px 0;display:flex;flex-direction:column;align-items:center;gap:34px;box-shadow:0 18px 0 #111}
+.sem i{width:190px;height:190px;border-radius:50%;border:8px solid #111;background:#3a3a3a}
+.on-r{animation:lr 3.5s linear var(--s) both}.on-y{animation:ly 3.5s linear var(--s) both}.on-g{animation:lg 99s linear var(--s) both}
+@keyframes lr{0%,100%{background:#3a3a3a}4%,96%{background:#ff3b30;box-shadow:0 0 90px #ff3b30}}
+@keyframes ly{0%,100%{background:#3a3a3a}4%,96%{background:#ffcc00;box-shadow:0 0 90px #ffcc00}}
+@keyframes lg{0%{background:#3a3a3a}1%,100%{background:#34c759;box-shadow:0 0 90px #34c759}}
+.row{display:flex;align-items:center;gap:50px;margin-top:40px}
+.txt{width:560px;text-align:left;padding:40px 40px;font:800 54px/1.22 Inter}
+.txt b{display:block;font:700 70px Fredoka;margin-bottom:12px}
+</style></head><body><div class="stage" style="--bg:#1d1d1f;--a:#1d1d1f;--b:#2b2b30"><div class="burst" style="opacity:.9"></div><div class="brand" style="background:#fff;color:#111"><i style="background-image:url(../logo-safepixel-insignia.png)"></i>SAFE PIXEL</div>
+<section class="scene" style="--s:0s;--d:2.6s"><div class="st pop" style="font-size:124px">¿En qué color<br>está tu<br><span class="y">negocio?</span></div><div class="emoji pop" style="--i:2;font-size:180px;margin-top:30px">🚦</div></section>
+<section class="scene last" style="--s:2.6s;--d:11s;animation-name:scene">
+ <div class="st in" style="font-size:96px">Semáforo digital</div>
+ <div class="row"><div class="sem in" style="--i:1"><i class="on-r" style="--s:3.2s"></i><i class="on-y" style="--s:6.7s"></i><i class="on-g" style="--s:10.2s"></i></div>
+  <div style="position:relative;width:560px;height:620px">
+   <div class="card txt" style="position:absolute;top:0;opacity:0;animation:scene 3.5s linear 3.2s both"><b style="color:#ff3b30">Rojo</b>No apareces en Google y nadie sabe tu horario</div>
+   <div class="card txt" style="position:absolute;top:0;opacity:0;animation:scene 3.5s linear 6.7s both"><b style="color:#d4a000">Amarillo</b>Tienes Facebook… pero tu última publicación fue en 2023</div>
+   <div class="card txt" style="position:absolute;top:0;opacity:0;animation:scene 3.4s linear 10.2s both"><b style="color:#1e9e5a">Verde</b>Página, WhatsApp y redes que trabajan por ti</div>
+  </div></div>
+</section>
+<section class="scene" style="--s:13.6s;--d:2.4s"><div class="st pop" style="font-size:116px">Te ayudamos<br>a llegar al<br><span style="color:#34c759">verde</span> <span class="emoji">🟢</span></div></section>
+<section class="scene last" style="--s:16s;--d:4s">
+  <span class="logo pop"></span>
+  <div class="st in" style="--i:1;font-size:92px;margin-top:20px">Safe Pixel</div>
+  <div class="chips in" style="--i:2;margin-top:44px"><span class="chip">Páginas web</span><span class="chip">Chatbot de WhatsApp</span><span class="chip">Punto de venta</span><span class="chip">Manejo de redes</span></div>
+  <div class="in" style="--i:4;margin-top:70px"><span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg> 55 7401 7001</span></div>
+  <div class="in" style="--i:5;margin-top:34px"><span class="url">safepixels.com.mx</span></div>
+</section>
+</div><script>window.seek=t=>document.getAnimations().forEach(a=>{a.pause();a.currentTime=t*1000});</script></body></html>
