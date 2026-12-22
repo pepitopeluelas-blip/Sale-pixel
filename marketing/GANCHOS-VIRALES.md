@@ -1,6 +1,6 @@
 # Ganchos virales y temas para videos de Safe Pixel (22-dic-2026)
 
-Investigación de guías de TikTok, Reels y Shorts 2026, adaptada a Safe Pixel. Servicios: páginas web, chatbot de WhatsApp, punto de venta, hosting y manejo de redes. Sin precios ni cifras inventadas. WhatsApp solo mensajes: 55 7401 7001.
+Investigación de guías de TikTok, Reels y Shorts 2026, adaptada a Safe Pixel. Servicios: páginas web, chatbot de WhatsApp, punto de venta, hosting y manejo de redes. Sin precios ni cifras inventadas. WhatsApp: 55 6780 7245.
 
 ## Lo que coinciden todas las guías
 
@@ -57,7 +57,7 @@ Investigación de guías de TikTok, Reels y Shorts 2026, adaptada a Safe Pixel. 
 - La primera frase hablada y el primer texto en pantalla son el gancho. La marca, los servicios y el WhatsApp van al final.
 - Sin precios, descuentos inventados, testimonios falsos ni estadísticas inventadas.
 - Las historias inventadas llevan "SERIE DE FICCIÓN".
-- Cierre siempre igual: Safe Pixel, servicios, botón de WhatsApp 55 7401 7001 y safepixels.com.mx.
+- Cierre siempre igual: Safe Pixel, servicios, botón de WhatsApp 55 6780 7245 y safepixels.com.mx.
 - Revisar en las estadísticas de Facebook e Instagram dónde se van las personas. Si se van antes del segundo 3, cambiar el gancho. Si se van a la mitad, acortar.
 
 ## Fuentes consultadas

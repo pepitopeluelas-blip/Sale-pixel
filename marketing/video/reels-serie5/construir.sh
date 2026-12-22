@@ -14,9 +14,9 @@ build() { # nombre segundos cambios_escena efectos
    -map 0:v -map "[a]" -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -c:a aac -b:a 192k -t "$s" -movflags +faststart "$n.mp4"
   echo "listo $n"
 }
-build santa 28.5 '[5.41,8.54,17.55,20.46,21.77]' \
+build santa 29 '[5.41,8.54,17.55,20.46,21.77]' \
  '[["pop",3.98],["whoosh",5.3],["whoosh",8.45],["pop",10.8],["pop",12.3],["pop",14.2],["pop",16.1],["whoosh",17.45],["pop",19.55],["whoosh",20.36],["ding",21.8]]'
-build tipos 30.5 '[5.99,8.46,12.72,15.41,19.7,23.85]' \
+build tipos 31 '[5.99,8.46,12.72,15.41,19.7,23.85]' \
  '[["pop",3.66],["whoosh",5.9],["pop",7.4],["pop",7.8],["whoosh",8.37],["pop",9.6],["pop",11.25],["whoosh",12.63],["pop",13.5],["whoosh",15.32],["pop",16.85],["pop",17.5],["pop",18.1],["whoosh",19.6],["pop",20.2],["envio",21.6],["ding",23.9]]'
-build semaforo 27.5 '[4.61,7.95,12.75,16.17,18.5,20.86]' \
+build semaforo 28 '[4.61,7.95,12.75,16.17,18.5,20.86]' \
  '[["whoosh",4.5],["ding",4.65],["ding",7.98],["ding",12.78],["whoosh",16.08],["whoosh",18.4],["ding",20.9]]'

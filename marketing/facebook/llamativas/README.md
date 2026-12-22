@@ -54,7 +54,7 @@ node ../../video/herramientas/render_post.js $PWD/src/carruseles.html $PWD/carru
 ```
 Videos 3D nuevos: `../../video/historias3d/estilos/floreria.html` y `abarrotes.html`. Comparten el motor `estilos/motor.js`.
 
-## Serie 3 (17-dic-2026) · sin precios · WhatsApp solo mensajes 55 7401 7001
+## Serie 3 (17-dic-2026) · sin precios · WhatsApp 55 6780 7245
 Fuente: `src/posts3.html`. Renderizar:
 ```
 node ../../video/herramientas/render_post.js $PWD/src/posts3.html $PWD/post3 alerta reloj buscan noche bingo google corte proposito
@@ -70,7 +70,7 @@ node ../../video/herramientas/render_post.js $PWD/src/posts3.html $PWD/post3 ale
 | `post3-corte.png` | “¿Cuánto vendiste hoy?” (punto de venta) |
 | `post3-proposito.png` | Propósitos 2027 del negocio |
 
-## Serie 4 (19-dic-2026) · sin precios · WhatsApp solo mensajes 55 7401 7001
+## Serie 4 (19-dic-2026) · sin precios · WhatsApp 55 6780 7245
 Fuente: `src/posts4.html`. Renderizar:
 ```
 node ../../video/herramientas/render_post.js $PWD/src/posts4.html $PWD/post4 banco inbox redes olvidado regalo cobras odia mito
@@ -86,7 +86,7 @@ node ../../video/herramientas/render_post.js $PWD/src/posts4.html $PWD/post4 ban
 | `post4-odia.png` | 5 cosas que tu cliente odia |
 | `post4-mito.png` | Mito vs realidad |
 
-## Serie 5 (22-dic-2026) · sin precios · WhatsApp solo mensajes 55 7401 7001
+## Serie 5 (22-dic-2026) · sin precios · WhatsApp 55 6780 7245
 Fuente: `src/posts5.html`. Renderizar:
 ```
 node ../../video/herramientas/render_post.js $PWD/src/posts5.html $PWD/post5 santa tipos semaforo adivina publicamos quehaces descansa enero
@@ -109,7 +109,7 @@ Reels que van con esta serie (1080×1920, con gancho viral y voz de ElevenLabs):
 **post5-santa.png / santa.mp4**
 > Querido Santa 🎅: este año mi negocio se portó bien y para 2027 quiere aparecer en Google, que alguien conteste el WhatsApp, dejar la libreta y que alguien le haga las publicaciones.
 > Santa no puede… nosotros sí 😉
-> 💬 WhatsApp (solo mensajes): 55 7401 7001 · 📞 Llamadas: 55 6780 7245 · safepixels.com.mx
+> 💬 WhatsApp: 55 6780 7245 · safepixels.com.mx
 >
 > #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #Navidad #Propósitos2027 #PáginasWeb #ChatbotWhatsApp #PuntoDeVenta
 
@@ -117,7 +117,7 @@ Reels que van con esta serie (1080×1920, con gancho viral y voz de ElevenLabs):
 > ¿Cuál te toca más? 😂👇
 > El «¿precio?», el del audio de 4 minutos, el de las 2 de la mañana o el «mañana paso».
 > Un chatbot de WhatsApp les contesta a todos al instante con tu catálogo y tu horario, aunque estés dormido 🤖
-> 💬 WhatsApp (solo mensajes): 55 7401 7001
+> 💬 WhatsApp: 55 6780 7245
 >
 > #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #ChatbotWhatsApp #WhatsAppBusiness #AtenciónAClientes #Emprendedores
 
@@ -140,7 +140,7 @@ Reels que van con esta serie (1080×1920, con gancho viral y voz de ElevenLabs):
 **post5-publicamos.png**
 > Tú atiendes tu negocio. Nosotros tus redes 📲
 > Diseñamos tus publicaciones, hacemos reels con tu negocio, escribimos los textos con hashtags y dejamos todo programado.
-> Pregunta por el manejo de redes: 💬 55 7401 7001
+> Pregunta por el manejo de redes: 💬 55 6780 7245
 >
 > #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #ManejoDeRedes #CommunityManager #MarketingDigital #RedesSociales
 
@@ -163,6 +163,6 @@ Reels que van con esta serie (1080×1920, con gancho viral y voz de ElevenLabs):
 **post5-enero.png**
 > Tu primer cliente de 2027 te va a buscar en Google 🔎
 > ¿Vas a aparecer? Hagamos tu página web para que te encuentren desde el primer día del año 🎆
-> 💬 WhatsApp (solo mensajes): 55 7401 7001 · safepixels.com.mx
+> 💬 WhatsApp: 55 6780 7245 · safepixels.com.mx
 >
 > #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #AñoNuevo #Propósitos2027 #PáginasWeb #Google
