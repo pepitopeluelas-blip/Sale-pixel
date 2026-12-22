@@ -127,7 +127,7 @@ Llamadas: 55 6780 7245 · WhatsApp (solo mensajes): 55 7401 7001.
 | 119 | Vencedor Paquetería & Mensajería | San Luis Potosí | ksarambula@grupovencedor.com | 2026-12-21 | — | rebotó |
 | 120 | XPL Servicios | Querétaro | ventas@xpl.mx | 2026-12-21 | 2026-12-22 | enviado |
 | 121 | AFIMEX | Nuevo León | contacto@afimex.mx | 2026-12-22 | — | enviado |
-| 122 | ALMEX | Nuevo León | sac@almex.com.mx | 2026-12-22 | — | enviado |
+| 122 | ALMEX | Nuevo León | sac@almex.com.mx | 2026-12-22 | — | respondió |
 | 123 | Almacenadora Mercader (ALMER) | Jalisco | hector.zepeda@almer.com.mx | 2026-12-22 | — | enviado |
 | 124 | Almacenadora México (Grupo Almex) | CDMX | lsantillan@grupoalmex.mx | 2026-12-22 | — | enviado |
 | 125 | Almacenadora de Depósito Moderno | CDMX | atencionaclientes@tmm.com.mx | 2026-12-22 | — | enviado |
