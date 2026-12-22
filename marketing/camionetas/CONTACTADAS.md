@@ -77,7 +77,7 @@ Llamadas: 55 6780 7245 · WhatsApp (solo mensajes): 55 7401 7001.
 | 69 | Alimentos Procesados Yosi | Edomex | ventas@gelatinasyosi.com | 2026-12-18 | 2026-12-21 | enviado |
 | 70 | Almacenadora Logística Empresarial (ALESA) | CDMX | contacto@alesa.com.mx | 2026-12-18 | 2026-12-21 | enviado |
 | 71 | Autotransportes de Carga Tresguerras | Bajío | clientes@tresguerras.com.mx | 2026-12-18 | 2026-12-21 | enviado |
-| 72 | Botanas Esnafer | Edomex | contacto@botanasesnafer.com.mx | 2026-12-18 | 2026-12-21 | enviado |
+| 72 | Botanas Esnafer | Edomex | contacto@botanasesnafer.com.mx | 2026-12-18 | 2026-12-21 | respondió |
 | 73 | Botanas Julimoy | CDMX | escalera.m@julimoy.com.mx | 2026-12-18 | 2026-12-21 | enviado |
 | 74 | Cacahuates Nishikawa | CDMX | ventas@cacahuatesnishikawa.com | 2026-12-18 | 2026-12-21 | enviado |
 | 75 | Calahua Jugos | Toluca | contacto@calahua.com.mx | 2026-12-18 | 2026-12-21 | enviado |
@@ -108,21 +108,35 @@ Llamadas: 55 6780 7245 · WhatsApp (solo mensajes): 55 7401 7001.
 | 100 | TPM Ruiz Colín (última milla) | CDMX | contacto@storetpm.com | 2026-12-18 | — | rebotó |
 | 101 | Transportes Costa a Costa | CDMX | ventas@schottgordillo.com.mx | 2026-12-18 | — | rebotó |
 | 102 | Villamed Logística | Bajío | operaciones@logisticavillamed.com | 2026-12-18 | — | rebotó |
-| 103 | Auto Transportes Internacionales (ATI) | Edomex | ventas@ati.com.mx | 2026-12-21 | — | enviado |
-| 104 | Autolíneas JR (JR Paquetería) | Jalisco | ventas@jrpaqueteria.mx | 2026-12-21 | — | enviado |
+| 103 | Auto Transportes Internacionales (ATI) | Edomex | ventas@ati.com.mx | 2026-12-21 | 2026-12-22 | enviado |
+| 104 | Autolíneas JR (JR Paquetería) | Jalisco | ventas@jrpaqueteria.mx | 2026-12-21 | 2026-12-22 | enviado |
 | 105 | En-trega | Jalisco | ventas@en-trega.com | 2026-12-21 | — | rebotó |
-| 106 | En-trega | Jalisco | callcenter@en-trega.com | 2026-12-21 | — | enviado |
-| 107 | Expressway Global Logistics | Jalisco | contacto@ew-gl.com | 2026-12-21 | — | enviado |
+| 106 | En-trega | Jalisco | callcenter@en-trega.com | 2026-12-21 | 2026-12-22 | enviado |
+| 107 | Expressway Global Logistics | Jalisco | contacto@ew-gl.com | 2026-12-21 | 2026-12-22 | enviado |
 | 108 | GNK Logística | Edomex | gnklogistica@gnklogistica.com.mx | 2026-12-21 | — | rebotó |
-| 109 | GNK Logística | Edomex | gnklss@gnkl.mx | 2026-12-21 | — | enviado |
-| 110 | Integra Servicios Industriales | San Luis Potosí | ventas@integraindustrial.mx | 2026-12-21 | — | enviado |
-| 111 | Mubit Operaciones | Jalisco | ventas@mubit.co | 2026-12-21 | — | enviado |
-| 112 | Repartos Rápidos (Grupo AMPM) | Edomex | contacto@grupoampm.com | 2026-12-21 | — | enviado |
-| 113 | SPA A Logistics | Jalisco | ventas@spaa.com.mx | 2026-12-21 | — | enviado |
-| 114 | TFT Logística | Edomex | tftswit@tftlogistica.com | 2026-12-21 | — | enviado |
-| 115 | Transportes Potosinos | Jalisco | call_center@potosinos.com.mx | 2026-12-21 | — | enviado |
-| 116 | Transportes, Logística y Maquinaria AL | Hidalgo | ventas@altranmexico.com | 2026-12-21 | — | enviado |
-| 117 | Transportistas Unidos Mexicanos (TUM) | Edomex | ventas@tum.com.mx | 2026-12-21 | — | enviado |
+| 109 | GNK Logística | Edomex | gnklss@gnkl.mx | 2026-12-21 | 2026-12-22 | enviado |
+| 110 | Integra Servicios Industriales | San Luis Potosí | ventas@integraindustrial.mx | 2026-12-21 | 2026-12-22 | enviado |
+| 111 | Mubit Operaciones | Jalisco | ventas@mubit.co | 2026-12-21 | 2026-12-22 | enviado |
+| 112 | Repartos Rápidos (Grupo AMPM) | Edomex | contacto@grupoampm.com | 2026-12-21 | 2026-12-22 | enviado |
+| 113 | SPA A Logistics | Jalisco | ventas@spaa.com.mx | 2026-12-21 | 2026-12-22 | enviado |
+| 114 | TFT Logística | Edomex | tftswit@tftlogistica.com | 2026-12-21 | 2026-12-22 | enviado |
+| 115 | Transportes Potosinos | Jalisco | call_center@potosinos.com.mx | 2026-12-21 | 2026-12-22 | enviado |
+| 116 | Transportes, Logística y Maquinaria AL | Hidalgo | ventas@altranmexico.com | 2026-12-21 | 2026-12-22 | enviado |
+| 117 | Transportistas Unidos Mexicanos (TUM) | Edomex | ventas@tum.com.mx | 2026-12-21 | 2026-12-22 | enviado |
 | 118 | Vencedor Paquetería & Mensajería | San Luis Potosí | contacto@grupovencedor.com | 2026-12-21 | — | rebotó |
 | 119 | Vencedor Paquetería & Mensajería | San Luis Potosí | ksarambula@grupovencedor.com | 2026-12-21 | — | rebotó |
-| 120 | XPL Servicios | Querétaro | ventas@xpl.mx | 2026-12-21 | — | enviado |
+| 120 | XPL Servicios | Querétaro | ventas@xpl.mx | 2026-12-21 | 2026-12-22 | enviado |
+| 121 | AFIMEX | Nuevo León | contacto@afimex.mx | 2026-12-22 | — | enviado |
+| 122 | ALMEX | Nuevo León | sac@almex.com.mx | 2026-12-22 | — | enviado |
+| 123 | Almacenadora Mercader (ALMER) | Jalisco | hector.zepeda@almer.com.mx | 2026-12-22 | — | enviado |
+| 124 | Almacenadora México (Grupo Almex) | CDMX | lsantillan@grupoalmex.mx | 2026-12-22 | — | enviado |
+| 125 | Almacenadora de Depósito Moderno | CDMX | atencionaclientes@tmm.com.mx | 2026-12-22 | — | enviado |
+| 126 | Almer Logistik | Jalisco | miguel.camacho@almerlogistik.com.mx | 2026-12-22 | — | enviado |
+| 127 | BCargo Logistics | Nuevo León | info@bcargologistics.com | 2026-12-22 | — | rebotó |
+| 128 | BCargo Logistics | Nuevo León | sales@bcargologistics.com | 2026-12-22 | — | rebotó |
+| 129 | Enlazexpress Mensajería y Paquetería | Nuevo León | info@enlazexpress.com.mx | 2026-12-22 | — | rebotó |
+| 130 | Gerser Logística | Nuevo León | ggomez@gerser.mx | 2026-12-22 | — | rebotó |
+| 131 | Grupo Logistics | Edomex | info@grupo-logistics.com | 2026-12-22 | — | enviado |
+| 132 | Grupo Porteo Logístico (GPL) | Jalisco | comercial@gporteo.com.mx | 2026-12-22 | — | enviado |
+| 133 | Spinbox Logístico | Nuevo León | jacqueline.garcia@spinbox.com.mx | 2026-12-22 | — | rebotó |
+| 134 | Transportes Drago | Edomex | contacto@transportesdrago.com.mx | 2026-12-22 | — | rebotó |
