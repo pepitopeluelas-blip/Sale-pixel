@@ -1,0 +1,81 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Caricatura 3D: el consultorio de la Dra. Sofía</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@700&family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="motor.css"></head><body><div class="stage">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="brand"><i></i>SAFE PIXEL</div><div class="tag">HISTORIA DE EJEMPLO</div>
+<div class="cta" id="cta"><div class="p">Tu página web desde<b>$1,999</b></div>
+  <span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg>55 6780 7245</span></div>
+<div id="kara"></div></div>
+<script src="../three.min.js"></script><script src="../logo-data.js"></script><script src="motor.js"></script>
+<script>
+const SC = [0, 4.2, 9.4, 15.4, 17.8, 20.1];
+const FB = [['Ana', '¿Cuánto la limpieza?'], ['Luis', '¿Precio de brackets?'], ['Mari', '¿Atienden sábado?']];
+let fb, feats, pin, chat, tooth;
+const FEATS = [['🦷', 'Tratamientos', '#12a39a'], ['📷', 'Fotos', '#7e57c2'], ['✓', 'WhatsApp', '#25d366']];
+Caricatura({
+  SC, wall: 0xe6f4f1, floor: 0xb9c7c4, baseboard: 0xffffff, counterFront: 0xffffff, counterTop: 0x8fd3c7, counterLines: 0xd5ebe7,
+  sign: ['Consultorio Dental Sofía', '#12a39a', 92],
+  FR: [[0.40, 1.80, 'Imagina a la doctora Sofía:'], [2.29, 3.95, 'tiene un consultorio dental en Coacalco.'], [4.34, 6.65, 'Sus pacientes le preguntaban precios por Facebook…'],
+       [7.27, 8.97, 'y muchos nunca regresaban.'], [9.56, 10.57, 'Le hicimos su página web:'], [11.08, 15.03, 'con sus tratamientos, fotos del consultorio y un botón para agendar por WhatsApp.'],
+       [15.54, 15.88, 'Ahora,'], [16.18, 19.77, 'los pacientes nuevos la encuentran en Google y apartan su cita en segundos.'],
+       [20.16, 21.63, '¿Tu consultorio ya tiene página?'], [21.96, 24.00, 'Desde $1,999|30 pesos.'], [24.28, 26.08, 'Cotiza gratis con Safe Pixel.']],
+  CAM: [[0, [0, 3.4, 15], [0, 2.9, 0]], [4.1, [-1.0, 3.2, 11], [-.3, 2.8, 0]], [9.3, [1.5, 3.0, 9.8], [1.0, 2.6, 0]], [15.3, [0, 3.5, 11.5], [0, 3.1, 0]],
+        [17.7, [1.2, 3.1, 10.5], [.6, 2.8, 0]], [20.0, [0, 3.3, 10.5], [0, 3.0, 0]], [22.0, [0, 3.2, 13.5], [0, 3.9, 0]], [28, [0, 3.2, 13], [0, 3.9, 0]]],
+  hero: { skin: 0xf2c09a, shirt: 0xffffff, pants: 0x12a39a, sleeves: true, apron: ['DRA.', 'SOFÍA'], apronColor: '#12a39a', hair: 0x5a3825, ponytail: true, bangs: true, lips: 0xd6336c, lashes: true, nose: 0xe0a07a },
+  setup(a) {
+    const { add, M, THREE } = a;
+    tooth = new THREE.Group(); tooth.position.set(-2.1, 1.76, .6); a.scene.add(tooth);
+    const w = M(0xffffff, { roughness: .35 });
+    const crown = add(new THREE.SphereGeometry(.42, 32, 20), w, 0, .75, 0, tooth); crown.scale.set(1.1, .85, .9);
+    [-1, 1].forEach(s => { const r = add(new THREE.ConeGeometry(.17, .55, 16), w, s * .2, .3, 0, tooth); r.rotation.set(Math.PI, 0, s * .2); });
+    [-1, 1].forEach(s => add(new THREE.SphereGeometry(.06, 12, 8), M(0x161616), s * .14, .82, .37, tooth, false));
+    add(new THREE.TorusGeometry(.09, .022, 8, 16, Math.PI), M(0x161616), 0, .68, .38, tooth, false).rotation.z = Math.PI;
+    const cup = new THREE.Group(); cup.position.set(-1.0, 1.76, 1.0); a.scene.add(cup);
+    add(new THREE.CylinderGeometry(.14, .12, .32, 16), M(0x8fd3c7), 0, .16, 0, cup);
+    [[-.04, 0xe91e63], [.05, 0x2196f3]].forEach(([x, c]) => { const b = add(new THREE.BoxGeometry(.04, .55, .04), M(c), x, .4, 0, cup); b.rotation.z = x * 4; });
+    fb = FB.map(() => a.card(1.7, .6, 680)); feats = FEATS.map(() => a.card(1.45, .5, 560)); chat = [a.card(1.8, .6, 700), a.card(1.8, .6, 700)];
+    pin = new THREE.Group(); a.scene.add(pin); pin.visible = false;
+    { const pm = M(0xe11d48, { emissive: 0xe11d48, emissiveIntensity: .2, roughness: .4 }); add(new THREE.SphereGeometry(.45, 32, 20), pm, 0, .8, 0, pin);
+      const cone = add(new THREE.ConeGeometry(.4, .85, 32), pm, 0, .28, 0, pin); cone.rotation.x = Math.PI; add(new THREE.SphereGeometry(.18, 16, 12), M(0xffffff), 0, .8, .35, pin, false); }
+  },
+  update(t, a) {
+    const { SC, prog, ease, show, bub, back, rr, txt } = a;
+    const sad = ease(prog(t, SC[1] + 3.0, .5)) * (1 - ease(prog(t, SC[2] + .3, .4)));
+    a.pose(a.hero, t, { wave: (t < 3.8 ? 1 - prog(t, 3.3, .5) : 0) + (t > SC[5] + .6 ? prog(t, SC[5] + .6, .5) : 0), sad,
+      thumbs: ease(prog(t, SC[2] + 1.4, .4)) * (1 - ease(prog(t, SC[3] - .3, .4))), look: t > SC[1] && t < SC[2] ? -.3 : t > SC[3] && t < SC[4] ? .35 : 0 });
+    tooth.rotation.y = Math.sin(t * 1.5) * .4; tooth.position.y = 1.76 + Math.abs(Math.sin(t * 3)) * .08;
+    fb.forEach((b, i) => { const seen = prog(t, SC[1] + 3.1 + i * .2, .3) > .5; const k = show(b, t, SC[1] + .3 + i * .8, SC[2] - .1 - (seen ? 0 : 0), [1.3 + (i % 2) * .1, 2.7 + i * .7, 1.6], .82, i % 2 ? -.04 : .04);
+      if (seen) { b.m.position.x += prog(t, SC[1] + 3.1 + i * .2, 1.5) * 1.5; } bub(b, FB[i][0] + ' · Facebook', seen ? 'Visto… y se fue' : FB[i][1], seen ? '#9a9a9a' : '#1877f2', '#fff', 1); });
+    feats.forEach((f, i) => { show(f, t, SC[2] + 2.0 + i * 1.1, SC[3] - .1, [1.3, 4.8 - i * .62, 1.0], 1, i % 2 ? -.05 : .05);
+      const c = f.B.c; c.clearRect(0, 0, 560, 193); c.fillStyle = '#fff'; rr(c, 6, 6, 548, 181, 50); c.fill(); c.lineWidth = 7; c.strokeStyle = '#111'; rr(c, 6, 6, 548, 181, 50); c.stroke();
+      c.fillStyle = FEATS[i][2]; c.beginPath(); c.arc(95, 96, 56, 0, 7); c.fill(); txt(c, FEATS[i][0], 95, 100, '700 56px Fredoka', '#fff', 'center'); txt(c, FEATS[i][1], 175, 100, '700 58px Fredoka', '#111'); f.B.t.needsUpdate = true; });
+    { const k = back(prog(t, SC[3] + .6, .5)) * (1 - prog(t, SC[4] + .2, .3)); pin.visible = k > .02; pin.scale.setScalar(Math.max(.01, k) * .9); pin.position.set(-.85, 4.15 + Math.abs(Math.sin(t * 4)) * .25, .5); pin.rotation.y = t * 1.5; }
+    show(chat[0], t, SC[4] + .1, SC[5] - .1, [1.3, 4.6, 1.4], .9); bub(chat[0], 'Paciente nuevo', '¿Tienes cita el jueves?', '#d9fdd3', '#111', 1);
+    show(chat[1], t, SC[4] + .9, SC[5] - .1, [.25, 4.95, 1.2], .9); bub(chat[1], 'Dra. Sofía', '¡Sí! Te aparto a las 4:00', '#ffffff', '#111', -1);
+  },
+  screen(t, c, a) {
+    const { SC, rr, txt, prog, back } = a;
+    if (t < SC[1]) return false;
+    if (t < SC[2]) { c.fillStyle = '#f0f2f5'; c.fillRect(0, 0, 960, 600); c.fillStyle = '#1877f2'; c.fillRect(0, 0, 960, 90); txt(c, 'Mensajes de Facebook', 30, 46, '700 40px Fredoka', '#fff');
+      FB.forEach((m, i) => { rr(c, 40, 120 + i * 140, 880, 115, 22); c.fillStyle = '#fff'; c.fill(); txt(c, m[0], 80, 160 + i * 140, '700 38px Fredoka', '#111'); txt(c, m[1], 80, 205 + i * 140, '500 30px Inter', '#666');
+        const seen = t > SC[1] + 3.1 + i * .2; txt(c, seen ? 'Visto' : 'Nuevo', 890, 175 + i * 140, '700 30px Inter', seen ? '#999' : '#1877f2', 'right'); }); return; }
+    const search = found => { c.fillStyle = '#fafafa'; c.fillRect(0, 0, 960, 600); rr(c, 60, 40, 840, 80, 40); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#ccc'; c.lineWidth = 3; c.stroke();
+      const q = 'dentista en Coacalco'; const n = Math.floor(q.length * prog(t, SC[3] + .1, .9)); txt(c, q.slice(0, n), 100, 82, '500 36px Inter', '#222');
+      [['Consultorio Dental Sofía', 'Coacalco · Agenda por WhatsApp', 1], ['Clínica dental', 'Tultitlán'], ['Dentista general', 'Ecatepec']].forEach((r, i) => { const k = prog(t, SC[3] + 1 + i * .25, .3); if (k <= 0) return; c.globalAlpha = k;
+        const y = 150 + i * 145; rr(c, 60, y, 840, 125, 22); c.fillStyle = r[2] ? '#12a39a' : '#fff'; c.fill(); txt(c, r[0], 100, y + 45, '700 38px Fredoka', r[2] ? '#fff' : '#222'); txt(c, r[1], 100, y + 92, '500 28px Inter', r[2] ? '#e0f2f1' : '#777');
+        if (r[2]) { rr(c, 760, y + 38, 110, 50, 25); c.fillStyle = '#fff'; c.fill(); txt(c, '1º', 815, y + 64, '700 32px Inter', '#12a39a', 'center'); } c.globalAlpha = 1; }); };
+    if (t < SC[3]) { const L = t - SC[2]; c.fillStyle = '#f4fbfa'; c.fillRect(0, 0, 960, 600);
+      const blk = (i, f) => { const k = back(prog(L, .3 + i * .7, .45)); if (k <= 0) return; c.save(); c.globalAlpha = Math.min(1, k); c.translate(0, (1 - k) * 40); f(); c.restore(); };
+      blk(0, () => { c.fillStyle = '#12a39a'; c.fillRect(0, 0, 960, 90); txt(c, 'Consultorio Dental Sofía', 30, 46, '700 40px Fredoka', '#fff'); });
+      blk(1, () => txt(c, 'Tu sonrisa, en buenas manos', 480, 160, '700 48px Fredoka', '#222', 'center'));
+      ['Limpieza', 'Blanqueamiento', 'Ortodoncia'].forEach((s, i) => blk(2 + i, () => { rr(c, 40 + i * 300, 220, 280, 170, 22); c.fillStyle = '#fff'; c.fill(); c.strokeStyle = '#bfe7e1'; c.lineWidth = 4; c.stroke(); txt(c, '🦷', 180 + i * 300, 280, '48px serif', '#000', 'center'); txt(c, s, 180 + i * 300, 345, '700 34px Fredoka', '#222', 'center'); }));
+      blk(5, () => { rr(c, 230, 440, 500, 100, 50); c.fillStyle = '#25d366'; c.fill(); txt(c, 'Agenda por WhatsApp', 480, 492, '700 40px Inter', '#fff', 'center'); }); return; }
+    if (t < SC[4]) { search(true); return; }
+    c.fillStyle = '#efeae2'; c.fillRect(0, 0, 960, 600); c.fillStyle = '#008069'; c.fillRect(0, 0, 960, 90); txt(c, 'Citas de la semana', 30, 46, '700 44px Fredoka', '#fff');
+    [['Jue 4:00 p. m.', 'Paciente nuevo · Valoración'], ['Vie 11:00 a. m.', 'Limpieza']].forEach((r, i) => { const k = back(prog(t, SC[4] + .9 + i * .6, .4)); if (k <= 0) return; c.globalAlpha = Math.min(1, k);
+      const y = 130 + i * 150; rr(c, 40, y, 880, 120, 24); c.fillStyle = '#fff'; c.fill(); c.fillStyle = '#22c55e'; c.beginPath(); c.arc(105, y + 60, 34, 0, 7); c.fill(); txt(c, '✓', 105, y + 62, '700 40px Inter', '#fff', 'center');
+      txt(c, r[1], 165, y + 60, '700 36px Fredoka', '#111'); txt(c, r[0], 890, y + 60, '700 30px Inter', '#555', 'right'); c.globalAlpha = 1; });
+  },
+  phoneScreen(t, c, a) { const n = t > a.SC[4] && t < a.SC[5]; a.txt(c, 'WhatsApp', 150, 70, '700 40px Inter', '#e9edef', 'center'); c.fillStyle = n ? '#25d366' : '#2a3942'; c.beginPath(); c.arc(150, 290, 95, 0, 7); c.fill(); a.txt(c, n ? '1' : '0', 150, 296, '700 120px Inter', '#fff', 'center'); }
+});
+</script></body></html>

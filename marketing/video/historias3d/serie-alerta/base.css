@@ -1,0 +1,23 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111;font-family:Inter}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#gl,#fx{position:absolute;inset:0;width:1080px;height:1920px}#fx{z-index:4;pointer-events:none}
+.brand{position:absolute;top:50px;left:40px;display:flex;align-items:center;gap:14px;padding:10px 24px 10px 14px;border-radius:50px;background:#0b0b0bcc;color:#fff;font:700 28px "Space Grotesk";letter-spacing:.08em;z-index:5}
+.brand i{width:54px;height:42px;background:url(../../logo-safepixel.png) center/contain no-repeat}
+.tag{position:absolute;top:58px;right:40px;padding:10px 18px;border-radius:30px;background:#c1121f;color:#fff;font:800 22px Inter;letter-spacing:.12em;z-index:5}
+.cap{position:absolute;top:140px;right:40px;padding:8px 18px;border-radius:20px;background:#0b0b0bcc;color:#ffd21f;font:700 24px Inter;letter-spacing:.06em;z-index:5}
+#who{position:absolute;left:0;right:0;top:1290px;text-align:center;z-index:6}
+#who span{display:inline-block;padding:10px 30px;border-radius:40px;font:700 40px Fredoka;color:#111;border:6px solid #111;box-shadow:0 8px 0 #111}
+#kara{position:absolute;left:36px;right:36px;top:1390px;text-align:center;font:700 96px/1.06 Fredoka;z-index:6}
+#kara span{color:#fff;-webkit-text-stroke:16px #111;paint-order:stroke fill;display:inline-block;margin:0 .13em}
+#kara span.on{transform:scale(1.1)}
+#wipe{position:absolute;inset:0;z-index:8;pointer-events:none}
+.end{position:absolute;inset:0;background:radial-gradient(circle at 50% 38%,#5a0010 0,#1a0006 55%,#050003 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;text-align:center;opacity:0;z-index:7}
+.end .px{width:120px;height:120px;background:#00e5ff;box-shadow:0 0 60px #00e5ff,0 0 140px #00e5ff88}
+.end h1{font:800 150px/1 Inter;color:#ff3b3b;letter-spacing:.04em;text-shadow:6px 0 #00e5ff,-6px 0 #ff2e88}
+.end .ep{font:700 50px Fredoka;color:#fff}
+.end .co{font:700 92px Fredoka;color:#ffd21f;-webkit-text-stroke:10px #111;paint-order:stroke fill}
+.end .lo{width:200px;height:150px;background:url(../../logo-safepixel.png) center/contain no-repeat;margin-top:20px}
+.end .s{font:700 36px Inter;color:#fff;opacity:.9}
+.wa{display:inline-flex;align-items:center;gap:16px;padding:22px 44px;border-radius:70px;background:#25d366;color:#fff;font:800 46px Inter;box-shadow:0 12px 0 #128c4a;border:6px solid #111}
+.wa svg{width:52px;height:52px;fill:#fff}

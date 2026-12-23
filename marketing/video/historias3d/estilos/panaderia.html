@@ -1,0 +1,337 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Don Chuy y Yola (5 estilos 3D)</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@700&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Historia de ejemplo con dos voces (Don Chuy: Fausto, Yola: Yolanda) y cinco estilos 3D:
+   cálido (caricatura), neón nocturno, plastilina miniatura, cómic pop con contorno y holograma. 43.7 s */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#111;font-family:Inter}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+#gl{position:absolute;inset:0;width:1080px;height:1920px}
+.brand{position:absolute;top:50px;left:40px;display:flex;align-items:center;gap:14px;padding:10px 24px 10px 14px;border-radius:50px;background:#0b0b0bcc;color:#fff;font:700 28px "Space Grotesk";letter-spacing:.08em;z-index:5}
+.brand i{width:54px;height:42px;background:url(../../logo-safepixel.png) center/contain no-repeat}
+.tag{position:absolute;top:62px;right:40px;padding:10px 18px;border-radius:30px;background:#ffffffd9;color:#333;font:700 20px Inter;letter-spacing:.12em;z-index:5}
+#who{position:absolute;left:0;right:0;top:1290px;text-align:center;z-index:6}
+#who span{display:inline-block;padding:10px 30px;border-radius:40px;font:700 40px Fredoka;color:#111;border:6px solid #111;box-shadow:0 8px 0 #111}
+#kara{position:absolute;left:36px;right:36px;top:1390px;text-align:center;font:700 100px/1.06 Fredoka;z-index:6}
+#kara span{color:#fff;-webkit-text-stroke:16px #111;paint-order:stroke fill;display:inline-block;margin:0 .13em}
+#kara span.on{transform:scale(1.1)}
+#kara.C span.on{color:#ffd21f}#kara.Y span.on{color:#ff6fb5}
+#wipe{position:absolute;inset:0;z-index:8;pointer-events:none}
+.end{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,#ff2e88 0,#7b2cff 45%,#14002e 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;text-align:center;opacity:0;z-index:7}
+.end .lo{width:230px;height:180px;background:url(../../logo-safepixel.png) center/contain no-repeat}
+.end .q{font:700 84px/1.04 Fredoka;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill}
+.end h2{font:700 66px/1.05 Fredoka;color:#fff;-webkit-text-stroke:12px #111;paint-order:stroke fill}.end h2 b{display:block;color:#ffe600;font-size:190px}
+.end .s{font:700 40px Inter;color:#fff;opacity:.92}
+.wa{display:inline-flex;align-items:center;gap:16px;padding:26px 50px;border-radius:70px;background:#25d366;color:#fff;font:800 52px Inter;box-shadow:0 12px 0 #128c4a;border:6px solid #111}
+.wa svg{width:56px;height:56px;fill:#fff}
+</style></head><body><div class="stage">
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="brand"><i></i>SAFE PIXEL</div><div class="tag">HISTORIA DE EJEMPLO</div>
+<div id="who"></div><div id="kara"></div>
+<canvas id="wipe" width="1080" height="1920"></canvas>
+<div class="end" id="end"><div class="lo"></div><div class="q">¿Tu negocio<br>sale en Google?</div><h2>Página web desde<b>$1,999</b></h2><div class="s">Lista en una semana · Pedidos a tu WhatsApp</div>
+ <span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>55 6780 7245</span></div>
+</div>
+<script src="../three.min.js"></script><script src="../logo-data.js"></script><script src="panaderia-timeline.js"></script>
+<script>
+const W = 1080, H = 1920;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), prog = (t, a, d = .5) => clamp((t - a) / d), lerp = (a, b, k) => a + (b - a) * k;
+const ease = x => { x = clamp(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const back = x => { x = clamp(x); const c = 1.70158, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+function rr(c, x, y, w, h, r) { c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function txt(c, s, x, y, f, col, al = 'left') { c.font = f; c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(s, x, y); }
+function ctex(w, h) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = 8; return { cv, c: cv.getContext('2d'), t, w, h }; }
+const logo = new Image(); logo.src = window.LOGO_SP;
+const STATIC = []; let staticDone = false; // texturas con letra Fredoka: se dibujan cuando ya cargó la fuente
+
+// ---------- Subtítulos con las marcas de tiempo reales de ElevenLabs ----------
+const CH = [];
+TL.forEach((l, li) => { for (let i = 0; i < l.w.length; i += 3) { const g = l.w.slice(i, i + 3);
+  if (g.length === 1 && i) { const p = CH[CH.length - 1]; p.w.push(g[0]); p.b = g[0][2]; continue; } CH.push({ s: l.s, a: g[0][1], b: g[g.length - 1][2], w: g, li }); } });
+const kara = document.getElementById('kara'), who = document.getElementById('who'); let lastC = -1;
+function karaoke(t) {
+  const i = CH.findIndex((c, j) => t >= c.a - .08 && t < (CH[j + 1] ? Math.min(CH[j + 1].a - .08, c.b + .45) : c.b + .5));
+  const hide = t > 39.3;
+  if (i !== lastC) { kara.innerHTML = i < 0 || hide ? '' : CH[i].w.map(x => `<span>${x[0]}</span>`).join(''); kara.className = i < 0 ? '' : CH[i].s;
+    who.innerHTML = i < 0 || hide ? '' : CH[i].s === 'C' ? '<span style="background:#ffd21f">DON CHUY</span>' : '<span style="background:#ff6fb5">YOLA</span>'; lastC = i; }
+  if (i >= 0 && !hide) [...kara.children].forEach((s, k) => s.classList.toggle('on', t >= CH[i].w[k][1] && t < CH[i].w[k][2] + .06));
+}
+const talking = (t, s) => TL.some(l => l.s === s && l.w.some(w => t >= w[1] && t < w[2]));
+
+// ---------- Render ----------
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('gl'), antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+// Estilos de material
+const grad = (() => { const d = new Uint8Array([70, 160, 255]); const t = new THREE.DataTexture(d, 3, 1, THREE.LuminanceFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; })();
+const STY = {
+  warm: c => new THREE.MeshStandardMaterial({ color: c, roughness: .8 }),
+  clay: c => new THREE.MeshStandardMaterial({ color: c, roughness: 1 }),
+  toon: c => new THREE.MeshToonMaterial({ color: c, gradientMap: grad }),
+  neon: c => new THREE.MeshStandardMaterial({ color: c, roughness: .35, metalness: .2 }),
+  holo: c => new THREE.MeshBasicMaterial({ color: c, wireframe: true, transparent: true, opacity: .85, blending: THREE.AdditiveBlending, depthWrite: false }),
+};
+function mk(scene, sty) {
+  const M = STY[sty];
+  const add = (geo, mat, x, y, z, p = scene, sh = true) => { const m = new THREE.Mesh(geo, typeof mat === 'number' ? M(mat) : mat); m.position.set(x, y, z); m.castShadow = sh; m.receiveShadow = true; p.add(m); return m; };
+  return { M, add };
+}
+// Contorno negro (casco invertido) para el estilo cómic
+function outline(root, w = .045) { const list = []; root.traverse(o => { if (o.isMesh && !o.userData.noOut) list.push(o); });
+  list.forEach(o => { const m = new THREE.Mesh(o.geometry, new THREE.MeshBasicMaterial({ color: 0x111111, side: THREE.BackSide })); m.scale.setScalar(1 + w / Math.max(.15, o.geometry.boundingSphere ? o.geometry.boundingSphere.radius : (o.geometry.computeBoundingSphere(), o.geometry.boundingSphere.radius))); m.userData.noOut = true; o.add(m); }); }
+
+// ---------- Personajes ----------
+function person(K, o) {
+  const { M, add } = K; const g = new THREE.Group();
+  const skin = M(o.skin), shirt = M(o.shirt), pants = M(o.pants), blk = M(0x161616), wht = M(0xffffff);
+  [-1, 1].forEach(s => add(new THREE.CylinderGeometry(.26, .24, 1.3, 20), pants, s * .32, .65, 0, g));
+  add(new THREE.CylinderGeometry(.72, .85, 1.7, 32), shirt, 0, 2.05, 0, g);
+  add(new THREE.SphereGeometry(.72, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), shirt, 0, 2.9, 0, g);
+  if (o.apron) { const A = ctex(800, 520), c = A.c; STATIC.push(() => { c.fillStyle = o.apronColor; c.fillRect(0, 0, 800, 520); txt(c, o.apron[0], 400, 130, '700 78px Fredoka', '#fff', 'center'); txt(c, o.apron[1], 400, 225, '700 92px Fredoka', '#ffd21f', 'center'); A.t.needsUpdate = true; });
+    const am = o.flat ? new THREE.MeshToonMaterial({ map: A.t, gradientMap: grad, side: THREE.DoubleSide }) : new THREE.MeshStandardMaterial({ map: A.t, roughness: .8, side: THREE.DoubleSide });
+    add(new THREE.CylinderGeometry(.74, .87, 1.45, 32, 1, true, -1.05, 2.1), am, 0, 2.0, 0, g).userData.noOut = true; }
+  const arm = s => { const p = new THREE.Group(); p.position.set(s * .8, 2.72, 0); g.add(p);
+    add(new THREE.SphereGeometry(.24, 16, 12), shirt, 0, 0, 0, p); add(new THREE.CylinderGeometry(.2, .18, 1.25, 16), o.sleeves ? shirt : skin, 0, -.62, 0, p);
+    add(new THREE.SphereGeometry(.27, 16, 12), skin, 0, -1.3, 0, p); p.rotation.z = s * .18; return p; };
+  const armL = arm(-1), armR = arm(1);
+  const head = new THREE.Group(); head.position.set(0, 3.6, 0); g.add(head);
+  add(new THREE.CylinderGeometry(.25, .3, .3, 16), skin, 0, -.55, 0, head);
+  add(new THREE.SphereGeometry(.82, 40, 28), skin, 0, 0, 0, head).scale.set(1, 1.03, .95);
+  [-1, 1].forEach(s => add(new THREE.SphereGeometry(.17, 16, 12), skin, s * .8, 0, 0, head));
+  const eyes = new THREE.Group(); head.add(eyes);
+  [-1, 1].forEach(s => { add(new THREE.SphereGeometry(.2, 24, 16), wht, s * .27, .16, .66, eyes, false).scale.set(1, 1.15, .55); add(new THREE.SphereGeometry(.095, 16, 12), blk, s * .27, .13, .77, eyes, false).userData.noOut = true; });
+  const brows = [-1, 1].map(s => { const b = add(new THREE.BoxGeometry(.34, .09, .08), o.brow || 0x161616, s * .27, .47, .7, head, false); b.userData.s = s; b.userData.noOut = true; return b; });
+  add(new THREE.SphereGeometry(.16, 20, 14), o.nose || 0xe0855a, 0, -.03, .8, head);
+  [-1, 1].forEach(s => { const k = add(new THREE.SphereGeometry(.17, 16, 12), 0xf39b9b, s * .5, -.14, .6, head, false); k.scale.set(1, .7, .3); k.userData.noOut = true; });
+  if (o.mustache) [-1, 1].forEach(s => { const m = add(new THREE.SphereGeometry(.2, 20, 14), o.mustache, s * .19, -.24, .74, head, false); m.scale.set(1.35, .55, .6); m.rotation.z = s * .35; });
+  const mouth = add(new THREE.SphereGeometry(.16, 20, 14), o.lips || 0x5a1a1a, 0, -.42, .7, head, false); mouth.scale.set(1, .25, .5); mouth.userData.noOut = true;
+  if (o.lashes) [-1, 1].forEach(s => { for (let k = 0; k < 3; k++) { const l = add(new THREE.BoxGeometry(.03, .12, .03), blk, s * (.2 + k * .08), .38, .7, head, false); l.rotation.z = s * (-.5 + k * .35); l.userData.noOut = true; } });
+  if (o.earrings) [-1, 1].forEach(s => add(new THREE.SphereGeometry(.08, 12, 8), 0xffc928, s * .82, -.22, .05, head, false));
+  if (o.chef) { add(new THREE.CylinderGeometry(.6, .56, .7, 32), wht, 0, .85, -.05, head); [[-.32, 0], [.32, 0], [0, .1], [0, -.25]].forEach(([x, z]) => add(new THREE.SphereGeometry(.42, 20, 14), wht, x, 1.32, z - .05, head)); }
+  if (o.hair) { add(new THREE.SphereGeometry(.88, 32, 20), o.hair, 0, .12, -.16, head);
+    if (o.ponytail) { const p = add(new THREE.SphereGeometry(.3, 16, 12), o.hair, 0, .25, -.98, head); p.scale.set(1, 1.7, 1); }
+    const b = add(new THREE.SphereGeometry(.84, 32, 16, 0, Math.PI * 2, 0, .9), o.hair, 0, .1, .05, head); b.rotation.x = -.25; }
+  if (o.gray) [-1, 1].forEach(s => add(new THREE.SphereGeometry(.3, 16, 12), o.gray, s * .72, .25, -.2, head));
+  return { g, head, armL, armR, eyes, brows, mouth };
+}
+function pose(p, t, k, spk) {
+  const { sad = 0, wave = 0, thumbs = 0, point = 0, look = 0, shock = 0, phone = 0, jump = 0, proud = 0 } = k;
+  p.g.position.y = (p.baseY || 0) + Math.abs(Math.sin(t * 7)) * .35 * jump + Math.sin(t * 2.2) * .03;
+  p.g.rotation.y = (p.baseRotY || 0) + Math.sin(t * .6) * .05;
+  p.head.rotation.set(sad * .25 + Math.sin(t * 1.3) * .03 - phone * .35 - shock * .1, Math.sin(t * .9) * .12 + look, Math.sin(t * 1.1) * .03);
+  p.eyes.scale.set(1 + shock * .35, ((t % 3.1) < .12 ? .1 : 1) * (1 + shock * .5), 1);
+  p.brows.forEach(b => { b.rotation.z = -b.userData.s * sad * .4 + b.userData.s * (proud * .2); b.position.y = .48 + shock * .14 + proud * .05; });
+  const open = spk ? .5 + .5 * Math.abs(Math.sin(t * 17)) : 0;
+  p.mouth.scale.set(1 - sad * .3 + shock * .1, .22 + open * .7 + shock * 1.1, .5);
+  p.armR.rotation.z = lerp(.18, 2.55 + Math.sin(t * 9) * .3, ease(wave)) + thumbs * 2.0 + proud * 2.4; p.armR.rotation.x = -thumbs * .6 - phone * 1.25;
+  p.armL.rotation.z = -.18 - point * 1.4 - shock * 2.4 - jump * 2.2; p.armL.rotation.x = -point * .9 - sad * .4 - phone * 1.1;
+}
+const CHUY = { skin: 0xd99a6c, shirt: 0xffffff, pants: 0x3a3a52, mustache: 0x2a1b12, gray: 0xbfbfbf, apron: ['PANADERÍA', 'DON CHUY'], apronColor: '#8b4513', chef: true, sleeves: true };
+const YOLA = { skin: 0xe8b08a, shirt: 0xff3d8b, pants: 0x2b3f8f, hair: 0x2a1610, ponytail: true, lashes: true, earrings: true, lips: 0xb0203a, nose: 0xe39a72 };
+
+// ---------- Pan ----------
+function bread(K, kind, x, y, z, p) { const { add } = K; const g = new THREE.Group(); g.position.set(x, y, z); (p || K.scene).add(g);
+  if (kind === 'bolillo') { const m = add(new THREE.SphereGeometry(.22, 20, 12), 0xd99040, 0, 0, 0, g); m.scale.set(1.7, .8, 1); add(new THREE.BoxGeometry(.05, .04, .3), 0xf3d7a0, 0, .17, 0, g, false); }
+  else { add(new THREE.SphereGeometry(.24, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), 0xc8803a, 0, 0, 0, g); const top = add(new THREE.SphereGeometry(.25, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2.6), kind === 'rosa' ? 0xff9fc4 : 0xf8e9cf, 0, .02, 0, g, false); }
+  return g; }
+
+// =========================================================================================
+// MUNDO A — Caricatura cálida: el interior de la panadería
+function worldWarm() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf6d7a8); const K = Object.assign(mk(scene, 'warm'), { scene }); const { add } = K;
+  scene.add(new THREE.HemisphereLight(0xfff4e6, 0x8a6a4a, .9)); const s = new THREE.DirectionalLight(0xffffff, .8); s.position.set(4, 9, 7); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); Object.assign(s.shadow.camera, { left: -9, right: 9, top: 9, bottom: -3 }); scene.add(s);
+  add(new THREE.PlaneGeometry(60, 30), 0xf6d7a8, 0, 10, -2.4, scene, false);
+  for (let i = -6; i <= 6; i++) add(new THREE.BoxGeometry(.5, 30, .02), i % 2 ? 0xf0c78e : 0xf6d7a8, i * 1, 10, -2.38, scene, false);
+  const fl = add(new THREE.PlaneGeometry(90, 90), 0xb5653a, 0, 0, 0, scene, false); fl.rotation.x = -Math.PI / 2;
+  // vitrina con pan
+  add(new THREE.BoxGeometry(6.2, 1.5, 1.3), 0x7a3f1d, 0, .75, .8); add(new THREE.BoxGeometry(6.4, .14, 1.6), 0xe8c48c, 0, 1.55, .8);
+  const glass = add(new THREE.BoxGeometry(6.0, .9, 1.2), new THREE.MeshStandardMaterial({ color: 0xcfefff, transparent: true, opacity: .25, roughness: .1 }), 0, 2.07, .8, scene, false);
+  const breads = []; for (let i = 0; i < 12; i++) breads.push(bread(K, ['concha', 'bolillo', 'rosa'][i % 3], -2.6 + (i % 6) * 1.05, 1.78 + Math.floor(i / 6) * .0, .55 + Math.floor(i / 6) * .5));
+  // repisas atrás
+  const shelfB = []; for (let r = 0; r < 3; r++) { add(new THREE.BoxGeometry(5, .12, .6), 0x8b5a2b, -3.6, 2.4 + r * 1.1, -2.0); for (let k = 0; k < 6; k++) shelfB.push(bread(K, k % 2 ? 'bolillo' : 'concha', -5.6 + k * .8, 2.6 + r * 1.1, -1.95)); }
+  // reloj y letrero
+  const clockF = add(new THREE.CylinderGeometry(.7, .7, .1, 40), 0xffffff, 3.6, 5.8, -2.3); clockF.rotation.x = Math.PI / 2;
+  const hand = add(new THREE.BoxGeometry(.06, .55, .04), 0x111111, 3.6, 5.8, -2.22, scene, false); hand.geometry.translate(0, .25, 0);
+  const SIGN = ctex(1400, 420); STATIC.push(() => { const c = SIGN.c; c.clearRect(0, 0, SIGN.w, SIGN.h); rr(c, 10, 10, 1380, 400, 70); c.fillStyle = '#c0392b'; c.fill(); c.lineWidth = 18; c.strokeStyle = '#ffd21f'; c.stroke(); txt(c, 'PANADERÍA DON CHUY', 700, 215, '700 130px Fredoka', '#fff', 'center'); SIGN.t.needsUpdate = true; });
+  const sign = add(new THREE.PlaneGeometry(4.6, 1.38), new THREE.MeshStandardMaterial({ map: SIGN.t, roughness: .6 }), 0, 6.6, -2.3, scene, false);
+  const chuy = person(K, CHUY); chuy.g.position.set(-.6, 0, -.6); scene.add(chuy.g);
+  const yola = person(K, YOLA); yola.g.position.set(-1.7, 0, 2.7); yola.baseRotY = .75; scene.add(yola.g);
+  // fila de clientes
+  const cols = [0x2e86de, 0x27ae60, 0xf39c12, 0x8e44ad, 0x16a085, 0xe74c3c];
+  const crowd = cols.map((c, i) => { const p = person(K, { skin: [0xd99a6c, 0xc68a5a, 0xf0c09a][i % 3], shirt: c, pants: 0x333344, hair: i % 2 ? 0x1a1a1a : undefined, mustache: i % 3 === 0 ? 0x222222 : undefined }); p.g.scale.setScalar(.75); scene.add(p.g); return p; });
+  // confeti
+  const conf = []; for (let i = 0; i < 90; i++) { const m = add(new THREE.PlaneGeometry(.14, .22), new THREE.MeshBasicMaterial({ color: [0xffd21f, 0xff6fb5, 0x2ee6a6, 0x3fa9ff][i % 4], side: THREE.DoubleSide }), 0, 0, 0, scene, false); m.userData = { x: (Math.random() - .5) * 12, z: Math.random() * 3 - 1, sp: .8 + Math.random(), ph: Math.random() * 6 }; m.visible = false; conf.push(m); }
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+  return { scene, cam, update(t) {
+    hand.rotation.z = -t * 1.4;
+    const A = t < 5.4, S = t >= 11.7 && t < 15.3, E = t >= 33.6;
+    chuy.g.visible = true; yola.g.visible = E; crowd.forEach(p => p.g.visible = E); glass.visible = true;
+    if (A) { cam.position.set(lerp(0, -.4, ease(t / 5)), lerp(4.2, 4.0, t / 5), lerp(13, 9.6, ease(t / 5))); cam.lookAt(-.3, 2.9, 0); pose(chuy, t, { sad: 1 }, talking(t, 'C')); breads.forEach(b => b.visible = true); shelfB.forEach(b => b.visible = true); }
+    if (S) { const k = ease(prog(t, 11.7, 3.2)); cam.position.set(lerp(-.6, .6, k), lerp(3.4, 4.6, k), lerp(9, 11.5, k)); cam.lookAt(0, lerp(3.4, 5.2, k), -1); pose(chuy, t, { proud: ease(prog(t, 12.1, .5)), look: .25 }, talking(t, 'C'));
+      sign.scale.setScalar(1 + .08 * Math.sin(t * 6) * prog(t, 13.4, .3)); }
+    if (E) { const lt = t - 33.6; cam.position.set(lerp(9, 6.5, ease(lt / 3)), lerp(8.5, 7.2, ease(lt / 3)), lerp(17, 14.5, ease(lt / 3))); cam.lookAt(.3, 2.6, .6);
+      crowd.forEach((p, i) => { const arrive = ease(prog(lt, i * .18, 1.1)); p.g.position.set(lerp(12 + i * 1.2, 1.2 + i * .95, arrive), 0, 2.5 + (i % 2) * 1.0); p.g.rotation.y = lerp(-1.5, -2.6, arrive); pose(p, t + i, { wave: arrive * (i % 2) }, false); });
+      // el pan se acaba
+      breads.forEach((b, i) => b.visible = lt < .6 + i * .22); shelfB.forEach((b, i) => b.visible = lt < 1 + i * .12);
+      pose(chuy, t, { shock: t > 34.8 && t < 37.6 ? 1 : 0, jump: t > 37.6 ? 1 : 0, wave: t > 37.6 ? 1 : 0 }, talking(t, 'C'));
+      pose(yola, t, { thumbs: t > 37.8 ? 1 : 0, look: -.3 }, talking(t, 'Y'));
+      conf.forEach(m => { const u = m.userData, ct = t - 37.7; m.visible = ct > 0; if (ct > 0) { m.position.set(u.x, 9 - ((ct * u.sp * 2.2) % 9), u.z); m.rotation.set(ct * 3 + u.ph, ct * 2, u.ph); } }); }
+    else conf.forEach(m => m.visible = false);
+  } };
+}
+
+// MUNDO B — Neón nocturno: Yola en la calle con su celular
+function worldNeon() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0420); scene.fog = new THREE.Fog(0x0a0420, 10, 40); const K = Object.assign(mk(scene, 'neon'), { scene }); const { add } = K;
+  scene.add(new THREE.HemisphereLight(0x6a4cff, 0x110022, .55));
+  const pink = new THREE.PointLight(0xff2e88, 2.2, 18); pink.position.set(-3, 4, 3); scene.add(pink); const cyan = new THREE.PointLight(0x00e5ff, 2, 18); cyan.position.set(4, 3, 2); scene.add(cyan);
+  const fl = add(new THREE.PlaneGeometry(90, 90), new THREE.MeshStandardMaterial({ color: 0x120a2a, roughness: .2, metalness: .6 }), 0, 0, 0, scene, false); fl.rotation.x = -Math.PI / 2;
+  // edificios con ventanas encendidas
+  for (let i = 0; i < 18; i++) { const h = 4 + (i * 37 % 9), x = -14 + i * 1.7, z = -6 - (i % 3) * 2.5;
+    const b = add(new THREE.BoxGeometry(1.5, h, 1.5), new THREE.MeshStandardMaterial({ color: 0x1b1240, roughness: .7 }), x, h / 2, z, scene, false);
+    for (let r = 0; r < h - 1; r += 1.1) for (let c = -1; c <= 1; c += 2) if ((i * 7 + r * 3 + c) % 4) add(new THREE.PlaneGeometry(.3, .4), new THREE.MeshBasicMaterial({ color: (i + r) % 3 ? 0xffc94d : 0x7ef9ff }), x + c * .35, r + 1, z + .76, scene, false); }
+  // letrero neón de la otra panadería
+  const N = ctex(1200, 340); STATIC.push(() => { const c = N.c; c.clearRect(0, 0, N.w, N.h); c.shadowColor = '#00e5ff'; c.shadowBlur = 40; txt(c, 'PANADERÍA LA OTRA', 600, 170, '700 120px Fredoka', '#aaffff', 'center'); N.t.needsUpdate = true; });
+  add(new THREE.PlaneGeometry(5, 1.4), new THREE.MeshBasicMaterial({ map: N.t, transparent: true }), 4.5, 5.2, -5.2, scene, false);
+  const yola = person(K, YOLA); yola.g.position.set(0, 0, 0); scene.add(yola.g);
+  // celular en la mano con Google Maps
+  const PH = ctex(540, 1000); const phone = new THREE.Group(); scene.add(phone);
+  add(new THREE.BoxGeometry(1.25, 2.3, .08), 0x111111, 0, 0, 0, phone); const scr = add(new THREE.PlaneGeometry(1.15, 2.15), new THREE.MeshBasicMaterial({ map: PH.t, toneMapped: false }), 0, 0, .045, phone, false);
+  const glow = new THREE.PointLight(0xbfe6ff, 1.4, 4); phone.add(glow); glow.position.set(0, 0, 1);
+  const big = add(new THREE.PlaneGeometry(2.9, 5.37), new THREE.MeshBasicMaterial({ map: PH.t, toneMapped: false, transparent: true }), 0, 0, 0, scene, false);
+  const bigF = new THREE.Mesh(new THREE.PlaneGeometry(3.05, 5.52), new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: .5 })); scene.add(bigF);
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+  return { scene, cam, update(t) {
+    const lt = t - 5.4; pose(yola, t, { phone: 1, look: 0 }, talking(t, 'Y'));
+    phone.position.set(0, 2.55, 1.05); phone.rotation.set(-.35, 0, 0);
+    const zoom = ease(prog(lt, .8, 1.4)); yola.g.position.x = lerp(0, -1.4, zoom);
+    cam.position.set(lerp(-3.2, .3, zoom), lerp(5.2, 4.0, zoom), lerp(10.5, 14.5, zoom)); cam.lookAt(lerp(0, .3, zoom), lerp(3.2, 3.7, zoom), 0);
+    phone.position.x = yola.g.position.x; const kb = back(prog(lt, .9, .6)); big.visible = bigF.visible = kb > .02;
+    big.scale.setScalar(Math.max(.01, kb) * .85); bigF.scale.setScalar(Math.max(.01, kb) * .85); big.position.set(1.6, 3.9 + Math.sin(t * 2) * .08, .6); bigF.position.set(1.6, 3.9 + Math.sin(t * 2) * .08, .58); big.rotation.y = bigF.rotation.y = -.15;
+    pink.intensity = 2 + Math.sin(t * 5) * .4;
+    const c = PH.c; c.fillStyle = '#e8eef3'; c.fillRect(0, 0, 540, 1000);
+    // mapa
+    c.fillStyle = '#d4e7d0'; c.fillRect(0, 140, 540, 860); c.strokeStyle = '#fff'; c.lineWidth = 34; [[0, 420, 540, 470], [180, 140, 230, 1000], [0, 760, 540, 700]].forEach(([a, b, d, e]) => { c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); });
+    rr(c, 24, 30, 492, 90, 45); c.fillStyle = '#fff'; c.fill(); txt(c, '🔍 pan cerca de mí', 60, 76, '600 38px Inter', '#333');
+    const k1 = back(prog(lt, 1.2, .5)); if (k1 > 0) { c.save(); c.translate(380, 360); c.scale(k1, k1); c.fillStyle = '#ea4335'; c.beginPath(); c.arc(0, -40, 40, Math.PI, 0); c.lineTo(0, 30); c.closePath(); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(0, -40, 15, 0, 7); c.fill(); c.restore();
+      rr(c, 120, 520, 400, 150, 24); c.fillStyle = '#fff'; c.fill(); txt(c, 'Panadería La Otra', 145, 565, '700 34px Inter', '#202124'); txt(c, '★★★★★ 4.8 · Abierto', 145, 615, '600 28px Inter', '#e37400'); }
+    const k2 = prog(lt, 3.3, .4); if (k2 > 0) { c.globalAlpha = k2; rr(c, 30, 820, 480, 140, 24); c.fillStyle = '#fff'; c.fill(); txt(c, '“Don Chuy”: sin resultados', 270, 890, '700 32px Inter', '#d93025', 'center'); c.globalAlpha = 1; }
+    PH.t.needsUpdate = true;
+  } };
+}
+
+// MUNDO C — Plastilina miniatura (cámara ortográfica): todos ven su celular
+function worldClay() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xffe3ef); const K = Object.assign(mk(scene, 'clay'), { scene }); const { add } = K;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8b8ff, .9)); const s = new THREE.DirectionalLight(0xffffff, .7); s.position.set(5, 10, 6); s.castShadow = true; s.shadow.mapSize.set(2048, 2048); Object.assign(s.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 }); scene.add(s);
+  const base = add(new THREE.CylinderGeometry(7.5, 7.5, .8, 64), 0xb7f0c9, 0, -.4, 0); add(new THREE.BoxGeometry(15, .02, 2.2), 0xfff6d8, 0, .01, 0, scene, false); add(new THREE.BoxGeometry(2.2, .02, 15), 0xfff6d8, 0, .012, 0, scene, false);
+  const houses = [[-4, -4, 0xffb3c7], [4, -4, 0xa8d8ff], [-4, 4, 0xffe08a], [4, 4, 0xc9b6ff], [-5.5, 0, 0xffc9a3]];
+  houses.forEach(([x, z, c]) => { add(new THREE.BoxGeometry(2.4, 2, 2.4), c, x, 1, z); const r = add(new THREE.ConeGeometry(2, 1.3, 4), 0xff7f7f, x, 2.65, z); r.rotation.y = Math.PI / 4; add(new THREE.BoxGeometry(.6, 1, .05), 0x8b5a2b, x, .5, z + 1.22, scene, false); });
+  // árboles
+  [[-6, -2], [6, 1], [1.8, -6], [-1.8, 6], [6.2, -2.2]].forEach(([x, z]) => { add(new THREE.CylinderGeometry(.15, .2, .8, 10), 0xa0522d, x, .4, z); add(new THREE.SphereGeometry(.7, 16, 12), 0x5fd38d, x, 1.2, z); });
+  // gente pequeña mirando el celular
+  const peeps = []; for (let i = 0; i < 9; i++) { const g = new THREE.Group(); scene.add(g); const c = [0xff6b6b, 0x4d96ff, 0xffd93d, 0x6bcb77, 0xb983ff][i % 5];
+    add(new THREE.CylinderGeometry(.22, .26, .7, 16), c, 0, .45, 0, g); add(new THREE.SphereGeometry(.22, 16, 12), 0xf0c09a, 0, 1.0, 0, g);
+    const ph = add(new THREE.BoxGeometry(.18, .26, .04), 0x222222, 0, .78, .28, g); add(new THREE.PlaneGeometry(.14, .2), new THREE.MeshBasicMaterial({ color: 0x9fe8ff }), 0, .78, .305, g, false);
+    g.userData = { a: i / 9 * Math.PI * 2, r: 2 + (i % 3) * 1.4, sp: .25 + (i % 4) * .07 }; g.scale.setScalar(1.3); peeps.push(g); }
+  // letrero viejo ignorado y un celular gigante con pin
+  const SG = ctex(600, 220); STATIC.push(() => { const c = SG.c; c.clearRect(0, 0, SG.w, SG.h); c.fillStyle = '#c0392b'; rr(c, 6, 6, 588, 208, 40); c.fill(); txt(c, 'DON CHUY', 300, 115, '700 92px Fredoka', '#fff', 'center'); SG.t.needsUpdate = true; });
+  const sgn = add(new THREE.PlaneGeometry(1.9, .7), new THREE.MeshStandardMaterial({ map: SG.t, roughness: 1 }), -4, 2.3, -2.79, scene, false); sgn.rotation.y = 0;
+  const big = new THREE.Group(); scene.add(big); add(new THREE.BoxGeometry(2.2, 4, .25), 0x2b2b2b, 0, 0, 0, big); const BP = ctex(440, 800);
+  add(new THREE.PlaneGeometry(1.95, 3.6), new THREE.MeshBasicMaterial({ map: BP.t, toneMapped: false }), 0, 0, .13, big, false);
+  STATIC.push(() => { const c = BP.c; c.clearRect(0, 0, BP.w, BP.h); c.fillStyle = '#fff'; c.fillRect(0, 0, 440, 800); c.fillStyle = '#d4e7d0'; c.fillRect(0, 120, 440, 680); c.drawImage(logo, 150, 20, 140, 95);
+    c.fillStyle = '#ea4335'; c.beginPath(); c.arc(220, 360, 70, Math.PI, 0); c.lineTo(220, 500); c.closePath(); c.fill(); c.fillStyle = '#fff'; c.beginPath(); c.arc(220, 360, 28, 0, 7); c.fill();
+    rr(c, 40, 560, 360, 170, 26); c.fillStyle = '#fff'; c.fill(); txt(c, 'Tu negocio aquí', 220, 610, '700 40px Fredoka', '#202124', 'center'); txt(c, 'Página web + Maps', 220, 670, '600 32px Inter', '#1a73e8', 'center'); BP.t.needsUpdate = true; });
+  const cam = new THREE.OrthographicCamera(-1, 1, 1, -1, .1, 100); const fr = 9; cam.left = -fr * W / H; cam.right = fr * W / H; cam.top = fr; cam.bottom = -fr; cam.updateProjectionMatrix();
+  return { scene, cam, update(t) {
+    const lt = t - 15.25; const ang = .6 + lt * .12; cam.position.set(Math.sin(ang) * 20, 16, Math.cos(ang) * 20); cam.lookAt(0, 1.5, 0); cam.zoom = lerp(1.05, 1.35, ease(lt / 6)); cam.updateProjectionMatrix();
+    peeps.forEach((g, i) => { const u = g.userData, a = u.a + lt * u.sp; g.position.set(Math.cos(a) * u.r, Math.abs(Math.sin(lt * 8 + i)) * .08, Math.sin(a) * u.r); g.rotation.y = -a; });
+    const k = back(prog(lt, 2.6, .7)); big.visible = k > .02; big.scale.setScalar(Math.max(.01, k) * 1.6); big.position.set(0, 4.4 + Math.sin(lt * 2) * .15, 0); big.rotation.y = ang;
+    sgn.material.opacity = 1;
+  } };
+}
+
+// MUNDO D — Cómic pop con contorno: el susto del precio y luego los pedidos
+function worldPop() {
+  const scene = new THREE.Scene(); const K = Object.assign(mk(scene, 'toon'), { scene }); const { add } = K;
+  const BG = ctex(1080, 1920); const bgTex = BG.t; scene.background = bgTex;
+  scene.add(new THREE.AmbientLight(0xffffff, .55)); const s = new THREE.DirectionalLight(0xffffff, .9); s.position.set(3, 6, 8); scene.add(s);
+  const chuy = person(K, Object.assign({}, CHUY, { flat: true })); scene.add(chuy.g); outline(chuy.g, .06);
+  // ojo gigante (chiste "un ojo de la cara")
+  const eye = new THREE.Group(); scene.add(eye); add(new THREE.SphereGeometry(1, 32, 20), 0xffffff, 0, 0, 0, eye); add(new THREE.SphereGeometry(.5, 24, 16), 0x2e86de, 0, 0, .62, eye); add(new THREE.SphereGeometry(.26, 16, 12), 0x111111, 0, 0, .95, eye); outline(eye, .05);
+  const tagT = ctex(600, 300); STATIC.push(() => { const c = tagT.c; c.clearRect(0, 0, tagT.w, tagT.h); rr(c, 10, 10, 580, 280, 40); c.fillStyle = '#fff'; c.fill(); c.lineWidth = 14; c.strokeStyle = '#111'; c.stroke(); txt(c, '$$$ ???', 300, 150, '700 120px Fredoka', '#e63946', 'center'); tagT.t.needsUpdate = true; });
+  const tag = add(new THREE.PlaneGeometry(2.4, 1.2), new THREE.MeshBasicMaterial({ map: tagT.t, transparent: true }), 0, 0, 0, scene, false);
+  // celular gigante con WhatsApp
+  const phone = new THREE.Group(); scene.add(phone); add(new THREE.BoxGeometry(2.6, 4.8, .3), 0x222222, 0, 0, 0, phone); outline(phone, .04);
+  const PS = ctex(520, 960); add(new THREE.PlaneGeometry(2.36, 4.4), new THREE.MeshBasicMaterial({ map: PS.t, toneMapped: false }), 0, 0, .16, phone, false).userData.noOut = true;
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+  const msgs = [['Hola! ¿Tienen conchas?', 30.0], ['2 docenas de bolillos 🥖', 31.1], ['Paso a las 6 por mi pastel', 32.0], ['¿Hacen envío? 🙌', 32.9], ['Pedido: 10 conchas', 33.5]];
+  return { scene, cam, update(t) {
+    const A = t < 24.2; // susto
+    const c = BG.c; c.fillStyle = A ? '#ffe600' : '#2ee6a6'; c.fillRect(0, 0, 1080, 1920);
+    c.save(); c.translate(540, 820); c.rotate(t * .25); for (let i = 0; i < 24; i++) { c.rotate(Math.PI / 12); c.fillStyle = A ? (i % 2 ? '#ffb800' : '#ffe600') : (i % 2 ? '#14c98b' : '#2ee6a6'); c.beginPath(); c.moveTo(0, 0); c.lineTo(1400, -120); c.lineTo(1400, 120); c.fill(); } c.restore();
+    c.fillStyle = '#0003'; for (let y = 0; y < 1920; y += 26) for (let x = (y / 26 % 2) * 13; x < 1080; x += 26) { c.beginPath(); c.arc(x, y, 3, 0, 7); c.fill(); } bgTex.needsUpdate = true;
+    if (A) { const lt = t - 21.2; chuy.g.visible = true; chuy.g.position.set(0, 0, 0); chuy.g.rotation.y = 0; phone.visible = false;
+      pose(chuy, t, { shock: ease(prog(lt, 1.6, .25)), look: 0 }, talking(t, 'C'));
+      const k = back(prog(lt, 1.7, .4)); eye.visible = k > .02; eye.scale.setScalar(Math.max(.01, k) * 1.1); eye.position.set(2.2, 5.6 + Math.sin(t * 4) * .1, .5); eye.rotation.set(Math.sin(t * 3) * .2, -.4 + Math.sin(t * 5) * .3, 0);
+      const k2 = back(prog(lt, .4, .4)); tag.visible = k2 > .02; tag.scale.setScalar(Math.max(.01, k2)); tag.position.set(-2.1, 5.9, .5); tag.rotation.z = .15 + Math.sin(t * 6) * .05;
+      const zk = ease(prog(lt, 1.6, .3)); cam.position.set(0, lerp(3.4, 3.9, zk), lerp(13, 10.5, zk) + Math.sin(t * 40) * .05 * zk); cam.lookAt(0, lerp(3.4, 3.9, zk), 0); }
+    else { const lt = t - 29.4; eye.visible = tag.visible = false; chuy.g.visible = true; chuy.g.position.set(-1.8, 0, -1.2); chuy.g.rotation.y = .5;
+      pose(chuy, t, { shock: t < 31.7 ? .6 : 0, jump: t > 31.8 ? .6 : 0, look: .3 }, talking(t, 'C'));
+      const k = back(prog(lt, .2, .5)); phone.visible = true; phone.scale.setScalar(Math.max(.01, k)); phone.position.set(.85, 4.1 + Math.sin(t * 3) * .1, 1); phone.rotation.set(0, -.25, -.06 + Math.sin(t * 20) * .03 * prog(lt, 1, .2));
+      cam.position.set(0, 3.9, 14.5); cam.lookAt(-.1, 3.7, 0);
+      const p = PS.c; p.fillStyle = '#0b141a'; p.fillRect(0, 0, 520, 960); p.fillStyle = '#202c33'; p.fillRect(0, 0, 520, 110); txt(p, 'Panadería Don Chuy', 30, 58, '700 34px Inter', '#e9edef');
+      let y = 160; msgs.forEach(([m, at]) => { const kk = back(prog(t, at, .3)); if (kk <= 0) return; p.save(); p.translate(30, y); p.scale(kk, kk); rr(p, 0, 0, 440, 110, 22); p.fillStyle = '#202c33'; p.fill(); txt(p, m, 24, 55, '600 30px Inter', '#e9edef'); p.restore(); y += 135; });
+      const n = msgs.filter(m => t >= m[1]).length; if (n) { p.fillStyle = '#25d366'; p.beginPath(); p.arc(470, 55, 34, 0, 7); p.fill(); txt(p, String(n), 470, 57, '800 34px Inter', '#0b141a', 'center'); }
+      PS.t.needsUpdate = true; }
+  } };
+}
+
+// MUNDO E — Holograma: la página web se arma sola
+function worldHolo() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x020814); scene.fog = new THREE.Fog(0x020814, 12, 40); const K = Object.assign(mk(scene, 'holo'), { scene }); const { add } = K;
+  const grid = new THREE.GridHelper(60, 60, 0x00e5ff, 0x0a3a66); scene.add(grid);
+  const yola = person(K, Object.assign({}, YOLA)); yola.g.position.set(-1.9, 0, 1.5); yola.baseRotY = .5; scene.add(yola.g);
+  // bloques de la página
+  const blocks = []; const panel = new THREE.Group(); panel.position.set(1.1, 4.3, 0); panel.rotation.y = -.18; scene.add(panel);
+  const PG = ctex(800, 1300); const page = add(new THREE.PlaneGeometry(3.6, 5.85), new THREE.MeshBasicMaterial({ map: PG.t, transparent: true, toneMapped: false, depthWrite: false }), 0, 0, 0, panel, false);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(3.8, 6.05, .1), new THREE.MeshBasicMaterial({ color: 0x00e5ff, wireframe: true })); panel.add(frame);
+  for (let i = 0; i < 14; i++) { const m = add(new THREE.BoxGeometry(.6, .6, .6), new THREE.MeshBasicMaterial({ color: i % 2 ? 0x00e5ff : 0xff2e88, wireframe: true }), 0, 0, 0, scene, false); m.userData = { a: i / 14 * Math.PI * 2, y: 1 + (i % 5) * 1.3 }; blocks.push(m); }
+  const PR = ctex(700, 300); const price = add(new THREE.PlaneGeometry(3, 1.28), new THREE.MeshBasicMaterial({ map: PR.t, transparent: true, toneMapped: false, depthWrite: false }), 1.1, 7.8, .4, scene, false);
+  STATIC.push(() => { const c = PR.c; c.clearRect(0, 0, PR.w, PR.h); c.shadowColor = '#ff2e88'; c.shadowBlur = 30; txt(c, '$1,999', 350, 120, '700 170px Fredoka', '#ffe600', 'center'); c.shadowBlur = 0; txt(c, 'Lista en 1 semana', 350, 250, '700 50px Inter', '#bff8ff', 'center'); PR.t.needsUpdate = true; });
+  const cam = new THREE.PerspectiveCamera(35, W / H, .1, 100);
+  return { scene, cam, update(t) {
+    const lt = t - 24.15; pose(yola, t, { point: ease(prog(lt, .3, .4)) }, talking(t, 'Y'));
+    yola.g.traverse(o => { if (o.material && o.material.opacity !== undefined) o.material.opacity = .6 + .3 * Math.sin(t * 9 + o.id); });
+    cam.position.set(Math.sin(lt * .18) * 2 + .2, 4.4, 17.5 - lt * .3); cam.lookAt(.2, 4.4, 0);
+    blocks.forEach((m, i) => { const u = m.userData, k = ease(prog(lt, .2 + i * .12, .8)); const a = u.a + lt; m.position.set(lerp(Math.cos(a) * 6, 1.4 + ((i % 3) - 1) * 1.1, k), lerp(u.y, 2.2 + Math.floor(i / 3) * 1.1, k), lerp(Math.sin(a) * 6, .2, k)); m.rotation.set(a, a * 1.3, 0); m.visible = k < .98; });
+    const c = PG.c; c.clearRect(0, 0, 800, 1300); const sec = [[0, 'nav'], [1, 'hero'], [2, 'cards'], [3, 'map'], [4, 'wa']];
+    sec.forEach(([i, kind]) => { const k = ease(prog(lt, .6 + i * .45, .5)); if (k <= 0) return; c.globalAlpha = k; const y = [20, 140, 560, 860, 1120][i];
+      c.strokeStyle = '#00e5ff'; c.lineWidth = 4; c.fillStyle = '#00e5ff22';
+      if (kind === 'nav') { rr(c, 20, y, 760, 90, 20); c.fill(); c.stroke(); txt(c, 'Panadería Don Chuy', 50, y + 47, '700 40px Fredoka', '#bff8ff'); }
+      if (kind === 'hero') { rr(c, 20, y, 760, 390, 24); c.fill(); c.stroke(); txt(c, 'Pan recién horneado', 400, y + 140, '700 64px Fredoka', '#fff', 'center'); txt(c, 'todos los días', 400, y + 220, '700 52px Fredoka', '#ffe600', 'center'); rr(c, 230, y + 280, 340, 70, 35); c.fillStyle = '#ff2e88'; c.fill(); txt(c, 'Ver menú', 400, y + 316, '700 36px Inter', '#fff', 'center'); }
+      if (kind === 'cards') [0, 1, 2].forEach(j => { rr(c, 20 + j * 258, y, 240, 270, 20); c.fillStyle = '#00e5ff22'; c.fill(); c.stroke(); txt(c, ['🥐', '🥖', '🎂'][j], 140 + j * 258, y + 110, '90px serif', '#fff', 'center'); txt(c, ['Conchas', 'Bolillos', 'Pasteles'][j], 140 + j * 258, y + 220, '700 34px Inter', '#bff8ff', 'center'); });
+      if (kind === 'map') { rr(c, 20, y, 760, 230, 20); c.fillStyle = '#00e5ff22'; c.fill(); c.stroke(); txt(c, '📍 Sale en Google Maps', 400, y + 115, '700 46px Inter', '#bff8ff', 'center'); }
+      if (kind === 'wa') { rr(c, 120, y, 560, 110, 55); c.fillStyle = '#25d366'; c.fill(); txt(c, 'Pide por WhatsApp', 400, y + 56, '800 44px Inter', '#fff', 'center'); }
+      c.globalAlpha = 1; }); PG.t.needsUpdate = true;
+    const k = back(prog(lt, 1.9, .5)); price.visible = k > .02; price.scale.setScalar(Math.max(.01, k)); price.position.y = 7.8 + Math.sin(t * 3) * .1;
+    grid.position.z = (lt * 2) % 1;
+  } };
+}
+
+const WA = worldWarm(), WN = worldNeon(), WC = worldClay(), WP = worldPop(), WH = worldHolo();
+// Escenas: [inicio, mundo]
+const SCN = [[0, WA], [5.4, WN], [11.75, WA], [15.25, WC], [21.2, WP], [24.15, WH], [29.4, WP], [33.6, WA], [39.35, null]];
+const wipeC = document.getElementById('wipe').getContext('2d');
+function wipe(t) { wipeC.clearRect(0, 0, 1080, 1920); for (let i = 1; i < SCN.length - 1; i++) { const d = t - SCN[i][0]; if (d > -.22 && d < .22) { const k = 1 - Math.abs(d) / .22; const r = k * 1300;
+  wipeC.fillStyle = ['#ffd21f', '#ff2e88', '#2ee6a6', '#7b2cff', '#00e5ff', '#ff6b35', '#ffd21f'][i % 7]; wipeC.beginPath(); wipeC.arc(540, 960, r, 0, 7); wipeC.fill(); } } }
+window.seek = t => {
+  if (!staticDone) { STATIC.forEach(f => f()); staticDone = document.fonts.check('700 40px Fredoka'); }
+  karaoke(t); wipe(t);
+  let i = 0; while (i < SCN.length - 1 && t >= SCN[i + 1][0]) i++;
+  const w = SCN[i][1]; if (w) { w.update(t); renderer.render(w.scene, w.cam); } else { WA.update(39.3); renderer.render(WA.scene, WA.cam); }
+  const k = ease(prog(t, 39.35, .45)); const el = document.getElementById('end'); el.style.opacity = k; el.style.transform = `scale(${.92 + .08 * back(prog(t, 39.35, .6))})`;
+};
+const go = () => window.seek(0); if (logo.complete) go(); else logo.onload = go;
+</script></body></html>

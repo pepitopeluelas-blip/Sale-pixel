@@ -1,0 +1,75 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · El banco más peligroso de México</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"></head><body><div class="stage">
+<!-- Humor + promoción: la libreta del fiado → punto de venta. Narración local (piper). -->
+<canvas id="gl" width="1080" height="1920"></canvas>
+<div class="brand"><i></i>SAFE PIXEL</div>
+<div id="who"></div><div id="kara"></div>
+<div class="punch k" id="p0"><span>Banco de la esquina™<small>(la libreta del fiado)</small></span></div>
+<div class="punch r" id="p1"><span>Nadie le paga</span></div>
+<div class="card" id="req"><h3>REQUISITOS</h3>
+ <div class="row" id="r1">Aval <b class="x">✗</b></div><div class="row" id="r2">Historial <b class="x">✗</b></div><div class="row" id="r3">Identificación <b class="x">✗</b></div><div class="row" id="r4">Decir «ahorita le pago» <b class="ok">✓</b></div></div>
+<div class="timer" id="tm"><div><small>«AHORITA LE PAGO»</small><b id="tmv">Día 1</b></div></div>
+<div class="punch r" id="p2"><span>Modo fantasma: activado</span></div>
+<div class="punch y" id="p3"><span>¿Un 5 o un 3? 🤔</span></div>
+<div class="punch y" id="p4"><span>¿Cuánto vendí hoy?</span></div>
+<div class="card brandc" id="promo"><h3><i></i>SAFE PIXEL SE ENCARGA</h3>
+ <div class="row" id="o1">Cobra rápido <b class="ok">✓</b></div><div class="row" id="o2">Imprime el ticket <b class="ok">✓</b></div><div class="row" id="o3">Corte de caja solito <b class="ok">✓</b></div><div class="row" id="o4">Te avisa qué se acaba <b class="ok">✓</b></div></div>
+<canvas id="wipe" width="1080" height="1920"></canvas>
+<div class="end" id="end"><h2>SÍGUEME<b>PARA MÁS</b></h2>
+ <div class="prof"><div class="top"><div class="av"></div><div><div class="nm">SafePixels<em>✓</em></div><div class="bio">Páginas web · Chatbots · Punto de venta<br>Tultitlán, Edo. Méx.</div></div></div>
+ <div class="bt"><span class="fol" id="fol">Seguir</span><span class="wa">WhatsApp 55 6780 7245</span></div></div></div>
+</div>
+<script src="../three.min.js"></script><script src="../logo-data.js"></script><script src="fiado-timeline.js"></script><script src="../estilos/motor.js"></script><script src="mundo.js"></script><script src="comun.js"></script>
+<script>
+window.SPK = { N: ['', '#111'] }; window.END = LN[9][0]; window.WIPE = ['#ffd21f', '#e63946', '#ffd21f', '#1e8449'];
+// remates y tarjetas
+setA('p0', Wt(0, 'peligroso'), LN[0][1] + .3); setA('p1', Wt(1, 'nadie'), LN[1][1] + .3);
+setA('req', LN[2][0] - .1, LN[3][1] + .2); setA('r1', Wt(2, 'aval')); setA('r2', Wt(2, 'historial')); setA('r3', Wt(2, 'identificación')); setA('r4', Wt(3, 'ahorita'));
+setA('tm', LN[4][0] - .1, LN[4][1] + .3); setA('p2', Wt(5, 'cruza'), LN[5][1] + .3); setA('p3', Wt(6, 'cinco'), LN[6][1] + .2); setA('p4', LN[7][0], LN[7][1] + .4);
+setA('promo', LN[8][0] + .3, END); setA('o1', Wt(8, 'cobra')); setA('o2', Wt(8, 'imprime')); setA('o3', Wt(8, 'corte')); setA('o4', Wt(8, 'avisa'));
+const PED = worldPedestal('libreta');
+const SHOPS = [{ x: -9.4, name: 'TORTILLERÍA', col: 0x2a9d8f, sbg: '#f4a261', shut: '' }, { x: -4.7, name: 'FARMACIA', col: 0x457b9d, sbg: '#2a9d8f', shut: 'NO SE ESTACIONE' },
+  { x: 0, name: '🛒 ABARROTES DON TEO', col: 0xf4d35e, sbg: '#1e8449', sbd: '#ffd21f', fs: 92, open: true }, { x: 4.7, name: 'TACOS DOÑA LUPE', col: 0xe76f51, sbg: '#c1121f', fs: 100, open: true, counter: 0xc1121f }, { x: 9.4, name: 'PAPELERÍA', col: 0x8e7dbe, sbg: '#ffffff', sfg: '#5a189a', shut: '' }];
+const FRONT = [{ x: -4.7, name: 'ESTÉTICA', col: 0xff8fab, sbg: '#7b2cff', shut: '' }, { x: 0, name: 'REFACCIONARIA', col: 0x6d6875, sbg: '#ffb703', sfg: '#111', fs: 100, shut: '' }, { x: 4.7, name: 'LAVANDERÍA', col: 0x48cae4, sbg: '#023e8a', shut: '' }];
+function street(day) { const S = worldStreet({ shops: SHOPS, front: FRONT, day }); const K = S.K;
+  S.teo = person(K, TEO); S.teo.g.scale.setScalar(.55); S.teo.g.position.set(-.3, 0, -.85); S.scene.add(S.teo.g);
+  S.compa = person(K, COMPA); S.compa.g.scale.setScalar(.55); S.compa.baseY = .25; S.compa.g.position.set(1.6, .25, 1.1); S.compa.baseRotY = Math.PI; S.scene.add(S.compa.g);
+  return S; }
+const ST = street(false), PR = street(true);
+// libreta mojada + calculadora en el mostrador (noche)
+const nbW = libreta(ST.K, ST.scene, true); nbW.position.set(-.55, 1.43, 0); nbW.rotation.x = -Math.PI / 2 + .25; nbW.scale.setScalar(.6); nbW.visible = false;
+const calc = ST.K.add(new THREE.BoxGeometry(.32, .06, .45), 0x333344, .35, 1.45, .05, ST.scene); calc.visible = false;
+const soda = ST.K.add(new THREE.CylinderGeometry(.13, .13, .5, 12), 0xc1121f, 0, 0, 0, ST.compa.armR, false); soda.position.set(0, -1.45, .1);
+// punto de venta (día)
+const PT = ctex(640, 400); const pos = PR.K.add(new THREE.PlaneGeometry(.96, .6), new THREE.MeshBasicMaterial({ map: PT.t, toneMapped: false }), 1.0, 1.85, -.25, PR.scene, false);
+PR.K.add(new THREE.BoxGeometry(1.04, .68, .06), 0x111111, 1.0, 1.85, -.3, PR.scene, false); PR.K.add(new THREE.BoxGeometry(.12, .3, .12), 0x222222, 1.0, 1.5, -.32, PR.scene, false);
+const TK = PR.K.add(new THREE.PlaneGeometry(.3, .6), new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide }), 1.7, 1.5, .1, PR.scene, false);
+const cr = crowd(PR.K, 5); cr.forEach(p => { p.g.scale.setScalar(.45); p.baseY = .25; });
+const L = i => LN[i][0];
+ST.u = t => { const c = ST.cam, teo = ST.teo, cp = ST.compa; let lk = 0;
+  nbW.visible = calc.visible = t >= L(6) - .3 && t < L(8);
+  if (t < L(2) - .2) { const k = ease(prog(t, 3.6, 4)); camAt(c, lerp3([0, 4.2, 17], [0, 3.0, 10.5], k), [0, 2.1, -1]); cp.g.visible = false; pose(teo, t, { wave: t > 4.5 && t < 6 ? 1 : 0 }, false); }
+  else if (t < L(4) - .2) { const k = ease(prog(t, L(2), 7)); camAt(c, lerp3([1.4, 2.5, 7.6], [2.4, 2.4, 6.6], k), [.3, 1.15, -.6]);
+    const arr = ease(prog(t, L(3) - .9, 1.1)); cp.g.visible = t > L(3) - 1; cp.g.position.set(lerp(6, .9, arr), .25, .6); cp.g.rotation.y = arr < 1 ? -Math.PI / 2 : Math.PI;
+    soda.visible = t > Wt(3, 'pago'); cp.baseRotY = cp.g.rotation.y; pose(cp, t, { wave: t > Wt(3, 'nomás') && t < L(3) + 2 ? .5 : 0 }, false); pose(teo, t, { cross: t > L(2) + .5 ? 1 : 0, look: .2 }, false);
+    if (t > L(3) + 3.0) { const g = ease(prog(t, L(3) + 3.0, 1.2)); cp.g.position.x = lerp(.9, 7, g); cp.g.rotation.y = Math.PI / 2; } }
+  else if (t < L(5) - .2) { camAt(c, [0, 2.15, lerp(3.4, 2.9, prog(t, L(4), 2.4))], [-.3, 2.0, -1]); cp.g.visible = false; pose(teo, t, { cross: 1, sad: .3 }, false); }
+  else if (t < L(6) - .2) { const lt = t - L(5);  cp.g.visible = true; soda.visible = false;
+    const tc = Wt(5, 'cruza') - L(5); let x, z, ry;
+    if (lt < tc) { x = lerp(-11, -3.2, lt / tc); z = 1.0; ry = Math.PI / 2; } else { const k = ease(prog(lt, tc, 1.6)); x = lerp(-3.2, 2.5, k); z = lerp(1.0, 8.0, k); ry = Math.PI / 2 - .9 * Math.sin(k * Math.PI); if (k >= 1) { x = 2.5 + (lt - tc - 1.6) * 2.2; ry = Math.PI / 2; } }
+    cp.g.position.set(x, .25, z); cp.baseY = z > 1.6 && z < 11 ? 0 : .25; cp.baseRotY = ry; pose(cp, t, { shock: lt > tc - .4 && lt < tc + .4 ? 1 : 0 }, false); cp.g.position.y += Math.abs(Math.sin(t * 8)) * .06; const fx = cp.g.position.x, fz = cp.g.position.z; camAt(c, [fx * .7 + 2, 4.4, Math.min(11.8, fz + 9.5)], [fx * .9, .8, fz - 1.5]);
+    pose(teo, t, { point: lt > tc - .2 ? 1 : 0, look: lt < tc ? -.6 : .3 }, false); }
+  else if (t < L(7) - .1) { const k = ease(prog(t, L(6), 5.6)); camAt(c, lerp3([1.4, 2.6, 4.4], [.7, 2.4, 3.4], k), [-.3, 1.55, -.3]); cp.g.visible = false; pose(teo, t, { scratch: 1, sad: .5 }, false); }
+  else { camAt(c, [0, 2.1, lerp(2.9, 2.45, prog(t, L(7), 2))], [-.3, 2.0, -1]); pose(teo, t, { shock: 1 }, false); }
+  teo.baseRotY = 0; };
+PR.u = t => { const lt = t - L(8) + .2; const k = ease(prog(lt, 0, 6)); camAt(PR.cam, lerp3([4.2, 3.4, 11.5], [2.2, 2.7, 7.8], k), [.4, 1.1, -.4]);
+  PR.compa.g.visible = false; pose(PR.teo, t, { proud: lt > 1 ? 1 : 0, jump: lt > 6 ? 1 : 0 }, false);
+  const c = PT.c; c.fillStyle = '#f4f6fb'; c.fillRect(0, 0, 640, 400); c.fillStyle = '#111'; c.fillRect(0, 0, 640, 70); txt(c, 'Punto de venta', 24, 36, '700 34px Inter', '#fff');
+  ['Coca 600 ml   $22', 'Pan Bimbo   $48', 'Leche 1 L   $29'].forEach((s, i) => txt(c, s, 30, 120 + i * 58, '600 34px Inter', '#222')); txt(c, 'Total $99', 30, 320, '800 46px Inter', '#1e8449'); rr(c, 380, 285, 230, 80, 18); c.fillStyle = '#1e8449'; c.fill(); txt(c, 'Cobrar ✓', 495, 327, '800 34px Inter', '#fff', 'center'); PT.t.needsUpdate = true;
+  const tk = ease(prog(t, Wt(8, 'ticket'), .8)); TK.scale.set(1, Math.max(.01, tk), 1); TK.position.y = 1.75 - .3 * tk; TK.visible = tk > .02;
+  cr.forEach((p, i) => { const a = ease(prog(lt, 1 + i * .5, 1.4)); p.g.position.set(lerp(10 + i * 1.2, 1.6 + i * .95, a), .25, .8 + (i % 2) * .6); p.g.rotation.y = lerp(-Math.PI / 2, -2.7, a); pose(p, t + i, { wave: a * (i % 2), thumbs: ((i + 1) % 2) * a }, false); }); };
+PED.st.start = 0;
+runAll([[0, PED], [LN[1][0] - .15, ST], [LN[8][0] - .15, PR], [END, null]], PR, t => {
+  const tm = document.getElementById('tmv'); const k = prog(t, LN[4][0], LN[4][1] - LN[4][0]); tm.textContent = 'Día ' + Math.max(1, Math.round(1 + k * k * 46)); });
+</script></body></html>

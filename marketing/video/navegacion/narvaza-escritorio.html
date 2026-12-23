@@ -1,0 +1,72 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>Safe Pixel · Narvaza en computadora</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+/* Recorrido por la versión de escritorio de narvaza.com.mx dentro de un monitor, sincronizado con la voz. 29 s */
+.stage{background:radial-gradient(ellipse at 50% 42%,#2c2c2c 0%,#0b0b0b 65%);color:#fff;perspective:2400px}
+.brand{position:absolute;top:80px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:20px;font:700 34px "Space Grotesk";letter-spacing:.12em;opacity:.85}
+.brand .logo{--q:20px}
+.caps{position:absolute;top:270px;left:0;right:0;height:300px}
+.cap{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 100px "Space Grotesk";letter-spacing:-.04em;line-height:1.02;opacity:0;animation:cap var(--d) linear var(--s) both}
+.cap b{color:#9a9a9a;display:block}
+@keyframes cap{0%{opacity:0;transform:translateY(40px);filter:blur(8px)}10%{opacity:1;transform:none;filter:none}88%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-30px);filter:blur(6px)}}
+.pc{position:absolute;left:30px;top:720px;width:1020px;transform-style:preserve-3d;
+  animation:pcIn 2s cubic-bezier(.16,.84,.24,1) 0s both, pcOut .9s cubic-bezier(.6,0,.4,1) 22.5s forwards}
+@keyframes pcIn{from{opacity:0;transform:translateY(260px) rotateX(28deg) rotateY(-18deg) scale(.85)}to{opacity:1;transform:none}}
+@keyframes pcOut{to{opacity:0;transform:translateY(160px) rotateX(20deg) rotateY(14deg) scale(.85)}}
+.mon{background:#161616;border-radius:28px;padding:22px;box-shadow:0 0 0 3px #3a3a3a,0 90px 160px -40px #000,0 0 140px -30px #ffffff22}
+.chrome{height:50px;background:#e9e9ea;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:12px;padding:0 18px}
+.chrome i{width:14px;height:14px;border-radius:50%;background:#c7c7c9}
+.chrome i:nth-child(1){background:#ff5f57}.chrome i:nth-child(2){background:#febc2e}.chrome i:nth-child(3){background:#28c840}
+.url{flex:1;margin-left:20px;height:32px;border-radius:9px;background:#fff;color:#333;font:500 19px Inter;display:flex;align-items:center;padding-left:16px}
+.url b{color:#16a34a;margin-right:8px;font-size:16px}
+.view{position:relative;width:976px;height:610px;overflow:hidden;background:#fff;border-radius:0 0 8px 8px}
+.view img{position:absolute;left:0;top:0;width:976px;will-change:transform}
+.cur{position:absolute;left:0;top:0;width:34px;height:34px;z-index:3;filter:drop-shadow(0 2px 3px #0008)}
+.stand{width:200px;height:120px;margin:0 auto;background:linear-gradient(#2a2a2a,#1a1a1a);clip-path:polygon(28% 0,72% 0,80% 100%,20% 100%)}
+.base{width:420px;height:22px;margin:0 auto;border-radius:14px;background:#262626;box-shadow:0 30px 60px -10px #000}
+.nav{position:absolute;top:1640px;left:20px;right:20px;display:flex;justify-content:center;gap:10px;opacity:0;animation:navIn .8s ease 1s both, navOut .6s ease 22.5s forwards}
+@keyframes navIn{to{opacity:1}}@keyframes navOut{to{opacity:0}}
+.nav span{font:600 27px Inter;padding:13px 20px;border-radius:40px;border:2px solid #444;color:#aaa;animation:on var(--d) linear var(--s) both}
+@keyframes on{0%,100%{background:transparent;color:#aaa;border-color:#444}6%,94%{background:#fff;color:#0b0b0b;border-color:#fff}}
+.scene.last h2{font:700 100px "Space Grotesk";letter-spacing:-.04em;line-height:1}
+.scene.last p.sub{font:500 46px Inter;opacity:.75;margin-top:30px}
+.wa{background:#fff;color:#0b0b0b}.wa svg{fill:#0b0b0b}
+</style></head><body><div class="stage">
+<div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span>SAFE PIXEL</div>
+<div class="caps">
+  <div class="cap" style="--s:.3s;--d:2.3s">Así quedó<br><b>Narvaza</b></div>
+  <div class="cap" style="--s:2.6s;--d:2.8s">Vista en<br><b>computadora</b></div>
+  <div class="cap" style="--s:5.4s;--d:3.9s">Quiénes son<br><b>misión y visión</b></div>
+  <div class="cap" style="--s:9.3s;--d:4.1s">Sus servicios<br><b>bien explicados</b></div>
+  <div class="cap" style="--s:13.4s;--d:2.9s">Catálogo<br><b>de su flota</b></div>
+  <div class="cap" style="--s:16.3s;--d:3.0s">Certificaciones<br><b>que dan confianza</b></div>
+  <div class="cap" style="--s:19.3s;--d:3.4s">Contacto y<br><b>cotización</b></div>
+</div>
+<div class="pc"><div class="mon">
+  <div class="chrome"><i></i><i></i><i></i><div class="url"><b>&#128274;</b>narvaza.com.mx</div></div>
+  <div class="view"><img id="pg" src="narvaza-escritorio.jpg" alt="">
+    <svg id="cur" class="cur" viewBox="0 0 24 24"><path d="M4 2l15 11-6.5 1.2 3.8 7.3-2.6 1.3-3.8-7.4L4 20z" fill="#fff" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  </div>
+</div><div class="stand"></div><div class="base"></div></div>
+<div class="nav">
+  <span style="--s:0s;--d:5.6s">Inicio</span><span style="--s:5.6s;--d:4s">Nosotros</span><span style="--s:9.6s;--d:4s">Servicios</span>
+  <span style="--s:13.6s;--d:3s">Flota</span><span style="--s:16.6s;--d:3.1s">Certificación</span><span style="--s:19.7s;--d:4s">Contacto</span>
+</div>
+<section class="scene last" style="--s:23.0s;--d:6s">
+  <div class="logo pop" style="--s:23.0s;--q:70px"><i></i><i></i><i></i><i></i></div>
+  <h2 class="in" style="--s:23.0s;--i:1;margin-top:70px">¿Quieres una página así<br>para tu empresa?</h2>
+  <p class="sub in" style="--s:23.0s;--i:2">Cotiza gratis con Safe Pixel</p>
+  <div class="cta in" style="--s:23.0s;--i:3;margin-top:70px"><span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z"/></svg> 55 6780 7245</span></div>
+  <p class="foot">safepixels.com.mx</p>
+</section>
+</div><script>
+// Escala de la captura de escritorio (1440 px de ancho) dentro del monitor
+const K = 976 / 1440, T = 29, ease = 'cubic-bezier(.65,0,.35,1)';
+const pasos = [[0,0],[5.3,0],[6.1,1360],[9.2,1360],[10.0,2200],[13.3,2200],[14.1,3800],[16.2,3800],[17.0,7760],[18.0,7760],[18.7,8760],[19.3,8760],[20.1,10760],[29,10760]];
+document.getElementById('pg').animate(pasos.map(([t, y]) => ({ offset: t / T, transform: `translateY(${-y * K}px)`, easing: ease })), { duration: T * 1000, fill: 'both' });
+// Cursor: [segundo, x, y] en px del monitor (976x610)
+const cur = [[0,700,420],[2.5,560,300],[5.0,600,350],[6.6,330,330],[8.4,640,320],[10.6,330,300],[12.4,620,330],[14.6,420,300],[15.8,840,420],[17.4,380,380],[19.0,520,450],[20.8,700,420],[21.8,650,420],[29,650,420]];
+document.getElementById('cur').animate(cur.map(([t, x, y]) => ({ offset: t / T, transform: `translate(${x}px,${y}px)`, easing: 'ease-in-out' })), { duration: T * 1000, fill: 'both' });
+window.seek = t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; });
+</script></body></html>

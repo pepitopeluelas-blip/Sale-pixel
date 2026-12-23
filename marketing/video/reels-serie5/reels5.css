@@ -1,0 +1,37 @@
+/* Reels serie 5 (1080x1920). Mismo estilo que las imágenes de la serie 5 (marketing/facebook/llamativas/src/posts5.html).
+   Cada escena: .scene con --s (inicio) y --d (duración). window.seek(t) controla todas las animaciones. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+.burst{position:absolute;left:50%;top:45%;width:3400px;height:3400px;margin:-1700px;background:repeating-conic-gradient(var(--a) 0 7.5deg,var(--b) 7.5deg 15deg);opacity:.6;animation:spin 60s linear both}
+@keyframes spin{to{transform:rotate(90deg)}}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#0002 3px,transparent 3.5px);background-size:32px 32px}
+.brand{position:absolute;top:110px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:12px 30px 12px 16px;border-radius:60px;background:#111;color:#fff;font:700 34px "Space Grotesk";letter-spacing:.08em;z-index:5}
+.brand i{width:64px;height:50px;background:url(../logo-safepixel.png) center/contain no-repeat}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 80px;opacity:0;animation:scene var(--d) linear var(--s) both;z-index:3}
+.scene.last{animation-name:sceneLast}
+@keyframes scene{0%{opacity:0}6%{opacity:1}92%{opacity:1}100%{opacity:0}}
+@keyframes sceneLast{0%{opacity:0}8%{opacity:1}100%{opacity:1}}
+.in{opacity:0;animation:up .7s cubic-bezier(.16,.84,.24,1) calc(var(--s) + .12s + var(--i,0)*var(--g,.25s)) both}
+@keyframes up{from{opacity:0;transform:translateY(70px) scale(.94)}to{opacity:1;transform:none}}
+.pop{opacity:0;animation:pop .6s cubic-bezier(.3,1.6,.5,1) calc(var(--s) + .12s + var(--i,0)*var(--g,.25s)) both}
+@keyframes pop{from{opacity:0;transform:scale(.2) rotate(-6deg)}to{opacity:1;transform:none}}
+.st{-webkit-text-stroke:16px #111;paint-order:stroke fill;font-family:Fredoka;font-weight:700;color:#fff;text-shadow:0 12px 0 #111;line-height:1.02}
+.y{color:#ffe600}.r{color:#ff3b30}
+.card{background:#fff;border:8px solid #111;border-radius:40px;box-shadow:0 18px 0 #111;color:#111}
+.emoji{font-family:"Noto Color Emoji","Apple Color Emoji",sans-serif}
+.wa{display:inline-flex;align-items:center;gap:18px;padding:30px 56px;border-radius:80px;background:#25d366;color:#fff;font:900 62px Inter;border:7px solid #111;box-shadow:0 12px 0 #111}
+.wa svg{width:64px;height:64px;fill:#fff}
+.url{font:800 44px Inter;color:#111;background:#fff;border:6px solid #111;border-radius:50px;padding:16px 36px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.chip{padding:14px 30px;border-radius:50px;border:6px solid #111;background:#fff;font:900 40px Inter;color:#111}
+.logo{display:inline-block;width:330px;height:258px;background:url(../logo-safepixel.png) center/contain no-repeat}
+/* Gancho: la primera escena se ve completa desde el primer cuadro (nada de pantalla vacía) */
+.scene.hook{animation-name:sceneHook}
+@keyframes sceneHook{0%,92%{opacity:1}100%{opacity:0}}
+.hk{animation:punch .45s cubic-bezier(.2,.9,.3,1) both}
+@keyframes punch{from{transform:scale(1.14)}to{transform:none}}
+.sticker{display:inline-block;padding:18px 44px;border:8px solid #111;border-radius:30px;box-shadow:0 12px 0 #111;font:700 84px/1.1 Fredoka;color:#111;transform:rotate(-3deg)}
+/* Elementos con tiempo absoluto (sincronizados con la voz): --t */
+.at{opacity:0;animation:pop .5s cubic-bezier(.3,1.6,.5,1) var(--t) both}
+.atu{opacity:0;animation:up .55s cubic-bezier(.16,.84,.24,1) var(--t) both}

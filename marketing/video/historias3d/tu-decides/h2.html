@@ -1,0 +1,84 @@
+<!doctype html><html lang="es-MX"><head><meta charset="utf-8"><title>¿Tú qué haces? · La página</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Grotesk:wght@700&family=Inter:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css"></head><body><div class="stage">
+<!-- Serie de ficción "¿TÚ QUÉ HACES?" (Safe Pixel). Historia 2: La página. Voces ElevenLabs eleven_v4 -->
+<canvas id="gl" width="1080" height="1920"></canvas><canvas id="fx" width="1080" height="1920"></canvas>
+<div class="brand"><i></i>SAFE PIXEL</div><div class="tag">SERIE DE FICCIÓN</div><div class="cap">HISTORIA 2 · LA PÁGINA</div>
+<div id="who"></div><div id="kara"></div>
+<canvas id="wipe" width="1080" height="1920"></canvas>
+<div class="end" id="end"><h1>¿TÚ QUÉ<br>HACES?</h1><div class="opt a"><b>A</b>Voy a la bodega</div><div class="opt b"><b>B</b>Denuncio la página falsa</div><div class="com">Comenta A o B aquí ↓</div></div>
+<div class="pro" id="pro"><div class="k">EN LA VIDA REAL…</div><h2>Si tú no tienes página, <em>alguien puede hacerla por ti</em>.</h2><div class="lo"></div><div class="s">Tu página web oficial · Chatbots · Punto de venta</div><span class="wa"><svg viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.5-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8 1 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.1-.3-.2-.6-.4z"/></svg>55 6780 7245</span></div>
+</div>
+<script src="../three.min.js"></script><script src="../logo-data.js"></script><script src="h2-timeline.js"></script><script src="../estilos/motor.js"></script><script src="mundo-td.js"></script>
+<script>
+window.SPK = { N: ['', '#ffffff'], S: ['EL SEÑOR', '#ff9f43'] };
+window.END = TT; window.WIPE = ['#000000', '#000000', '#000000', '#000000'];
+const PA = worldPasteleria(), CU = worldCuarto(), CE = worldCel(), CA = worldCalle(), FX = fxDark();
+const T1 = 10.9, T2 = 23.6, T3 = 30.6;
+PA.update = t => {
+  const r = PA.rosa, s = PA.senor; const k = ease(prog(t, 5.3, 2.3));
+  s.g.position.set(lerp(8, 1.6, k), 0, lerp(2.4, 2.6, k)); s.baseRotY = k < 1 ? -1.57 : -2.66; s.g.position.y = k > 0 && k < 1 ? Math.abs(Math.sin(t * 8)) * .12 : 0;
+  PA.door.rotation.y = t > 5 && t < 7 ? -1.2 * Math.sin(prog(t, 5, 2) * Math.PI) : 0;
+  r.baseRotY = t > 7 ? .35 : 0;
+  pose(r, t, { proud: t < 2.6 ? .4 : 0, shock: t > 7.9 ? .7 : 0, look: t > 5 && t < 7.9 ? .6 : 0 }, false);
+  pose(s, t, { point: t > 8 ? 1 : 0, shock: t > 7.9 ? .3 : 0 }, talking(t, 'S'));
+  let p, l;
+  if (t < 2.7) { const k2 = ease(t / 2.7); p = LV([4, 6.5, 16], [2.6, 5.8, 13.5], k2); l = [0, 3, -1]; }
+  else if (t < 5.0) { const k2 = ease(prog(t, 2.7, 2.3)); p = LV([.6, 4.3, 9.0], [.3, 4.1, 8.0], k2); l = [-.6, 3.4, -1.6]; }
+  else if (t < 7.9) { p = [-5.5, 4.6, 11]; l = [3, 3, 1.5]; }
+  else { const k2 = ease(prog(t, 7.9, 3)); p = LV([-4.4, 4.4, -3.3], [-4.0, 4.3, -3.0], k2); l = [1.6, 3.5, 2.6]; }
+  camAt(PA.cam, t, p, l, t > 7.9 && t < 8.4 ? .08 : .01);
+  FX(t, .2, t > 7.9 && t < 8.2 ? .6 : 0);
+};
+const ORD = ['Pastel 3 leches', 'Pastel de chocolate', 'Cupcakes x12', 'Pastel de fresa', 'Gelatina mosaico', 'Pay de queso', 'Pastel infantil', 'Roles de canela'];
+CU.update = t => {
+  CU.rosa.g.visible = t < 13.5;
+  pose(CU.rosa, t, { sad: .3, look: 0 }, false);
+  CU.draw(c => { c.fillStyle = '#f2f2f2'; c.fillRect(0, 0, 800, 520); c.fillStyle = '#d9d9de'; c.fillRect(0, 0, 800, 44); rr(c, 180, 8, 440, 28, 14); c.fillStyle = '#fff'; c.fill();
+    txt(c, t < 14.8 ? '🔍 pastelería dulce rosa' : 'dulcerosa-pedidos.com', 400, 23, '600 18px Inter', '#333', 'center');
+    if (t < 14.8) { [0, 1, 2].forEach(i => { txt(c, ['Pastelería Dulce Rosa — Pedidos en línea', 'Dulce Rosa · Pide tu pastel', 'Opiniones de Dulce Rosa'][i], 190, 100 + i * 80, '700 20px Inter', '#1a0dab'); txt(c, 'Pastelería · Pago en línea', 190, 126 + i * 80, '500 16px Inter', '#555'); }); return; }
+    c.fillStyle = '#d63384'; c.fillRect(160, 44, 480, 70); if (t > 14.8) txt(c, '🧁 Dulce Rosa', 400, 80, '700 34px Fredoka', '#fff', 'center');
+    if (t < 19.6) { for (let i = 0; i < 3; i++) { const k = back(prog(t, 15.8 + i * .15, .3)); if (k > 0) { c.save(); c.translate(230 + i * 170, 190); c.scale(k, k); c.fillStyle = ['#ff6fb5', '#8d5524', '#e63946'][i]; rr(c, -70, -55, 140, 110, 12); c.fill(); c.fillStyle = '#fff4'; c.beginPath(); c.arc(0, -5, 34, 0, 7); c.fill(); c.restore(); } }
+      txt(c, 'Pide aquí · paga en línea', 400, 290, '700 24px Inter', '#333', 'center');
+      rr(c, 220, 320, 360, 64, 32); c.fillStyle = '#25d366'; c.fill(); txt(c, '📞 55 XXXX XXXX', 400, 352, '800 28px Inter', '#fff', 'center');
+      if (t > 17.0) { c.strokeStyle = '#e00'; c.lineWidth = 6; c.beginPath(); c.ellipse(400, 352, 210, 52, 0, 0, 7); c.stroke(); if (t > 18.4) txt(c, '¡ESE NO ES MI NÚMERO!', 400, 440, '900 30px Inter', '#e00', 'center'); }
+      return; }
+    txt(c, 'PEDIDOS PAGADOS', 400, 150, '800 26px Inter', '#333', 'center'); txt(c, String(Math.min(32, Math.floor(prog(t, 19.7, 1.6) * 32))), 400, 200, '900 52px Inter', '#d63384', 'center');
+    const off = Math.max(0, t - 21) * 40; c.save(); c.beginPath(); c.rect(160, 235, 480, 285); c.clip();
+    for (let i = 0; i < 32; i++) { const y = 260 + i * 46 - off; if (y < 220 || y > 540) continue; txt(c, '#' + String(i + 1).padStart(2, '0') + '  ' + ORD[i % 8], 180, y, '600 22px Inter', '#222'); txt(c, '✔ PAGADO', 620, y, '800 20px Inter', '#18a558', 'right'); }
+    c.restore(); });
+  let p, l;
+  if (t < 13.5) { const k = ease(prog(t, T1, 2.6)); p = LV([6.5, 5.0, 9.5], [5.2, 4.6, 8.0], k); l = [0, 2.9, .3]; }
+  else if (t < 17.0) { const k = ease(prog(t, 13.5, 3.5)); p = LV([0, 2.9, 2.6], [0, 2.88, 2.2], k); l = [0, 2.82, -.55]; }
+  else if (t < 19.6) { const k = ease(prog(t, 17.0, 1.2)); p = LV([0, 2.88, 2.2], [0, 2.6, 1.0], k); l = LV([0, 2.82, -.55], [0, 2.6, -.5], k); }
+  else { const k = ease(prog(t, 19.6, 4)); p = LV([0, 2.95, 2.3], [0, 2.9, 1.9], k); l = [0, 2.85, -.55]; }
+  camAt(CU.cam, t, p, l, .006);
+  FX(t, .7, t > 17 && t < 17.3 ? .5 : 0);
+};
+CE.update = t => {
+  const lt = t - T2; CE.ph.rotation.set(Math.sin(lt * .8) * .05, Math.sin(lt * .5) * .15, Math.sin(lt * 1.1) * .03);
+  CE.cam.position.set(Math.sin(lt * .3) * .8, 4.2, 13 - lt * .25); CE.cam.lookAt(0, 4, 0);
+  CE.draw(c => { c.fillStyle = '#0b141a'; c.fillRect(0, 0, 720, 1440); c.fillStyle = '#1f2c34'; c.fillRect(0, 0, 720, 150); c.fillStyle = '#555'; c.beginPath(); c.arc(90, 90, 40, 0, 7); c.fill();
+    txt(c, '55 XXXX XXXX', 160, 75, '700 40px Inter', '#fff'); txt(c, t > 24.4 && t < 26.9 ? 'escribiendo…' : 'en línea', 160, 120, '500 28px Inter', '#8fa');
+    const bub = (y, s, out, k) => { if (k <= 0) return; c.save(); c.globalAlpha = Math.min(1, k); const w = Math.min(560, c.measureText ? 40 + s.length * 22 : 400); c.font = '600 38px Inter'; const ww = Math.min(600, c.measureText(s).width + 60); const x = out ? 690 - ww : 30; rr(c, x, y, ww, 90, 24); c.fillStyle = out ? '#005c4b' : '#202c33'; c.fill(); txt(c, s, x + 30, y + 46, '600 38px Inter', '#fff'); c.restore(); };
+    bub(260, '¿Quién eres?', true, prog(t, 23.9, .3)); bub(370, 'Esa es MI pastelería.', true, prog(t, 24.8, .3));
+    if (t > 27.0) { bub(520, 'Te estábamos esperando.', false, prog(t, 27.0, .3)); }
+    if (t > 29.0) { const k = back(prog(t, 29.0, .4)); c.save(); c.translate(30, 650); c.scale(k, k); rr(c, 0, 0, 520, 420, 26); c.fillStyle = '#202c33'; c.fill(); c.fillStyle = '#2d3b2f'; c.fillRect(20, 20, 480, 300);
+      c.strokeStyle = '#4a5a4a'; c.lineWidth = 14; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(20, 60 + i * 80); c.lineTo(500, 40 + i * 90); c.stroke(); } c.fillStyle = '#e53935'; c.beginPath(); c.arc(330, 140, 28, Math.PI, 0); c.lineTo(330, 200); c.closePath(); c.fill();
+      txt(c, '📍 Bodega · al final de tu calle', 30, 370, '700 30px Inter', '#fff'); c.restore(); } });
+  FX(t, .6, t > 27 && t < 27.3 ? .7 : 0);
+};
+CA.update = t => {
+  const on = t > 37.95; CA.bw.material.color.setHex(on ? (rnd(Math.floor(t * 12)) > .15 ? 0xffd48a : 0x8a6a3a) : 0x05070a); CA.bl.intensity = on ? 2.2 : 0; CA.sil.g.visible = on; pose(CA.sil, t, {}, false); CA.sil.g.position.y = 4.0;
+  pose(CA.rosa, t, { sad: .4 }, false);
+  let p, l;
+  if (t < 33.9) { const k = ease(prog(t, T3, 3.3)); p = LV([0, 4.5, 8], [0, 4.3, -12], k); l = [0, 4.6, -54]; }
+  else if (t < 35.6) { p = [-1.5, 4.4, -1.6]; l = [8.8, 4.2, -.4]; }
+  else if (t < 39.5) { const k = ease(prog(t, 35.6, 3.9)); p = LV([-1.5, 4.4, -28], [-.8, 4.6, -33], k); l = [2, 5, -54]; }
+  else { const k = ease(prog(t, 39.5, 2.5)); p = LV([2, 5.2, -35], [3, 5.5, -40], k); l = [4, 5.6, -50]; }
+  camAt(CA.cam, t, p, l, (t > 37.95 && t < 38.4) ? .12 : .008);
+  FX(t, .75, t > 37.95 && t < 38.3 ? 1 : 0);
+};
+motorRun([[0, PA], [T1, CU], [T2, CE], [T3, CA], [END, null]], CA);
+const pro = document.getElementById('pro'), s0 = window.seek; window.seek = t => { s0(t); pro.style.opacity = ease(prog(t, END + 6, .5)); };
+</script></body></html>
