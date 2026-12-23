@@ -166,3 +166,94 @@ Reels que van con esta serie (1080×1920, con gancho viral y voz de ElevenLabs):
 > 💬 WhatsApp: 55 6780 7245 · safepixels.com.mx
 >
 > #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #AñoNuevo #Propósitos2027 #PáginasWeb #Google
+
+## Serie 6 (23-dic-2026) · sin precios · WhatsApp 55 6780 7245
+Fuente: `src/posts6.html`. Renderizar:
+```
+node ../../video/herramientas/render_post.js $PWD/src/posts6.html $PWD/post6 prueba duenos persona preguntas atiempo tiempo menu checklist
+```
+Temas tomados de `marketing/GANCHOS-VIRALES.md`. Combinan con los reels de `marketing/video/reels-serie6/` (preguntas y atiempo → `pov-whatsapp.mp4`; prueba → `google.mp4`).
+
+| Archivo | Formato | Cuándo |
+|---|---|---|
+| `post6-prueba.png` | Prueba de 10 segundos en Google Maps | Cualquier día |
+| `post6-duenos.png` | Meme: tipos de dueño de negocio | Cualquier día |
+| `post6-persona.png` | Si tu negocio fuera una persona en internet | Cualquier día |
+| `post6-preguntas.png` | Las mismas preguntas todos los días (chatbot) | Cualquier día |
+| `post6-atiempo.png` | Chat: lo que pasa cuando no contestas a tiempo | Cualquier día |
+| `post6-tiempo.png` | Encuesta A/B/C/D para comentar | Cualquier día |
+| `post6-menu.png` | Menú de servicios | Cualquier día |
+| `post6-checklist.png` | Antes de abrir en enero, revisa esto | 27-dic al 5-ene |
+
+### Descripciones (copiar y pegar)
+
+**post6-prueba.png**
+> Haz esta prueba de 10 segundos ⏱️
+> Abre Google Maps, busca tu negocio y revisa: ¿apareces? ¿tu horario es el correcto? ¿hay fotos? ¿tiene tu WhatsApp?
+> Si fallaste en alguna, te ayudamos. Comenta cuántas pasaste 👇
+> 💬 WhatsApp: 55 6780 7245 · safepixels.com.mx
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #GoogleMaps #PáginasWeb #MarketingDigital
+
+**post6-duenos.png**
+> ¿Cuál eres tú? 😂👇
+> 📒 El de la libreta sagrada · 🌙 El que contesta a las 3 a.m. · ⏳ El de «luego hago la página» · 📸 El que publica una vez al año
+> Etiqueta al que se parece 😅 Y si eres los cuatro… escríbenos.
+> 💬 WhatsApp: 55 6780 7245
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #Emprendedores #PuntoDeVenta #PáginasWeb #ManejoDeRedes
+
+**post6-persona.png**
+> Si tu negocio fuera una persona en internet… ¿sería 🫥 o 😎?
+> Sin página: nadie sabe dónde vive, no contesta y su última foto es de 2019.
+> Con página: dirección y horario a la vista, contesta al instante y fotos nuevas.
+> Hagamos que tu negocio sea el de lentes 😎
+> 💬 WhatsApp: 55 6780 7245 · safepixels.com.mx
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #PáginasWeb #PáginaWeb #MarketingDigital
+
+**post6-preguntas.png**
+> «¿Dónde están?» «¿A qué hora abren?» «¿Hacen envíos?» 🔁
+> Si contestas lo mismo todos los días, un chatbot de WhatsApp lo hace por ti: ubicación, horario, envíos y catálogo al instante 🤖
+> 💬 WhatsApp: 55 6780 7245
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #ChatbotWhatsApp #WhatsAppBusiness #AtenciónAClientes
+
+**post6-atiempo.png**
+> 6:05 p.m. «¿A qué hora cierran?» 🙏
+> 6:20 p.m. «¿Sigue abierto?»
+> 6:48 p.m. «Ya no, gracias. Fui a otro lado» 👋
+> 9:30 p.m. «¡Hola! Cerramos a las 8» 🫠
+> ¿Te ha pasado? Un chatbot de WhatsApp contesta al instante, aunque estés atendiendo o ya hayas cerrado 🤖
+> 💬 WhatsApp: 55 6780 7245
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #ChatbotWhatsApp #WhatsAppBusiness #Ventas
+
+**post6-tiempo.png**
+> ⏳ ¿Cuánto tiempo al día contestas lo mismo en WhatsApp?
+> A) Media hora · B) Una hora · C) Toda la tarde · D) Ya perdí la cuenta 😵
+> Comenta tu letra 👇 Si es C o D, un chatbot te regresa ese tiempo.
+> 💬 WhatsApp: 55 6780 7245
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #ChatbotWhatsApp #Encuesta #Emprendedores
+
+**post6-menu.png**
+> Menú del día para tu negocio 🍽️
+> 🌐 Entrada: Página web, para que te encuentren en Google
+> 🤖 Plato fuerte: Chatbot de WhatsApp, contesta por ti de día y de noche
+> 🧾 Guarnición: Punto de venta, adiós libreta
+> 📲 Postre: Manejo de redes, publicamos por ti todo el mes
+> ¿Qué vas a ordenar? Pide por WhatsApp 👉 55 6780 7245 · safepixels.com.mx
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #PáginasWeb #ChatbotWhatsApp #PuntoDeVenta #ManejoDeRedes
+
+**post6-checklist.png**
+> Antes de abrir en enero, revisa esto ✅
+> ☐ Tu horario de enero en Google
+> ☐ Fotos nuevas en tus redes
+> ☐ Respuestas automáticas en tu WhatsApp
+> ☐ Tu caja y tu inventario al día
+> ¿Te falta alguna? Te ayudamos a arrancar 2027 con todo 💪
+> 💬 WhatsApp: 55 6780 7245 · safepixels.com.mx
+>
+> #SafePixel #Tultitlán #NegociosLocales #EmprendedoresMexicanos #EdoMex #AñoNuevo #Propósitos2027 #PáginasWeb #PuntoDeVenta
